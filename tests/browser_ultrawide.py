@@ -110,7 +110,7 @@ def run(embedded=False, output=None):
                                 assert m['notes']['y'] >= m['example']['bottom'] - 1, m
                     records.append({'theme':theme,'route':route,**m})
         # Reflow integrity is browser-checked on representative article shapes;
-        # tests/validate-theme.mjs validates all 67 data records and config bindings.
+        # tests/validate-theme.mjs validates all catalog records and config bindings.
         page.set_viewport_size({'width':5120,'height':1440})
         sample_ids=['instructions/layout-overview','instructions/reload-vs-restart','paper/config-yml','paper/chat-yml','paper/chatitems-yml','paper/discord-yml','paper/storage-yml','velocity/velocity-config-properties','velocity/velocity-discord-yml','reference/command-reference','reference/troubleshooting-quick-reference']
         articles = page.evaluate('(ids)=>CCX_CONTENT.articles.filter(a=>ids.includes(a.id)).map(a=>({id:a.id,title:a.title}))', sample_ids)

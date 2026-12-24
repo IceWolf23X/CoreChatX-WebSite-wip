@@ -24,5 +24,7 @@
 <li>PlaceholderAPI in <code>mentions.token-format</code> uses the mentioned player as context, not the sender</li>
 <li>for cross-backend mentions, CoreChatX uses the mentioned player's <code>OfflinePlayer</code> context so PlaceholderAPI expansions with offline support can still resolve</li>
 <li>negative cooldown seconds are treated as <code>0</code></li>
+<li><code>cooldowns.private-messages.enabled</code> defaults to <code>false</code>; when enabled, its default duration is <code>2</code> seconds and <code>corechatx.cooldown.bypass.pm</code> bypasses it</li>
+<li>local PM delivery consumes cooldown when accepted; remote PM delivery consumes it when publication to the proxy succeeds, even if the later proxy result is not-found, denied, or timed out</li>
 </ul>
 <hr/>

@@ -23,9 +23,12 @@ In standalone mode, ignore this file and configure Paper <code>discord.yml</code
 <li>a nonblank Discord-rendered string supplied by Paper is always used, preserving backend/per-channel formatting; <code>discord.format</code> is the fallback when the backend packet has no rendered text</li>
 <li>there is no <code>discord.use-paper-outbound-format</code> option</li>
 <li><code>account-linking.sync-mc-name</code> updates linked Discord nicknames from proxy-owned Minecraft nickname state</li>
-<li><code>discord.connection-messages</code> and <code>discord.event-messages</code> mirror proxy/group joins, quits, first joins, deaths, and advancements without duplicate backend fanout</li>
+<li>Velocity is the authority for link/unlink and pending-code timestamps in proxy mode; backend-supplied times cannot extend a code lifetime or overtake a newer transition</li>
+<li>each group retains at most <code>4,096</code> recent link/unlink replay states and <code>1,024</code> pending codes. Eviction limits memory only: confirmed durable links, tombstones, and unexpired codes can be reloaded and the durable account directory is not capped by these values</li>
+<li><code>discord.connection-messages</code> and <code>discord.event-messages</code> mirror proxy/group joins, quits, first joins, deaths, and advancements without duplicate backend fanout. A backend death reaches the Velocity-owned Discord mirror only after passing cancellation, <code>showDeathMessages</code>, blank-message, and main-scoreboard team-visibility checks; advancement mirrors are unchanged</li>
 <li><code>discord.player-list</code> supports group-aware text and slash responses; <code>discord.channel-description</code> supports whole-proxy and per-group counts</li>
 <li><code>discord.server-status</code> reports proxy lifecycle and debounced backend online/offline transitions; backend monitoring requires <code>backend-groups.*</code> pins in <code>velocity-config.properties</code></li>
+<li>console live logging retains at most <code>1,024</code> queued entries and <code>262,144</code> queued text characters, with a fixed <code>30</code>-second timeout per Discord history, send, or edit operation. Oldest entries are dropped first and reported after delivery recovers</li>
 <li>Paper <code>discord.yml</code> is still used for standalone mode. In proxy mode, use it only for optional per-backend <code>discord.console.*</code> bots with separate bot tokens.</li>
 </ul>
 <hr/>

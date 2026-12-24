@@ -23,7 +23,8 @@ def run():
         context.route(re.compile(r'^https?://'),lambda r:(network.append(r.request.url),r.abort()))
         page=context.new_page();page.on('pageerror',lambda e:errors.append(str(e)))
         embed(page)
-        expect(page.locator('.reference-article')).to_have_count(67)
+        articles=page.evaluate('COREX_DOCS.articles.length')
+        expect(page.locator('.reference-article')).to_have_count(articles)
         expect(page.locator('.config-synced-file')).to_have_count(20)
         assert page.locator('.reference-article[data-article-id="paper/config-yml"] .config-synced-file code').inner_text().startswith('# Core plugin settings.')
         page.locator('[data-theme-toggle]').click();expect(page.locator('html')).to_have_attribute('data-theme','dark')
@@ -34,6 +35,6 @@ def run():
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'), (width,'reference overflow')
         assert not network,network
         assert not errors,errors
-        print(json.dumps({'status':'PASS','articles':67,'configBlocks':20,'javascriptErrors':0,'externalRequests':0}))
+        print(json.dumps({'status':'PASS','articles':articles,'configBlocks':20,'javascriptErrors':0,'externalRequests':0}))
         browser.close()
 if __name__=='__main__':run()

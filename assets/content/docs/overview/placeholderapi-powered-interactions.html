@@ -12,6 +12,6 @@
 </ul>
 <p>In practice, this means server owners can build dynamic chat interactions without extra glue just to make a hover line or click action show something useful.</p>
 <p>If PlaceholderAPI can expose it, CoreChatX can help turn it into part of the chat experience.</p>
-<p>When PlaceholderAPI is installed, CoreChatX also exposes its own nickname, first-join
-date, and message-count placeholders for use by other plugins.</p>
+<p>When PlaceholderAPI is installed, CoreChatX exposes <code>%corechatx_player_nickname%</code>, <code>%corechatx_first_join_date%</code>, and <code>%corechatx_messages_count%</code> for other plugins. The first-join value uses <code>yyyy-MM-dd HH:mm:ss</code> in the server time zone and is empty when no first join is known; the message count is a decimal number. Nickname and statistics lookup use the known UUID-backed CoreChatX state, so verify offline and cross-backend availability before depending on them in another plugin.</p>
+<p>Velocity-owned PlaceholderAPI rendering requires PAPIProxyBridge on Velocity and its Bukkit component plus PlaceholderAPI on every participating Paper backend. A proxy-only bridge is insufficient.</p>
 <hr/>

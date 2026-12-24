@@ -109,7 +109,7 @@ test('wiki and full reference receive the same complete offline article bodies',
       } else if (['assets/js/docs.js', 'assets/js/core/reference-renderer.js'].includes(match[1])) {
         consumers++;
         const docs = context.window.COREX_DOCS;
-        assert.equal(docs.articles.length, 67);
+        assert.equal(docs.articles.length, 76);
         for (const article of docs.articles) {
           assert.equal(typeof article.bodyFile, 'string', entry + ': no per-page source for ' + article.id);
           assert.equal(article.bodyHtml, await fs.readFile(path.join(root, article.bodyFile), 'utf8'), entry + ': ' + article.id);

@@ -1,0 +1,307 @@
+<header>
+<div>
+<p>Complete installation guide</p>
+<h2>Install CoreChatX on one server or a Velocity network.</h2>
+<p>Choose the setup that matches your server, place the correct jar files, generate the default configuration, and test the features you enable.</p>
+<div>
+<a href="https://modrinth.com/plugin/corechatx/versions" rel="noopener noreferrer" target="_blank">Download CoreChatX</a>
+<a href="#/docs/instructions">Open configuration reference</a>
+</div>
+</div>
+</header>
+<div>
+<article>
+<section>
+<p>1. Choose a mode</p>
+<h2 id="choose">Choose between one Paper server and a Velocity network.</h2>
+<p>Make this choice before configuring channels, Discord, Telegram, or player settings. It decides where CoreChatX saves shared data and whether messages can cross servers.</p>
+<div aria-label="Scrollable table" tabindex="0">
+<div aria-label="Scrollable reference table" class="table-scroll" role="region" tabindex="0"><table>
+<thead><tr><th>Decision</th><th>Standalone Paper</th><th>Paper + Velocity</th></tr></thead>
+<tbody>
+<tr><td>Best for</td><td>One Paper server</td><td>Multiple Paper servers behind one Velocity proxy</td></tr>
+<tr><td>Where to install</td><td>Paper only</td><td>Every Paper server and the Velocity proxy</td></tr>
+<tr><td>Channel reach</td><td>All channels stay on this server</td><td><code>NETWORK</code> channels can cross Paper servers in the same group</td></tr>
+<tr><td>Private messages</td><td>Local players</td><td>Cross-server inside the same CoreChatX group</td></tr>
+<tr><td>Where shared player settings are saved</td><td>On Paper</td><td>On Velocity, separated by network group</td></tr>
+<tr><td>Where to configure Discord</td><td>Paper</td><td>Velocity for chat, linking, and Discord role requirements</td></tr>
+<tr><td>Where to configure Telegram</td><td>Paper</td><td>On the Paper server that sends the message</td></tr>
+</tbody>
+</table></div>
+</div>
+<div><p>On a standalone server, a <code>NETWORK</code> channel behaves like a normal local channel. You need Velocity only when chat or player settings must work across multiple Paper servers.</p></div>
+</section>
+<section>
+<p>2. Requirements</p>
+<h2 id="requirements">Check the requirements before installing.</h2>
+<div aria-label="Scrollable table" tabindex="0">
+<div aria-label="Scrollable reference table" class="table-scroll" role="region" tabindex="0"><table>
+<thead><tr><th>Requirement</th><th>When needed</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td>Java matching the server version</td><td>Always</td><td>CoreChatX requires Java 21 or newer, and the runtime must also meet the selected Paper or Velocity release's requirement. The recorded <code>2026.3.2</code> Paper 26.3 / Velocity 4.2.1-SNAPSHOT lab used Java 25. <a href="https://docs.papermc.io/paper/getting-started/#requirements">Paper Java requirements</a>.</td></tr>
+<tr><td>Paper</td><td>Always</td><td>CoreChatX is built against Paper 1.21.11. Paper 26.2 build 112 and Paper 26.3 build 142 were used for the bounded live checks described below; validate the exact build and enabled integrations before production use.</td></tr>
+<tr><td>Velocity</td><td>Network setup only</td><td>Connects chat and player settings across Paper servers.</td></tr>
+<tr><td>LuckPerms</td><td>Optional</td><td>Provides rank prefixes and lets you assign CoreChatX permissions.</td></tr>
+<tr><td>PlaceholderAPI</td><td>Optional</td><td>Install it and the expansions you use on every Paper server that displays those values.</td></tr>
+<tr><td>PAPIProxyBridge</td><td>Optional, Velocity-side placeholders only</td><td>Install it on Velocity and install its Bukkit component plus PlaceholderAPI on every participating Paper backend. A proxy-only installation cannot resolve backend PlaceholderAPI values.</td></tr>
+<tr><td>PremiumVanish</td><td>Optional</td><td>Suppresses hidden players' connection announcements. Install it on Paper for local announcements and on Velocity for proxy-owned network announcements.</td></tr>
+<tr><td>Discord bot</td><td>Optional</td><td>Requires a private token and the Discord intents needed by the features you enable.</td></tr>
+<tr><td>Telegram bot</td><td>Optional</td><td>Requires a private Telegram bot token.</td></tr>
+</tbody>
+</table></div>
+</div>
+<p>LuckPerms, PlaceholderAPI, PremiumVanish, Discord, and Telegram are optional. Leave every integration you do not use disabled.</p>
+</section>
+<section>
+<p>3. Jar files and folders</p>
+<h2 id="artifacts">Place each jar file in the correct plugins folder.</h2>
+<div aria-label="Scrollable table" tabindex="0">
+<div aria-label="Scrollable reference table" class="table-scroll" role="region" tabindex="0"><table>
+<thead><tr><th>Jar file</th><th>Where to place it</th><th>Folder CoreChatX creates</th></tr></thead>
+<tbody>
+<tr><td><code>corechatx-paper-&lt;version&gt;.jar</code></td><td>The <code>plugins/</code> folder of every Paper server using CoreChatX</td><td><code>plugins/CoreChatX/</code></td></tr>
+<tr><td><code>corechatx-velocity-&lt;version&gt;.jar</code></td><td>Velocity's <code>plugins/</code> folder</td><td><code>plugins/corechatx/</code></td></tr>
+</tbody>
+</table></div>
+</div>
+<div><p><strong>Important:</strong> do not place the Paper jar on Velocity or the Velocity jar on Paper. For an existing CoreChatX installation, back up the complete plugin folders and preserve configuration and player data; follow the <a href="#/docs/guides/installation~existing">upgrade instructions</a>. A differently named plugin requires a separate compatibility check before reusing its data.</p></div>
+<h3>Paper creates these main configuration files</h3>
+<div><div class="code-block"><div class="code-header"><span>Plain text</span><div><button aria-expanded="false" class="expand-code" type="button">Expand</button><button aria-label="Copy code" class="copy-code" type="button">Copy</button></div></div><pre tabindex="0"><code>config.yml       messages.yml     chat.yml
+channels.yml     privacy.yml      moderation.yml
+pings.yml        filter.yml       chatitems.yml
+keywords.yml     chatbubbles.yml  storage.yml
+discord.yml      telegram.yml     locales/en_us.yml</code></pre></div></div>
+<h3>Velocity creates these configuration files</h3>
+<div><div class="code-block"><div class="code-header"><span>Plain text</span><div><button aria-expanded="false" class="expand-code" type="button">Expand</button><button aria-label="Copy code" class="copy-code" type="button">Copy</button></div></div><pre tabindex="0"><code>velocity-config.properties
+velocity-discord.yml
+velocity-messages.yml
+velocity-storage.yml
+velocity-advancements.properties</code></pre></div></div>
+</section>
+<section>
+<p>4. First startup</p>
+<h2 id="first-start">Start once to create the default files.</h2>
+<ol>
+<li>Stop the target Paper server or Velocity proxy cleanly.</li>
+<li>Copy the correct CoreChatX jar into that server or proxy's <code>plugins/</code> folder.</li>
+<li>Start the server or proxy once.</li>
+<li>Confirm that startup prints the <code>CORECHATX</code> banner with the version and platform.</li>
+<li>Confirm that the expected CoreChatX data folder and default files were created.</li>
+<li>Stop the server or proxy before changing the mode, server ID, network group, or Velocity configuration.</li>
+<li>Apply the standalone or Velocity instructions below, then restart.</li>
+</ol>
+<p>If the banner does not appear, check that you downloaded the correct jar, placed it in the right folder, and are using the Java version required by that server release. Then read the startup log for the error.</p>
+</section>
+<section>
+<p>5A. Standalone Paper</p>
+<h2 id="standalone">Use this setup for one Paper server.</h2>
+<ol>
+<li>Install only the Paper JAR.</li>
+<li>Open <code>plugins/CoreChatX/config.yml</code>.</li>
+<li>Keep <code>deployment.mode</code> set to <code>STANDALONE</code>.</li>
+<li>Give the Paper server a stable <code>server-id</code>.</li>
+<li>Keep <code>network-features-allowed</code> disabled.</li>
+<li>Keep <code>bridges-allowed</code> enabled only if you plan to use Discord or Telegram.</li>
+<li>Restart after changing the deployment block.</li>
+<li>Configure formats, channels, privacy, moderation, interactive features, languages, and optional integrations.</li>
+</ol>
+<div><div class="code-block"><div class="code-header"><span>YAML</span><div><button aria-expanded="false" class="expand-code" type="button">Expand</button><button aria-label="Copy code" class="copy-code" type="button">Copy</button></div></div><pre tabindex="0"><code class="language-yaml">deployment:
+  mode: "STANDALONE"
+  server-id: "paper-1"
+  network-channel: "corechatx:main"
+  bridges-allowed: true
+  network-features-allowed: false</code></pre></div></div>
+<p>Paper saves player settings, channels, ignores, mutes, nicknames, and linked Discord accounts in YAML by default. For MySQL, configure <code>storage.yml</code>; existing data needs the <a href="#/docs/paper/storage-yml">migration workflow</a>. Cross-server features remain disabled without Velocity.</p>
+<h3>Test the standalone setup</h3>
+<ul>
+<li>Public chat renders with the expected format.</li>
+<li>A channel switch changes the active local channel.</li>
+<li>Private messages, reply settings, player preferences, nicknames, and moderation data remain saved after a normal restart.</li>
+<li>Any enabled Discord or Telegram connection sends and receives through the intended local channel.</li>
+</ul>
+</section>
+<section>
+<p>5B. Velocity network</p>
+<h2 id="velocity">Choose which Paper servers should share chat and settings.</h2>
+<p>Each Paper server joins one CoreChatX group through <code>deployment.network-channel</code>. Servers in the same group share supported chat features and player settings. Servers in different groups remain separate.</p>
+<h3>Write down each server and its group</h3>
+<div aria-label="Scrollable table" tabindex="0">
+<div aria-label="Scrollable reference table" class="table-scroll" role="region" tabindex="0"><table>
+<thead><tr><th>Server name in Velocity</th><th>Unique CoreChatX server ID</th><th>CoreChatX group</th></tr></thead>
+<tbody>
+<tr><td><code>lobby</code></td><td><code>lobby</code></td><td><code>corechatx:main</code></td></tr>
+<tr><td><code>survival-a</code></td><td><code>survival-a</code></td><td><code>corechatx:survival</code></td></tr>
+<tr><td><code>survival-b</code></td><td><code>survival-b</code></td><td><code>corechatx:survival</code></td></tr>
+</tbody>
+</table></div>
+</div>
+<p>Every <code>server-id</code> must be unique and must match that server's registered Velocity backend name, case-insensitively. Protocol 30 uses this identity to correlate authoritative requests and replies.</p>
+<h3>Configure every Paper server in the network</h3>
+<div><div class="code-block"><div class="code-header"><span>YAML</span><div><button aria-expanded="false" class="expand-code" type="button">Expand</button><button aria-label="Copy code" class="copy-code" type="button">Copy</button></div></div><pre tabindex="0"><code class="language-yaml">deployment:
+  mode: "PROXY"
+  server-id: "survival-a"
+  network-channel: "corechatx:survival"
+  bridges-allowed: true
+  network-features-allowed: true</code></pre></div></div>
+<ol>
+<li>Install the Paper jar on every Paper server that should participate.</li>
+<li>Set <code>mode</code> to <code>PROXY</code>.</li>
+<li>Assign a unique, stable <code>server-id</code> matching the registered Velocity backend name.</li>
+<li>Set the exact CoreChatX group in <code>network-channel</code>.</li>
+<li>Enable <code>network-features-allowed</code>.</li>
+</ol>
+<h3>Configure the Velocity proxy</h3>
+<div><div class="code-block"><div class="code-header"><span>Properties</span><div><button aria-expanded="false" class="expand-code" type="button">Expand</button><button aria-label="Copy code" class="copy-code" type="button">Copy</button></div></div><pre tabindex="0"><code class="language-properties"># Comma-separate every allowed CoreChatX group.
+network-channel=corechatx:main,corechatx:survival
+
+# Required for every participating backend when multiple groups are configured.
+backend-groups.lobby=corechatx:main
+backend-groups.survival-a=corechatx:survival
+backend-groups.survival-b=corechatx:survival
+
+player-directory.chat-completions=true
+player-directory.tab-entries=true</code></pre></div></div>
+<p>The <code>backend-groups</code> entries are optional only when exactly one CoreChatX group is configured. With multiple groups, map every participating backend; unmapped or wrong-group traffic is rejected. The mappings also enable pre-backend Discord admission and individual backend monitoring.</p>
+<h3>Restart and test the network</h3>
+<ol>
+<li>Restart Velocity after every proxy configuration change.</li>
+<li>Restart affected Paper servers after changing mode, server ID, or network channel.</li>
+<li>Connect at least one test player to each relevant Paper server.</li>
+<li>Send one eligible <code>NETWORK</code> channel message in both directions.</li>
+<li>Test one cross-server PM and one remote ChatItem preview.</li>
+<li>Switch between Paper servers and confirm that settings, nickname, privacy choices, and the active channel follow the player.</li>
+</ol>
+<div><p>The <code>network-channel</code> value must be exactly the same on Paper and Velocity. The chat channel must also use <code>scope: NETWORK</code> before messages can cross servers.</p></div>
+</section>
+<section>
+<p>6. Optional integrations</p>
+<h2 id="integrations">Configure optional integrations in the correct place.</h2>
+<div aria-label="Scrollable table" tabindex="0">
+<div aria-label="Scrollable reference table" class="table-scroll" role="region" tabindex="0"><table>
+<thead><tr><th>Integration</th><th>One Paper server</th><th>Velocity network</th><th>What you need</th></tr></thead>
+<tbody>
+<tr><td>LuckPerms</td><td>Paper</td><td>Every Paper server that displays chat</td><td>Assign the required CoreChatX permissions and rank metadata.</td></tr>
+<tr><td>PlaceholderAPI</td><td>Paper</td><td>Every Paper server that displays placeholders</td><td>Install every expansion used in your formats.</td></tr>
+<tr><td>PAPIProxyBridge</td><td>Not needed for Paper-owned formats</td><td>Velocity plus every participating Paper backend</td><td>Install the proxy plugin, its Bukkit component, PlaceholderAPI and the expansions on each backend that supplies values.</td></tr>
+<tr><td>PremiumVanish</td><td>The Paper server for local announcements</td><td>Velocity for proxy-owned <code>NETWORK</code> announcements; Paper only where <code>LOCAL</code> announcements are used</td><td>Install and synchronize PremiumVanish according to its own platform documentation. CoreChatX bundles no PremiumVanish API and requires no client install.</td></tr>
+<tr><td>Discord chat and linking</td><td>Paper <code>discord.yml</code></td><td>Velocity <code>velocity-discord.yml</code></td><td>Private bot token and enabled intents.</td></tr>
+<tr><td>Discord server console</td><td>Optional Paper bot</td><td>Optional separate Paper bot for each server</td><td>Use a separate token for every local console bot.</td></tr>
+<tr><td>Telegram</td><td>Paper <code>telegram.yml</code></td><td>The Paper server that sends the message</td><td>Private bot token and valid chat or topic IDs.</td></tr>
+</tbody>
+</table></div>
+</div>
+<p>PremiumVanish support is enabled by default through <code>hooks.premiumvanish</code>. A backend-only installation cannot hide Velocity-owned network announcements: install PremiumVanish on the proxy and keep its backend/proxy state synchronized as its documentation requires.</p>
+<h3>Discord and Telegram checklist</h3>
+<ul>
+<li>Keep <code>deployment.bridges-allowed</code> enabled on the relevant Paper server.</li>
+<li>Enable only the Discord or Telegram features you intend to use.</li>
+<li>Enable outbound export only on CoreChatX channels that should leave Minecraft.</li>
+<li>Map inbound traffic to an existing CoreChatX channel.</li>
+<li>Telegram accepts inbound messages only from explicitly configured chat/topic routes by default; enable <code>allow-unmapped-chats</code> only when the legacy fallback is intentional.</li>
+<li>Telegram and other generic remote sources can activate only custom pings whose <code>use-permission</code> is blank.</li>
+<li>Keep tokens out of screenshots, public logs, public posts, and support messages.</li>
+<li>Enable the Discord Message Content intent when inbound message content is required.</li>
+<li>Enable the privileged Server Members Intent when linked-role admission is used.</li>
+</ul>
+<p>Discord and Telegram URLs shown in configuration examples are non-clickable placeholders for your own server setup.</p>
+</section>
+<section><p>7. Optional advancement synchronization</p>
+<h2 id="advancement-sync">Plan this feature as a coordinated Velocity deployment.</h2>
+<p>Full advancement synchronization is optional and disabled by default. It shares criteria, partial progress, completion dates, and revocations only between Paper backends in the same CoreChatX Velocity group. It requires matching <code>2026.3.4</code> builds, explicit Velocity backend-to-group pins, a unique credential per backend, and a restart after configuration.</p>
+<div><p>Back up each affected CoreChatX plugin folder, complete Minecraft worlds, and the CoreChatX database when MySQL is used before enabling this option. Install the matching Paper and Velocity JARs, start Velocity first, then use the dedicated setup guide to configure and test one group before regular play.</p></div>
+<p><a href="#/docs/guides/advancement-sync">Open advancement synchronization setup</a></p>
+<h3>Optional network death messages</h3>
+<p>Death-message relay is a separate, disabled-by-default feature. Run matching Paper and Velocity builds, use <code>PROXY</code> mode with network features enabled, align backend identity and group mapping, then enable <code>death-messages.network-enabled</code> on every participating Paper backend and reload each backend. The switch controls both sending and receiving. Only unrestricted public death components are relayed; cancelled, hidden, team-restricted, private, or empty messages remain local, and there is no history or replay for an unavailable backend. See the <a href="#/docs/paper/config-yml~optional-death-messages-across-backends">complete death-message setup and limits</a>.</p>
+</section>
+<section><p>8. Existing installations</p>
+<h2 id="existing">Upgrade the whole network and preserve authoritative data.</h2>
+<h3>To 2026.3.4</h3>
+<ol>
+<li>Stop the affected servers; on a network, stop Paper backends before Velocity so final saves can finish. Back up every file and subfolder in the CoreChatX plugin folders, complete Minecraft worlds, and MySQL when used.</li>
+<li>Obtain the matching Paper and Velocity <code>2026.3.4</code> JARs from the release package. The <a href="#/releases">public download catalog</a> and <a href="https://modrinth.com/plugin/corechatx/versions">Modrinth versions</a> list published releases; use the 2026.3.4 entry when it is available.</li>
+<li>Replace the CoreChatX JAR on Velocity and each participating Paper backend with the matching 2026.3.4 JAR. Keep only one CoreChatX JAR per server and leave configuration, runtime files, database and journals intact.</li>
+<li>Before boot, make every Paper <code>deployment.server-id</code> match its Velocity backend name and, for multiple groups, map every participating backend in <code>backend-groups.*</code>.</li>
+<li>Review Telegram inbound routes. Unmapped chats/topics are now denied by default; add explicit routes or deliberately set <code>telegram.inbound.allow-unmapped-chats: true</code> to retain the previous fallback.</li>
+<li>Start Velocity first, then its Paper backends; for standalone, start Paper. Verify that the startup banner shows 2026.3.4, then check chat and player settings.</li>
+</ol>
+<p>CoreChatX <code>2026.3.4</code> retains plugin-message protocol <code>30</code> from <code>2026.3.2</code>; protocol-29 and older JARs are rejected. Deploy matching current builds on Velocity and all participating Paper backends. Upgrading from <code>2026.3.2</code> adds no database migration. V004 remains required because it was introduced by <code>2026.3.1</code>, even when advancement synchronization stays disabled.</p>
+<h3>From 2026.2.6 or earlier</h3>
+<ol><li>Stop the affected servers and back up plugin configuration, complete worlds, live YAML or database data, and any storage journals.</li><li>Replace Paper and Velocity JARs together with matching <code>2026.3.4</code> builds. Protocol-29 and older builds cannot remain in a mixed network.</li><li>Align each proxy-mode <code>server-id</code> with its Velocity backend name and complete every required multi-group mapping before startup.</li><li>Keep YAML if you do not need a database. Legacy <code>storage.sql.*</code> settings do not enable MySQL.</li><li>For existing YAML-to-MySQL data, configure connection settings and use the confirmed <code>/ccxstorage</code> plan/execute workflow. Change the backend only when instructed, then restart.</li><li>Schema V004 adds advancement records for MySQL and applies even with synchronization disabled. With <code>schema-auto-migrate: false</code>, arrange the schema upgrade before startup. Older builds reject schema 4.</li><li>For MySQL-to-YAML rollback, export the latest database data through the rollback workflow; do not replace it with a stale pre-migration archive.</li><li>Review Telegram inbound routes and custom ping permissions before enabling the bridge.</li></ol>
+<p>Only recreate individual configuration files when needed. Preserve <code>storage.yml</code> or <code>velocity-storage.yml</code> and restore the active backend/identity before booting; their defaults select YAML. Never remove player data or transition journals as configuration cleanup.</p>
+<div><p>Back up the complete plugin folders and rehearse migration and rollback with an isolated copy of your own data before opening the server. Follow the <a href="#/docs/guides/migration~validation-scope">preparation checks</a> and the <a href="#/docs/guides/migration">YAML to MySQL guide</a>, then review the <a href="#/docs/reference/changelog">complete release notes</a>.</p></div>
+</section>
+<section>
+<p>9. Backups and ownership</p>
+<h2 id="backup">Back up every folder that contains settings or player data.</h2>
+<div aria-label="Scrollable table" tabindex="0">
+<div aria-label="Scrollable reference table" class="table-scroll" role="region" tabindex="0"><table>
+<thead><tr><th>Setup</th><th>What is saved there</th><th>Folder to back up</th></tr></thead>
+<tbody>
+<tr><td>Standalone Paper with YAML</td><td>Configuration and all locally saved player data</td><td>The complete <code>plugins/CoreChatX/</code> folder</td></tr>
+<tr><td>Paper with Velocity</td><td>Paper-specific configuration and local feature files</td><td>Each Paper server's <code>plugins/CoreChatX/</code> folder</td></tr>
+<tr><td>Velocity network with YAML</td><td>Shared player settings, privacy, moderation, global settings, and Discord links</td><td>The complete <code>plugins/corechatx/</code> folder, including <code>data/groups/</code></td></tr>
+<tr><td>Standalone or Velocity with MySQL</td><td>Authoritative player data in the database; configuration and recovery journals in the plugin folder</td><td>Database backup, verified <code>/ccxstorage backup mysql</code> export, and complete owning plugin folder</td></tr></tbody>
+</table></div>
+</div>
+<p>Stop Paper or Velocity before manually editing live YAML files. When moving or restoring a Velocity setup, keep every folder inside <code>data/groups/</code>; these folders contain the shared data for each CoreChatX group.</p>
+<p>On Velocity, add <code>--scope &lt;group&gt;</code> or <code>--all-scopes</code> to storage checks and backups. Preserve every scope in a multi-group installation.</p></section>
+<section>
+<p>10. Reload or restart</p>
+<h2 id="lifecycle">Know when a reload is enough and when to restart.</h2>
+<div aria-label="Scrollable table" tabindex="0">
+<div aria-label="Scrollable reference table" class="table-scroll" role="region" tabindex="0"><table>
+<thead><tr><th>Change</th><th>Required action</th><th>Reason</th></tr></thead>
+<tbody>
+<tr><td>Paper messages, formats, channels, privacy, moderation, filters, pings, ChatItems, keywords, bubbles, languages, and integrations</td><td><code>/corechatx reload</code></td><td>Paper can apply these changes while running.</td></tr>
+<tr><td>Paper <code>deployment.mode</code></td><td>Restart Paper</td><td>Changes whether this is a standalone or network setup.</td></tr>
+<tr><td>Paper <code>deployment.server-id</code></td><td>Restart Paper</td><td>Changes the unique name CoreChatX uses for that server.</td></tr>
+<tr><td>Paper <code>deployment.network-channel</code></td><td>Restart Paper and use the same value on Velocity</td><td>Moves the server to a different CoreChatX group.</td></tr>
+<tr><td>Any Velocity configuration</td><td>Restart Velocity</td><td>Velocity does not have a CoreChatX reload command.</td></tr>
+<tr><td>Storage backend, namespace/scope, or database configuration</td><td>Owning Paper or Velocity restart</td><td>Existing data transitions first require the storage migration or rollback workflow.</td></tr></tbody>
+</table></div>
+</div>
+<p>When a Velocity group changes, restart every affected Paper server with exactly the same new <code>network-channel</code> value.</p>
+</section>
+<section>
+<p>11. Production validation</p>
+<h2 id="validate">Test the features you enabled before players join.</h2>
+<h3>Installation and chat</h3>
+<ul>
+<li>Confirm the <code>CORECHATX</code> banner on every Paper server and on Velocity, if used.</li>
+<li>Send normal public chat and verify the expected format.</li>
+<li>Switch channels and test both send and receive permissions.</li>
+<li>Test a shortcut in switch mode and one-shot send mode.</li>
+<li>Test permanent and timed <code>/hidechannel</code>, followed by <code>/unhidechannel</code>.</li>
+<li>Test <code>/msg</code>, <code>/reply</code>, disconnect one participant, and confirm the old reply target is cleared.</li>
+<li>Test nickname, real-name lookup, locale, player settings, ignore behavior, and moderation.</li>
+</ul>
+<h3>Interactive features and Velocity</h3>
+<ul>
+<li>Test one PlaceholderAPI value in a trusted template.</li>
+<li>Test mentions, custom pings, notification toggles, and one interactive keyword.</li>
+<li>Open one local ChatItem preview.</li>
+<li>In proxy mode, test a network channel message from each Paper server, one cross-server private message, and one remote ChatItem preview.</li>
+<li>Switch a test player between Paper servers and verify that their settings follow them.</li>
+</ul>
+<h3>Discord and Telegram, if enabled</h3>
+<ul>
+<li>Test messages from Minecraft to Discord or Telegram and back for every configured channel.</li>
+<li>Test Discord linking, unlinking, nickname synchronization, player lists, event mirrors, descriptions, and status messages that you enabled.</li>
+<li>If role admission is active, remove the final allowed role and confirm disconnect plus blocked reconnect.</li>
+<li>Test Telegram messages in both directions and any configured forum topics.</li>
+<li>If Discord ChatItem images are enabled, test an image and its item-inspection selector.</li>
+</ul>
+<h3>Reload check</h3>
+<p>Change one harmless message, run <code>/corechatx reload</code>, and confirm that the new wording appears.</p>
+<div>
+<div>
+<p><strong>Network message missing?</strong> Check <code>PROXY</code> mode, unique server IDs, enabled network features, exactly matching group values, a channel using <code>scope: NETWORK</code>, the CoreChatX Velocity jar, and at least one connected test player.</p>
+</div>
+<div>
+<a href="#/docs/instructions">Continue to configuration</a>
+<a href="#/docs/guides/faq">Open troubleshooting FAQ</a>
+</div>
+</div>
+<h3>Storage and channel preferences</h3><ul><li>Run <code>/ccxstorage status</code> and the check for the selected backend; verify a backup.</li><li>Test both settings-compass choices after reconnect and restart; verify that proxy backend transfers retain the current channel.</li><li>Confirm accepted preference changes survive reload and that temporary database failures do not switch to YAML.</li></ul></section>
+</article>
+</div>

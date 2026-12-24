@@ -2,8 +2,8 @@
 It is intentionally more detailed than the feature list because it documents the files, runtime gates, restart requirements, and safety limits that matter when the plugin is already installed on a server.</p>
 <h2 class="reference-section" id="minimum-expectations">Minimum expectations:<a aria-label="Link to Minimum expectations:" class="heading-anchor" href="#/docs/instructions/before-you-configure~minimum-expectations">#</a></h2>
 <ul>
-<li>Java 21 runtime</li>
-<li>Paper <code>1.21.11</code> for backend servers</li>
+<li>CoreChatX requires Java 21 or newer; the Java runtime must also satisfy the selected Paper or Velocity release</li>
+<li>CoreChatX is built against Paper <code>1.21.11</code>; newer Paper releases require validation on the exact server build before production use</li>
 <li>Velocity for multi-backend network installs</li>
 <li>the Paper CoreChatX jar installed only on Paper backends</li>
 <li>the Velocity CoreChatX jar installed only on Velocity</li>
@@ -12,6 +12,7 @@ It is intentionally more detailed than the feature list because it documents the
 <ul>
 <li>LuckPerms for rank/group metadata and permission assignment</li>
 <li>PlaceholderAPI for dynamic placeholders in server-controlled templates</li>
+<li>PAPIProxyBridge on Velocity, plus its Bukkit component and PlaceholderAPI on each participating Paper backend, for Velocity-owned PlaceholderAPI rendering</li>
 <li>PremiumVanish for suppressing hidden players' join, first-join, and quit announcements</li>
 <li>Discord bot token and required gateway intents for the Discord bridge</li>
 <li>Telegram bot token for the Telegram Bot API long-polling bridge</li>
@@ -64,7 +65,8 @@ It is intentionally more detailed than the feature list because it documents the
 <li>install <code>corechatx-paper-&lt;version&gt;.jar</code> on Paper</li>
 <li>install <code>corechatx-velocity-&lt;version&gt;.jar</code> on Velocity</li>
 </ul>
-<p>When upgrading the 2026.3.0 storage corrections, deploy matching builds on Velocity and every Paper backend in the group. Settings intents, single-player ignore additions/removals, atomic chat-mute updates and first-join claims use new proxy request actions. An older proxy cannot acknowledge these actions, so a mixed deployment can reject or time out mutations. Command success waits for the authority response; a caller timeout does not prove that the write was cancelled. <code>/ignore</code> and <code>/unignore</code> apply the requested final state idempotently, including when an opposite request is still pending. Ignore capacity is checked by the authority.</p>
+<p>CoreChatX <code>2026.3.4</code> uses plugin-message protocol <code>30</code>. Deploy matching builds on Velocity and every participating Paper backend; protocol-29 and older builds are rejected. In <code>PROXY</code> mode, each Paper <code>deployment.server-id</code> must match its registered Velocity backend name, case-insensitively. Multi-group networks must map every participating backend with <code>backend-groups.&lt;server&gt;=&lt;network-channel&gt;</code>; those mappings are optional only when exactly one group is configured.</p>
+<p>Command success for authoritative proxy mutations waits for Velocity's response. A caller timeout does not prove that a write was cancelled, and CoreChatX does not blindly retry a possibly committed write. Check the current state before repeating an operation.</p>
 <p>Proxy moderation refuses public chat and private messages while the player's mute state is still unknown. The request remains asynchronous; the player receives the existing temporary runtime-data-unavailable message and can retry. A delayed negative read cannot override a known mute or cleared state. Velocity's YAML authority also checks normalized nickname uniqueness atomically with each nickname-bearing write, including competing requests for different players.</p>
 <p>Paper's persistent YAML files are loaded strictly. A malformed or unreadable existing file stops storage initialization instead of being treated as empty data. A failed player/global reload also fences subsequent writes and shutdown flushes until the file is repaired and successfully reloaded. Preserve the original file and restore a verified backup or correct its syntax; do not delete live data to force startup.</p>
 <ul>

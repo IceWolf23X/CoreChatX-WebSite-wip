@@ -10,9 +10,14 @@
 <ul>
 <li><code>use-permission</code> and <code>receive-permission</code> are validated</li>
 <li>malformed dynamic permission nodes are warned and individually disabled</li>
+<li>Minecraft senders require the configured Bukkit <code>use-permission</code>; leaving it blank makes activation unrestricted for Minecraft senders</li>
+<li>Discord senders require a configured matching <code>discord-roles</code> entry; an empty list blocks Discord activation even when <code>use-permission</code> is blank</li>
+<li>Telegram and generic remote senders can activate only pings with a blank <code>use-permission</code>; remote metadata cannot grant Bukkit permissions or Discord roles</li>
+<li><code>receive-permission</code>, channel mention rules, recipient selection, and <code>bypass-toggle</code> still apply after activation</li>
 </ul>
 <h2 class="reference-section" id="network-note">Network note:<a aria-label="Link to Network note:" class="heading-anchor" href="#/docs/paper/pings-yml~network-note">#</a></h2>
 <ul>
 <li>when a custom ping is activated in a <code>NETWORK</code> channel, CoreChatX forwards the activated ping metadata with the message so remote backends can deliver the matching actionbar/sound notification locally</li>
 </ul>
+<p><code>/msg</code> and <code>/reply</code> share token rendering on standalone Paper and proxy backends: ChatItems, permission-controlled formatting, keywords and participant mentions. Mention text resolves only the sender or recipient; mention and custom-ping notifications target only the admitted recipient, never the sender, unrelated players or SocialSpy viewers. The receiving backend rechecks the recipient's permissions and preferences. Custom pings still require the sender's Bukkit <code>use-permission</code>; <code>bypass-toggle</code> can override only the recipient's ping toggles. The normal PM bell remains independent.</p>
 <hr/>

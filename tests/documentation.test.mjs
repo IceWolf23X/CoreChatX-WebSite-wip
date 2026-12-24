@@ -43,7 +43,7 @@ test('overview cards select their action using article category', () => {
 // The documentation remains complete while obsolete document provenance disappears.
 test('documentation retains articles and config mounts without Markdown provenance', () => {
   const { COREX_DOCS: docs } = data();
-  assert.equal(docs.articles.length, 67);
+  assert.equal(docs.articles.length, 76);
   assert.equal(docs.articles.filter(article => article.configFile).length, 20);
   assert.ok(!('sourceSnapshot' in docs.meta));
   for (const article of docs.articles) {

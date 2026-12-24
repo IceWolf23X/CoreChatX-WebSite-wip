@@ -7,7 +7,7 @@ from pathlib import Path
 from urllib.parse import unquote, urlparse
 from playwright.sync_api import sync_playwright, expect
 ROOT=Path(__file__).resolve().parents[1]
-REPO='IceWolf23X/CoreChatX-WebSite-wip'
+REPO='IceWolf23X/CoreChatX-website'
 ORIGIN='https://corex.test/'
 
 def asset(name,digest=True):
@@ -25,6 +25,7 @@ def run():
  with sync_playwright() as p:
   b=p.chromium.launch(executable_path=shutil.which('chromium') or None)
   def scenario(api_body=FIXTURE,status=200,snapshot=None):
+   """Load actual website files with isolated public-release responses and no credentials."""
    ctx=b.new_context(viewport={'width':1440,'height':1000})
    mode={'status':status,'body':api_body}
    page=ctx.new_page();page.on('pageerror',lambda e:errors.append(str(e)));page.set_default_timeout(5000)
@@ -36,10 +37,11 @@ def run():
    for el in soup.select('link[rel="icon"]'):el.decompose()
    page.set_content(str(soup))
    page.evaluate("""(mode)=>{window.__githubMode=mode;window.__githubCalls=[];
+    // Emulate only the configured public release API and reject credential-bearing requests.
     window.fetch=async function(url,options){
      __githubCalls.push(url);
      if(options.headers.Authorization || options.credentials!=='omit')throw Error('unexpected credentials');
-     if(!url.startsWith('https://api.github.com/repos/IceWolf23X/CoreChatX-WebSite-wip/releases'))throw Error('Unexpected URL');
+     if(!url.startsWith('https://api.github.com/repos/IceWolf23X/CoreChatX-website/releases'))throw Error('Unexpected URL');
      if(__githubMode.delayMs)await new Promise(resolve=>setTimeout(resolve,__githubMode.delayMs));
      if(__githubMode.status===0)throw TypeError('Offline test');
      return new Response(JSON.stringify(__githubMode.body),{status:__githubMode.status,
@@ -93,7 +95,7 @@ def run():
    assert page.locator('.release-status').inner_text()
    ctx.close()
   checks.append('offline, rate-limit, not-found and server-error preserve and label the fallback')
-  ctx,page,calls,mode=scenario(status=500)
+  ctx,page,calls,mode=scenario(status=500,snapshot={"releases":[]})
   page.evaluate("CCX.navigate('#/releases')");expect(page.locator('.release-status')).to_have_attribute('data-status','error')
   expect(page.locator('.release-empty h2')).to_have_text('Release list unavailable.')
   expect(page.locator('[data-releases-github]')).to_have_attribute('href',f'https://github.com/{REPO}/releases')

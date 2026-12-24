@@ -16,14 +16,17 @@
 <li>test one ChatItem preview locally</li>
 <li>if Discord ChatItem images are enabled, test an image plus its item-inspection selector</li>
 <li>in proxy mode, test one network channel message from each backend</li>
+<li>in proxy mode, confirm each Paper <code>server-id</code> matches its Velocity backend name and every multi-group backend mapping is complete</li>
 <li>in proxy mode, test one cross-backend PM</li>
 <li>in proxy mode, test one cross-backend ChatItem preview click</li>
 <li>test Discord outbound and inbound if enabled</li>
 <li>test Discord link/unlink, nickname sync, player list, event/connection mirrors, descriptions, and status messages for every feature you enable</li>
 <li>if Discord role admission is enabled, remove the final allowed role while the player is online and confirm disconnect plus blocked reconnect</li>
 <li>test Telegram outbound, inbound, and topic routing if enabled</li>
+<li>confirm an unmapped Telegram source is denied unless the legacy fallback was deliberately enabled</li>
 <li>test mute, mutechat, clear chat, social spy, ignore, and PM toggle behavior</li>
 <li>run <code>/corechatx reload</code> after a harmless wording change and confirm it applies</li>
+<li>after startup or reload, allow renderer preparation to finish and verify both a native ChatItem preview and any enabled Discord image path</li>
 </ul>
 <h2 class="reference-section" id="for-source-builds-useful-checks-are">For source builds, useful checks are:<a aria-label="Link to For source builds, useful checks are:" class="heading-anchor" href="#/docs/reference/production-validation-checklist~for-source-builds-useful-checks-are">#</a></h2>
 <div class="code-block"><div class="code-header"><span>Shell</span><div><button aria-label="Copy code" class="copy-code" type="button">Copy</button></div></div><pre tabindex="0"><code class="language-bash">mvn<span class="w"> </span>clean<span class="w"> </span><span class="nb">test</span>

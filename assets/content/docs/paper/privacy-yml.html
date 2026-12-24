@@ -15,5 +15,8 @@
 <li><code>ignore.public-chat-mode</code> accepts <code>off</code>, <code>notifications-only</code>, or <code>hide-message</code>; invalid values fall back to <code>notifications-only</code></li>
 <li><code>ignore.block-mentions-from-ignored</code> is a legacy compatibility switch: it can disable <code>notifications-only</code>, but an explicit <code>hide-message</code> still suppresses both the public message and its notifications</li>
 <li>none of these public-chat modes changes PM blocking: ignored players remain unavailable to <code>/msg</code> and <code>/reply</code></li>
+<li>remote PM admission is separate from privacy and cooldown checks: CoreChatX permits one in-flight remote request per sender and at most <code>1,024</code> globally, including when cooldown is disabled or bypassed</li>
+<li>a local publish failure releases the reservation without consuming cooldown; successful proxy publication consumes the configured cooldown immediately, and a later rejection or timeout does not refund it</li>
+<li>results, expiry, sender quit, reload, and shutdown release the pending reservation; late results cannot revive a retired request</li>
 </ul>
 <hr/>

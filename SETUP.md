@@ -1,6 +1,6 @@
 # SETUP — dallo ZIP al sito CoreX funzionante
 
-> **Sito WIP:** la repository è già pubblicata e si aggiorna con commit e push. Per la prima pubblicazione da un pacchetto nuovo, consulta [docs/DEPLOY_WIP.md](docs/DEPLOY_WIP.md) e usa `node tools/publish-wip.mjs`. Il deploy Pages via Actions è incluso.
+> **Repository esistenti:** la WIP è privata e il suo vecchio sito Pages non è pubblico. Le release e i download del tema usano `IceWolf23X/CoreChatX-website`. Per aggiornare il codice si usano commit/push autorizzati separatamente; la guida di prima pubblicazione WIP descrive un pacchetto nuovo e non va usata per ricreare le repository esistenti.
 
 Questa guida riguarda **l'uso del tema website**, non l'installazione del plugin Minecraft.
 Le pagine del sito rimangono in inglese; questa guida operativa è in italiano.
@@ -14,7 +14,7 @@ Le pagine del sito rimangono in inglese; questa guida operativa è in italiano.
 
 Per consultare il sito o modificare testi/immagini non servono Node.js, Python, npm, un server o una compilazione. I file JavaScript sono normali script locali, non moduli che devono essere caricati con `fetch()`.
 
-La gallery arriva volutamente **vuota**, con il placeholder già previsto: non sono inclusi screenshot di gioco inventati. Aggiungi i tuoi file seguendo il punto 3.
+La preview usa un fotogramma locale della demo Customization. Sostituisci la sua voce in `images` con i tuoi screenshot seguendo il punto 3.
 
 ## 2. Dove si modifica ogni cosa
 
@@ -30,7 +30,7 @@ La gallery arriva volutamente **vuota**, con il placeholder già previsto: non s
 | Etichette di ricerca, navigazione, copia, controlli della gallery | `assets/js/data/ui-text.js` |
 | Quali default vengono pubblicati dalla repository privata | `tools/config-sync-map.mjs` |
 
-Salva il file e ricarica il browser. Le modifiche a home, identità e interfaccia non richiedono una build. Dopo una modifica a un corpo HTML della wiki esegui il comando del punto 2.1 prima di verificare o pubblicare.
+Salva il file e ricarica il browser. Per aggiornare anche l’HTML iniziale del sito pubblico segui la sequenza di generazione nel README. Il generatore della sitemap produce le pagine statiche, incluse quelle degli articoli nuovi. Dopo una modifica a un corpo HTML della wiki esegui il comando del punto 2.1 prima di verificare o pubblicare.
 
 **La rigenerazione necessaria per i config riguarda i file originali** (`.yml`, `.properties`, ecc.): questi vengono impacchettati in un bundle JavaScript per essere disponibili anche offline. Non modificare a mano `assets/js/generated/config-files.js`. Lo snapshot delle release GitHub può essere aggiornato separatamente per la consultazione offline: vedi il punto 11.
 
@@ -46,6 +46,7 @@ I corpi degli articoli sono file HTML leggibili in `assets/content/docs/`, uno p
 ```bash
 node tools/build-docs-bundle.mjs .
 node tools/build-docs-bundle.mjs . --check
+node tools/build-sitemap.mjs .
 node tests/validate-theme.mjs
 ```
 
@@ -139,7 +140,7 @@ Controlla **entrambi** questi file nel website:
 - `.github/workflows/sync-plugin-configs.yml`: nello step `Check out private plugin source`, `repository` e `ref` selezionano ciò che Actions scarica.
 - `tools/config-sync-map.mjs`: `SOURCE_REPOSITORY` e `SOURCE_REF` descrivono la provenienza nel bundle. Devono coincidere con il checkout; non modificano automaticamente il workflow.
 
-Il pacchetto punta a `IceWolf23X/CoreChatX-plugin`, branch **`codex/fix-source-audit`**. La copia legge i file presenti in quel branch, non i config di un server avviato, non modifiche locali non pubblicate e non l'ultimo tag per magia.
+Il pacchetto punta a `IceWolf23X/CoreChatX-plugin`, branch **`master`**. La copia legge i file presenti in quel branch, non i config di un server avviato, non modifiche locali non pubblicate e non l'ultimo tag per magia.
 
 Verifica anche la lista `CONFIG_FILES`: contiene i percorsi dei soli default autorizzati. Il template `generated/velocity-advancements.properties`, con `source: null`, è un template mantenuto nel sito, **non** un file copiato dalla cartella resources del plugin.
 
@@ -171,7 +172,7 @@ Questo passaggio evita di dover premere Run workflow a ogni aggiornamento.
 
 1. Copia `docs/examples/plugin-repository-notify.yml` **nella repository privata del plugin**, con il nome `.github/workflows/notify-website-config-sync.yml`.
 2. In quel file sostituisci `OWNER/WEBSITE_REPOSITORY` con il nome reale del website, ad esempio `IceWolf23X/CoreChatX-WebSite-wip`.
-3. Controlla `branches: [codex/fix-source-audit]` e `paths`: devono corrispondere al branch e ai percorsi che vuoi osservare nel plugin.
+3. Controlla `branches: [master]` e `paths`: devono corrispondere al branch e ai percorsi che vuoi osservare nel plugin.
 4. Crea un altro fine-grained PAT limitato alla sola repository **website**, con **Contents: Read and write**. Questo permesso è richiesto dall'endpoint `repository_dispatch`; non basta “Actions: write”. [3]
 5. Salvalo nei secret Actions della repository **plugin**, col nome `COREX_WEBSITE_DISPATCH_TOKEN`.
 6. Pubblica il notifier e avvialo manualmente una volta dal tab Actions del plugin.
@@ -180,7 +181,7 @@ Questo passaggio evita di dover premere Run workflow a ogni aggiornamento.
 Flusso risultante:
 
 ```text
-push di un default nei percorsi osservati del plugin / codex/fix-source-audit
+push di un default nei percorsi osservati del plugin / master
     → notifier del plugin
     → repository_dispatch sul website
     → checkout privato con token di sola lettura
@@ -189,7 +190,7 @@ push di un default nei percorsi osservati del plugin / codex/fix-source-audit
     → commit nel website
 ```
 
-Il notifier incluso invia solo un evento: **non trasmette un commit/tag da usare come sorgente**. Il workflow del website scarica il `ref` configurato. Il comportamento predefinito è sincronizzare `codex/fix-source-audit` dopo push rilevanti, NON sincronizzare solo release. Per adottare una politica basata sui tag devi allineare anche il checkout a un tag/ref validato: cambiare soltanto il trigger non basta.
+Il notifier incluso invia solo un evento: **non trasmette un commit/tag da usare come sorgente**. Il workflow del website scarica il `ref` configurato. Il comportamento predefinito è sincronizzare `master` dopo push rilevanti, NON sincronizzare solo release. Per adottare una politica basata sui tag devi allineare anche il checkout a un tag/ref validato: cambiare soltanto il trigger non basta.
 
 Non aggiungere a questi workflow esecuzioni da pull request non fidate con accesso ai token. Nessun codice del plugin viene compilato o eseguito dal sync: vengono letti solo i file elencati.
 
@@ -297,7 +298,7 @@ configurata in `assets/js/data/site-config.js` → `releases`:
 
 ```js
 owner: 'IceWolf23X',
-repository: 'CoreChatX-WebSite-wip'
+repository: 'CoreChatX-website'
 ```
 
 1. Nella repository website apri **Releases → Draft a new release**.
@@ -330,3 +331,7 @@ Non inserire token nei JS: le release devono essere pubbliche.
 
 **Guida completa:** [docs/GITHUB_RELEASES.md](docs/GITHUB_RELEASES.md), con pattern degli
 asset, cache, errori, API, snapshot, trigger GitHub, migrazione dal vecchio folder e riuso CoreX.
+
+## Privacy and sitemap
+
+See [Privacy and crawl-discovery maintenance](docs/PRIVACY_AND_SEO.md) for editable notice content, controller/contact, canonical page inventory and required generation checks.

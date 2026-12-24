@@ -43,7 +43,7 @@ jobs:
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           repository: IceWolf23X/CoreChatX-plugin
-          ref: codex/fix-source-audit
+          ref: master
           token: ${{ secrets.COREX_PLUGIN_READ_TOKEN }}
           path: .sync/plugin
           persist-credentials: false
@@ -53,6 +53,9 @@ jobs:
 
       - name: Rebuild offline configuration bundle
         run: node tools/build-config-bundle.mjs .
+
+      - name: Refresh static documentation defaults
+        run: node tools/build-sitemap.mjs .
 
       - name: Validate website theme data
         run: node tests/validate-theme.mjs
@@ -69,7 +72,7 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add synced-configs assets/js/generated/config-files.js
+          git add synced-configs assets/js/generated/config-files.js 'docs/*/*/index.html'
           git commit -m "docs: sync CoreChatX configuration defaults"
           git pull --rebase origin "$DEFAULT_BRANCH"
           git push origin "HEAD:$DEFAULT_BRANCH"

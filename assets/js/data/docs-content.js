@@ -3,8 +3,9 @@ window.COREX_DOCS = {
   "schemaVersion": 2,
   "meta": {
     "product": "CoreChatX",
-    "articleCount": 67,
-    "editingModel": "Article HTML is maintained in assets/content/docs/. This file contains the catalog; tools/build-docs-bundle.mjs assembles the offline bodies."
+    "articleCount": 76,
+    "editingModel": "Article HTML is maintained in assets/content/docs/. This file contains the catalog; tools/build-docs-bundle.mjs assembles the offline bodies.",
+    "pluginVersion": "2026.3.4"
   },
   "groups": [
     {
@@ -15,6 +16,11 @@ window.COREX_DOCS = {
     {
       "id": "getting-started",
       "label": "Getting started",
+      "icon": "compass"
+    },
+    {
+      "id": "guides",
+      "label": "Setup & migration",
       "icon": "compass"
     },
     {
@@ -712,6 +718,78 @@ window.COREX_DOCS = {
       "description": "Wiki content, configuration snapshots, release boundaries and public references.",
       "icon": "book",
       "bodyFile": "assets/content/docs/reference/source-notes.html"
+    },
+    {
+      "id": "guides/features",
+      "group": "guides",
+      "title": "Feature reference",
+      "description": "Features and responsibilities on standalone Paper and Velocity networks.",
+      "icon": "book",
+      "bodyFile": "assets/content/docs/guides/features.html"
+    },
+    {
+      "id": "guides/installation",
+      "group": "guides",
+      "title": "Installation and upgrades",
+      "description": "Platform requirements, dependency placement, first start and upgrades to 2026.3.4.",
+      "icon": "book",
+      "bodyFile": "assets/content/docs/guides/installation.html"
+    },
+    {
+      "id": "guides/advancement-sync",
+      "group": "guides",
+      "title": "Advancement synchronization setup",
+      "description": "Enable full advancement synchronization with group pins and authenticated endpoints.",
+      "icon": "book",
+      "bodyFile": "assets/content/docs/guides/advancement-sync.html"
+    },
+    {
+      "id": "guides/migration",
+      "group": "guides",
+      "title": "Choose a storage migration",
+      "description": "Choose the complete backup-first storage migration for your platform.",
+      "icon": "book",
+      "bodyFile": "assets/content/docs/guides/migration.html"
+    },
+    {
+      "id": "guides/migration-paper",
+      "group": "guides",
+      "title": "Paper YAML-to-MySQL migration",
+      "description": "Standalone Paper migration in 15 steps, with rollback and recovery.",
+      "icon": "book",
+      "bodyFile": "assets/content/docs/guides/migration-paper.html"
+    },
+    {
+      "id": "guides/migration-velocity",
+      "group": "guides",
+      "title": "Velocity YAML-to-MySQL migration",
+      "description": "Velocity all-group migration in 15 steps, with rollback and recovery.",
+      "icon": "book",
+      "bodyFile": "assets/content/docs/guides/migration-velocity.html"
+    },
+    {
+      "id": "guides/faq",
+      "group": "guides",
+      "title": "Frequently asked questions",
+      "description": "Answers about installation, player controls, bridges, storage and troubleshooting.",
+      "icon": "book",
+      "bodyFile": "assets/content/docs/guides/faq.html"
+    },
+    {
+      "id": "guides/plugin-comparisons",
+      "group": "guides",
+      "title": "Feature comparisons and switching",
+      "description": "Feature comparisons, configuration examples and plugin replacement boundaries.",
+      "icon": "book",
+      "bodyFile": "assets/content/docs/guides/plugin-comparisons.html"
+    },
+    {
+      "id": "reference/changelog",
+      "group": "reference",
+      "title": "Release changelog",
+      "description": "Release notes from 2026.1.0 through 2026.3.4, newest first.",
+      "icon": "book",
+      "bodyFile": "assets/content/docs/reference/changelog.html"
     }
   ]
 };

@@ -3,7 +3,7 @@
 ## Runtime
 
 ```text
-index.html (empty shell)
+index.html (pre-rendered landing page)
   -> site-config.js       product identity, links, asset paths, theme palette
   -> ui-text.js           interface wording
   -> landing-content.js   landing data
@@ -17,6 +17,12 @@ index.html (empty shell)
 Landing, identity and interface-data changes do not require editing entrypoint HTML or renderer code. Article prose is edited in its dedicated HTML source.
 
 Wiki metadata is maintained in `docs-content.js`, while each article body lives in `assets/content/docs/<article-id>.html`. `tools/build-docs-bundle.mjs` assembles those sources into `assets/js/generated/docs-bodies.js`; both the routed wiki and `reference.html` load the catalog and bundle before reading the same data. Article tools link to the full HTML reference. Stable anchors remain in the page sources.
+
+## Static routes
+
+The sitemap builder invokes `tools/public-pages.mjs` to generate the public HTML from the same data and renderer. Commit the generated directory indexes when publishing from the repository root. Packaging copies only those exact indexes into the artifact, leaving internal Markdown out of Pages. Keep the root shell and SVG symbols in `index.html`. The builder replaces the contents of `app-root` on the homepage and reference.
+
+A generated document carries its initial route in `body[data-route]`. On HTTP the application converts wiki links, search results and old hash bookmarks to directory URLs, preserving section fragments. Releases use one canonical directory with hash selectors for individual versions. On disk, open the root index to use the original hash router. Feature links there open related local documentation.
 
 ## Code highlighting
 

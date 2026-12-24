@@ -26,10 +26,13 @@ Inbound bridge messages can also bring Discord or Telegram messages back into co
 <li>Discord console command relay and live console-log mirroring</li>
 <li>rendered Discord ChatItem images and per-item inspection menus</li>
 </ul>
+<p>Discord death mirrors and cross-backend network deaths share one public eligibility rule: cancelled, hidden, blank, or main-scoreboard team-restricted deaths are not exported. Advancement mirrors keep their existing behavior.</p>
 <p>Discord role-based admission requires the privileged <strong>Server Members Intent</strong>. When
 the gate is enabled, CoreChatX checks the linked member at login and reacts to live
 role or guild-membership changes: an affected online player is disconnected, and the
 same gate prevents reconnection until access is restored.</p>
+<p>Telegram inbound denies unmapped chats and topics by default. Add explicit routes for every allowed source; enable the legacy default-channel fallback only when that wider access is intentional. Telegram and other generic remote senders can activate only custom pings with a blank <code>use-permission</code>.</p>
+<p>Paper bridge exports, emoji lookups, and standalone Discord ChatItem uploads share bounded admission and request lifetimes. During overload, an external export can be dropped with a throttled diagnostic while Minecraft chat continues. Velocity's JDA transport has its own bounded queues and transfer admission.</p>
 <p>The bridge layer is treated as part of the chat system, not as a separate external pipe with unrelated routing rules.</p>
 <p>That matters because channel rules, formatting, network behavior, and bridge routing should agree with each other.
 If they do not, players notice.

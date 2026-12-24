@@ -1,7 +1,10 @@
 {
   "schemaVersion": 1,
   "sourceRepository": "IceWolf23X/CoreChatX-plugin",
-  "sourceRef": "codex/fix-source-audit",
-  "sourceCommit": "eb06bd05f2a4d952ee7fee6323e3f52b32d7b145",
-  "filesChanged": 3
+  "sourceRef": "master",
+  "sourceCommit": "3e120e246d8058925abd57c2ffa1030cf8d71cf5",
+  "filesChanged": 18,
+  "sourceVersion": "2026.3.4",
+  "sourceState": "local-working-tree",
+  "lineEndingPolicy": "LF-normalized public defaults"
 }

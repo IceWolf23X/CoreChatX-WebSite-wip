@@ -1,12 +1,14 @@
 # Download e release da GitHub
 
-La sorgente dei download è **`IceWolf23X/CoreChatX-WebSite-wip` → Releases**.
+La sorgente dei download è **`IceWolf23X/CoreChatX-website` → Releases**.
+Il catalogo legge i metadati e gli asset effettivamente pubblicati nella repository pubblica. Questa configurazione è indipendente dal checkout locale del sito e non implica che il relativo codice sia stato committato, caricato o distribuito.
+
 La repository privata del plugin non viene interrogata dal browser. I JAR sono allegati
 alle release pubbliche del website: non fanno parte del suo albero di file né dello ZIP del tema.
 
 ## 1. Pubblicare una nuova versione
 
-1. Apri la repository **CoreChatX-WebSite-wip**, non CoreChatX-plugin.
+1. Apri la repository pubblica **CoreChatX-website**, non CoreChatX-plugin né il checkout privato CoreChatX-WebSite-wip.
 2. Entra in **Releases → Draft a new release**.
 3. Seleziona/crea il tag, per esempio `v2026.3.2` oppure `2026.3.2`.
 4. Scrivi il titolo e il changelog nella descrizione della release. Il corpo è Markdown:
@@ -32,7 +34,7 @@ In `assets/js/data/site-config.js`:
 releases: {
   provider: 'github',
   owner: 'IceWolf23X',
-  repository: 'CoreChatX-WebSite-wip',
+  repository: 'CoreChatX-website',
   cacheMinutes: 15,
   requestTimeoutMs: 10000,
   maxPages: 10,

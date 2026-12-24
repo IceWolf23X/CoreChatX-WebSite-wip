@@ -1,0 +1,388 @@
+<header>
+<div>
+<p>Plugin tags &amp; comparisons</p>
+<h2>Which plugins can CoreChatX replace?</h2>
+<p>Find a plugin you already know and see how CoreChatX handles the same job. Compare formatting, channels, private messages, moderation, item previews, and Discord connections.</p>
+<p>Browse <strong>24 plugin and module comparisons</strong>, find the configuration for each job, and check what you should keep before switching.</p>
+<div>
+<a href="#/docs/guides/plugin-comparisons~plugin-index">Find your plugin</a>
+<a href="#/docs/guides/installation">Install CoreChatX</a>
+</div>
+</div>
+</header>
+<div>
+<article>
+<section>
+<h2 id="plugin-index">Browse tags or choose a plugin.</h2>
+<h3>Plugin index (A–Z)</h3>
+<div>
+<p><strong>Scope:</strong> these comparisons cover CoreChatX <strong>2026.3.4</strong> on Paper servers and Velocity networks that meet the current setup requirements. They describe replacements for specific uses, rather than identical commands, APIs, configuration files, or every feature in another plugin.</p>
+<p>Based on the linked project documentation, reviewed on <time datetime="2026-09-11">11 September 2026</time>. Check the version you use before switching. Plugin names identify independent projects; inclusion does not imply affiliation or endorsement.</p>
+</div>
+</section>
+<section>
+<h2 id="coverage">Start with the job you want to replace.</h2>
+<p>You do not need every CoreChatX feature. Match the functions you currently use to the settings below, then read the relevant plugin comparisons for differences.</p>
+<p id="coverage-scroll-help"><small>On smaller screens, scroll the table sideways to read all three columns. With a keyboard, focus the table and use the arrow keys.</small></p>
+<div aria-describedby="coverage-scroll-help" aria-label="Feature replacement map" role="region" tabindex="0">
+<div aria-label="Scrollable reference table" class="table-scroll" role="region" tabindex="0"><table>
+<caption>CoreChatX 2026.3.4 replacement map</caption>
+<thead><tr><th scope="col">Your current job</th><th scope="col">CoreChatX configuration</th><th scope="col">Check before replacing it</th></tr></thead>
+<tbody>
+<tr><th scope="row"><a href="#/docs/guides/plugin-comparisons~formatting">Ranks and chat layout</a></th><td><a href="#/docs/paper/chat-yml">chat.yml</a> and per-channel formats</td><td>Keep the permission and placeholder providers; convert the format syntax.</td></tr>
+<tr><th scope="row"><a href="#/docs/guides/plugin-comparisons~channels">Global, local, and staff channels</a></th><td><a href="#/docs/paper/channels-yml">channels.yml</a>: scope, access, shortcuts, and bridge exports</td><td>Permission-based channels do not recreate towns, factions, or player-created parties.</td></tr>
+<tr><th scope="row"><a href="#/docs/guides/plugin-comparisons~communication">PMs, replies, ignores, and social spy</a></th><td><a href="#/docs/reference/command-reference">Commands</a>, <a href="#/docs/paper/privacy-yml">privacy.yml</a>, and player settings</td><td>Choose one command owner. Review staff bypass and transfer requirements for old player data.</td></tr>
+<tr><th scope="row"><a href="#/docs/guides/plugin-comparisons~moderation">Mutes and basic spam controls</a></th><td><a href="#/docs/paper/moderation-yml">moderation.yml</a>, chat cooldowns, and <a href="#/docs/paper/filter-yml">filter.yml</a></td><td>Word censoring is not regex scripting, a ban system, or sign/command filtering.</td></tr>
+<tr><th scope="row"><a href="#/docs/guides/plugin-comparisons~previews">Item and inventory sharing</a></th><td><a href="#/docs/paper/chatitems-yml">chatitems.yml</a></td><td>Snapshots are temporary and read-only. Other plugins' addons and APIs are not imported.</td></tr>
+<tr><th scope="row"><a href="#/docs/guides/plugin-comparisons~example-keywords">Clickable chat keywords</a></th><td><a href="#/docs/paper/keywords-yml">keywords.yml</a>: tokens, renderers, permissions, and channels</td><td>Configure each token and its destination. A click action does not implement the command it runs.</td></tr>
+<tr><th scope="row"><a href="#/docs/guides/plugin-comparisons~appearance">Overhead player chat</a></th><td><a href="#/docs/paper/chatbubbles-yml">chatbubbles.yml</a> and per-channel controls</td><td>Bubbles stay on the local backend; NPC dialogue and general holograms are separate.</td></tr>
+<tr><th scope="row"><a href="#/docs/guides/plugin-comparisons~discord">Discord chat and account linking</a></th><td><a href="#/docs/paper/discord-yml">Paper discord.yml</a> or <a href="#/docs/velocity/velocity-discord-yml">Velocity discord.yml</a></td><td>Use the correct bot owner for your deployment. Role admission is not bidirectional rank synchronization.</td></tr>
+</tbody>
+</table></div>
+</div>
+</section>
+<section>
+<h2 id="formatting">Chat formatting</h2>
+<p>Use one formatter to control player names, rank prefixes, colors, and message layout.</p>
+<div>
+<section aria-labelledby="essentialsx-chat-title" id="essentialsx-chat">
+<h3 id="essentialsx-chat-title">EssentialsX Chat</h3>
+<p><strong>Used for:</strong> Group-based chat formats, prefixes, suffixes, and colors in the EssentialsX suite.</p>
+<p><strong>How CoreChatX replaces this use:</strong> CoreChatX can take over public-chat formatting through <code>chat.yml</code>, LuckPerms rank prefixes, primary-group formats, and optional PlaceholderAPI values. Channel-specific formats live in <code>channels.yml</code>.</p>
+<p><strong>Scope and differences:</strong> This replaces the chat-formatting role. Keep EssentialsX if you use its homes, warps, economy, kits, or other commands. Recreate formats with CoreChatX placeholders; the EssentialsX Chat configuration is not imported.</p>
+<p><a href="https://essentialsx.net/wiki/modules">Official project documentation</a> <span aria-hidden="true">·</span> <a href="#/docs/paper/chat-yml">CoreChatX setup and features</a></p>
+</section>
+<section aria-labelledby="lpc-title" id="lpc">
+<h3 id="lpc-title">LPC / LuckPermsChat</h3>
+<p><strong>Used for:</strong> Chat formatting with LuckPerms prefixes, group formats, RGB colors, and PlaceholderAPI support.</p>
+<p><strong>How CoreChatX replaces this use:</strong> CoreChatX can replace this formatter using <code>public-chat.format</code> and <code>public-chat.group-formats</code> in <code>chat.yml</code>. It reads LuckPerms metadata and supports MiniMessage templates.</p>
+<p><strong>Scope and differences:</strong> LuckPerms stays installed to manage permissions and ranks. Rebuild LPC templates and check any world or server contexts you rely on; the two plugins do not share a configuration format.</p>
+<p><a href="https://modrinth.com/plugin/lpc-free">Official project documentation</a> <span aria-hidden="true">·</span> <a href="#/docs/paper/chat-yml">CoreChatX setup and features</a></p>
+</section>
+<section aria-labelledby="deluxechat-title" id="deluxechat">
+<h3 id="deluxechat-title">DeluxeChat</h3>
+<p><strong>Used for:</strong> Configurable chat formats with hover and click actions, placeholders, private messaging, and BungeeCord options.</p>
+<p><strong>How CoreChatX replaces this use:</strong> CoreChatX covers formatted public chat, MiniMessage hover/click actions, and <code>/msg</code> / <code>/reply</code>. Group and channel formats define the layout; network messages run through the CoreChatX Velocity setup.</p>
+<p><strong>Scope and differences:</strong> Convert formats manually. DeluxeChat format-priority permissions and recipient-dependent relational placeholders are not interchangeable with CoreChatX primary-group formatting. A BungeeCord installation must move to a supported Velocity setup for CoreChatX network chat.</p>
+<p><a href="https://wiki.helpch.at/clips-plugins/deluxechat/config.yml-explained">Official project documentation</a> <span aria-hidden="true">·</span> <a href="#/docs/paper/chat-yml">CoreChatX setup and features</a></p>
+</section>
+<section aria-labelledby="chatex-title" id="chatex">
+<h3 id="chatex-title">ChatEx</h3>
+<p><strong>Used for:</strong> Chat prefixes and suffixes, join/quit messages, word controls, chat clearing, and other chat-management features.</p>
+<p><strong>How CoreChatX replaces this use:</strong> CoreChatX covers the chat-formatting role, customizable join/quit messages, word censoring, repeat checks, and <code>/clearchat</code>. Configure these in <code>chat.yml</code>, <code>messages.yml</code>, <code>filter.yml</code>, and <code>moderation.yml</code>.</p>
+<p><strong>Scope and differences:</strong> ChatEx also documents tab-list prefix/suffix formatting and advertisement blocking. CoreChatX chat formatting does not replace a tab-list manager or a dedicated advertisement detector.</p>
+<p><a href="https://www.spigotmc.org/resources/chatex.71041/">Official project documentation</a> <span aria-hidden="true">·</span> <a href="#/docs/guides/features~moderation">CoreChatX setup and features</a></p>
+</section>
+</div>
+</section>
+<section>
+<h2 id="channels">Channels and network chat</h2>
+<p>CoreChatX uses Paper for standalone servers and Paper plus Velocity for networks. Network channels and private messages stay inside the configured CoreChatX network group.</p>
+<div>
+<section aria-labelledby="venturechat-title" id="venturechat">
+<h3 id="venturechat-title">VentureChat</h3>
+<p><strong>Used for:</strong> Public and private channels, local-distance chat, network channels, permissions, formatting, and moderation tools.</p>
+<p><strong>How CoreChatX replaces this use:</strong> CoreChatX can take over global, local, staff, and custom channels with separate send/receive permissions. Use <code>NETWORK</code>, <code>SERVER</code>, or <code>LOCAL_RADIUS</code> in <code>channels.yml</code>; private messages and social spy are included.</p>
+<p><strong>Scope and differences:</strong> CoreChatX uses a different channel and permission model. Its player mutes do not reproduce VentureChat's per-channel mute model, and <code>/clearchat</code> is not selective removal of individual messages. Rebuild channel access and use the supported Velocity topology.</p>
+<p><a href="https://www.spigotmc.org/resources/venturechat.771/">Official project documentation</a> <span aria-hidden="true">·</span> <a href="#/docs/guides/features~channels">CoreChatX setup and features</a></p>
+</section>
+<section aria-labelledby="huskchat-title" id="huskchat">
+<h3 id="huskchat-title">HuskChat</h3>
+<p><strong>Used for:</strong> Proxy or standalone chat with channels, private messages, spy tools, filters, and configurable formatting.</p>
+<p><strong>How CoreChatX replaces this use:</strong> CoreChatX covers channels, one-to-one <code>/msg</code> and <code>/reply</code>, staff social spy, cooldowns, and configurable word censoring. Install CoreChatX on Velocity and each connected Paper backend for network use.</p>
+<p><strong>Scope and differences:</strong> HuskChat group DMs and its machine-learning profanity checker are separate features that CoreChatX does not reproduce. Move MineDown formats to CoreChatX MiniMessage templates. A proxy-only HuskChat deployment needs Paper-side CoreChatX jars as well.</p>
+<p><a href="https://william278.net/project/huskchat">Official project documentation</a> <span aria-hidden="true">·</span> <a href="#/docs/guides/installation~velocity">CoreChatX setup and features</a></p>
+</section>
+<section aria-labelledby="carbonchat-title" id="carbonchat">
+<h3 id="carbonchat-title">Carbon Chat</h3>
+<p><strong>Used for:</strong> Configurable channels, local chat, network messaging, ignores, mutes, item links, and player mentions.</p>
+<p><strong>How CoreChatX replaces this use:</strong> CoreChatX covers those communication roles with channel scopes, player privacy controls, moderation, ChatItem previews, and mentions. Velocity routes messages between Paper servers in the same CoreChatX group.</p>
+<p><strong>Scope and differences:</strong> Carbon's Redis/NATS/RabbitMQ transport, party system, and dedicated Towny, FactionsUUID, or mcMMO channels are not CoreChatX features. Permission-based channels do not automatically recreate town, faction, or party membership.</p>
+<p><a href="https://modrinth.com/plugin/carbon">Official project documentation</a> <span aria-hidden="true">·</span> <a href="#/docs/guides/features~network">CoreChatX setup and features</a></p>
+</section>
+<section aria-labelledby="chatchat-title" id="chatchat">
+<h3 id="chatchat-title">ChatChat (HelpChat)</h3>
+<p><strong>Used for:</strong> Chat channels with permissions, radius limits, MiniMessage formats, private messaging, and mentions.</p>
+<p><strong>How CoreChatX replaces this use:</strong> CoreChatX combines channel access and scopes in <code>channels.yml</code> with public-chat formats, PMs, mentions, and interactive items. A channel shortcut can select the active channel or send a single message to it.</p>
+<p><strong>Scope and differences:</strong> ChatChat format priorities, format parts, and channel options use their own configuration model. Recreate them in CoreChatX; permission-based channels do not automatically reproduce Towny town or nation membership.</p>
+<p><a href="https://github.com/HelpChat/ChatChat/blob/main/plugin/src/main/resources/channels.yml">Official project documentation</a> <span aria-hidden="true">·</span> <a href="#/docs/paper/channels-yml">CoreChatX setup and features</a></p>
+</section>
+<section aria-labelledby="herochat-title" id="herochat">
+<h3 id="herochat-title">Herochat</h3>
+<p><strong>Used for:</strong> Channel-based chat with distance limits, private messages, custom formats, and channel moderation.</p>
+<p><strong>How CoreChatX replaces this use:</strong> CoreChatX covers administrator-defined global, local, staff, and custom channels. Configure who may send and receive, give channels shortcuts, and let players choose or hide accessible channels.</p>
+<p><strong>Scope and differences:</strong> Herochat channel ownership, moderators, passwords, and channel-specific bans or mutes are a different model. CoreChatX channels are configured by the server administrator, and its player mutes are not per-channel moderation.</p>
+<p><a href="https://www.spigotmc.org/resources/herochat.19264/">Official project documentation</a> <span aria-hidden="true">·</span> <a href="#/docs/guides/features~channels">CoreChatX setup and features</a></p>
+</section>
+<section aria-labelledby="multichat-title" id="multichat">
+<h3 id="multichat-title">MultiChat</h3>
+<p><strong>Used for:</strong> BungeeCord network chat with backend prefixes, private messages, staff streams, player-created group chats, and moderation.</p>
+<p><strong>How CoreChatX replaces this use:</strong> CoreChatX can handle cross-server public chat, one-to-one PMs, staff channels, ignores, mutes, and announcements on Paper plus Velocity. Keep matching channel definitions on the participating backends.</p>
+<p><strong>Scope and differences:</strong> MultiChat player-created group chats, regex actions, and BungeeCord/Sponge integrations are not reproduced by a CoreChatX network group. A CoreChatX group separates network routing and saved data; it is not a player-managed chat room.</p>
+<p><a href="https://www.spigotmc.org/resources/multichat-full-rgb-colour-support.26204/">Official project documentation</a> <span aria-hidden="true">·</span> <a href="#/docs/guides/installation~velocity">CoreChatX setup and features</a></p>
+</section>
+<section aria-labelledby="ultimatechat-title" id="ultimatechat">
+<h3 id="ultimatechat-title">UltimateChat / UChat</h3>
+<p><strong>Used for:</strong> Formatted chat channels with cross-server messaging and optional integrations, including Discord.</p>
+<p><strong>How CoreChatX replaces this use:</strong> CoreChatX provides channel formats, local or network scopes, permission checks, and its own Discord bridge. The Paper and Velocity configuration defines the routes used for a CoreChatX network.</p>
+<p><strong>Scope and differences:</strong> UltimateChat has its own API and BungeeCord, Redis, and Sponge setup paths. CoreChatX uses its supported Paper/Velocity architecture; existing UChat integrations and transport configuration cannot be reused unchanged.</p>
+<p><a href="https://github.com/FabioZumbi12/UltimateChat">Official project documentation</a> <span aria-hidden="true">·</span> <a href="#/docs/guides/features~network">CoreChatX setup and features</a></p>
+</section>
+<section aria-labelledby="bungee-chat-title" id="bungee-chat">
+<h3 id="bungee-chat-title">Bungee Chat</h3>
+<p><strong>Used for:</strong> Network-wide communication on BungeeCord, including global, private, and help messages.</p>
+<p><strong>How CoreChatX replaces this use:</strong> CoreChatX can take over cross-server public chat and private messages through Velocity, with custom permission-restricted channels for staff communication.</p>
+<p><strong>Scope and differences:</strong> This requires the CoreChatX Velocity plugin and Paper plugins on the backends. It is not a JAR swap on BungeeCord. Recreate commands and permissions, and assess any help-message workflow separately from ordinary channel chat.</p>
+<p><a href="https://github.com/AuraDevelopmentTeam/BungeeChat2">Official project documentation</a> <span aria-hidden="true">·</span> <a href="#/docs/guides/installation~velocity">CoreChatX setup and features</a></p>
+</section>
+<section aria-labelledby="staffchatreloaded-title" id="staffchatreloaded">
+<h3 id="staffchatreloaded-title">StaffChatReloaded (Xdlob9)</h3>
+<p><strong>Used for:</strong> Four private staff-chat channels with configurable messages, RGB formatting, and PlaceholderAPI support.</p>
+<p><strong>How CoreChatX replaces this use:</strong> Create staff, moderator, administrator, or other channels in CoreChatX, each with its own send/receive permissions, shortcut, and format. Use <code>NETWORK</code> when authorized staff on other backends in the same group should receive messages.</p>
+<p><strong>Scope and differences:</strong> Recreate each access rule explicitly; a familiar channel name does not transfer permissions. Review bridge exports and disable bubbles for private staff conversations. This comparison refers to Xdlob9's StaffChatReloaded project.</p>
+<p><a href="https://www.spigotmc.org/resources/staffchatreloaded-1-12-1-21-11-4-types-of-chat-channels.51565/">Official project documentation</a> <span aria-hidden="true">·</span> <a href="#/docs/paper/channels-yml">CoreChatX setup and features</a></p>
+</section>
+</div>
+</section>
+<section>
+<h2 id="moderation">Chat moderation</h2>
+<p>CoreChatX combines player mutes, chat-wide muting, cooldowns, repeat/caps checks, and configurable word censoring. More specialized moderation rules need a separate assessment.</p>
+<div>
+<section aria-labelledby="chatcontrol-title" id="chatcontrol">
+<h3 id="chatcontrol-title">ChatControl</h3>
+<p><strong>Used for:</strong> Chat channels, formatting, moderation, and a broader rules system with custom actions and integrations.</p>
+<p><strong>How CoreChatX replaces this use:</strong> CoreChatX can replace the channel, formatting, private-message, social-spy, and basic chat-moderation roles. Configure mutes and repeat/caps checks in <code>moderation.yml</code>, cooldowns in <code>chat.yml</code>, and censored terms in <code>filter.yml</code>.</p>
+<p><strong>Scope and differences:</strong> ChatControl's rule scripts, JavaScript variables, mail, and individual-message removal are not equivalent to CoreChatX features. Keep any required advanced rules covered before replacing it. CoreChatX's word filter censors configured terms and still sends the message.</p>
+<p><a href="https://docs.mineacademy.org/chatcontrol/">Official project documentation</a> <span aria-hidden="true">·</span> <a href="https://docs.mineacademy.org/chatcontrol/rules.html">Related reference</a> <span aria-hidden="true">·</span> <a href="#/docs/guides/features~moderation">CoreChatX setup and features</a></p>
+</section>
+<section aria-labelledby="chat-manager-title" id="chat-manager">
+<h3 id="chat-manager-title">Chat Manager (Crazy-Crew)</h3>
+<p><strong>Used for:</strong> A chat-management suite with formatting, private messages, staff chat, social spy, and anti-spam tools.</p>
+<p><strong>How CoreChatX replaces this use:</strong> CoreChatX covers these roles through its formatter, PM commands, permission-restricted staff channel, social spy, cooldowns, and repeat/caps checks. Join/quit text and broadcasts can also be configured.</p>
+<p><strong>Scope and differences:</strong> Chat Manager includes additional controls such as advertising checks in chat, commands, and signs, and restrictions until a joining player moves. CoreChatX does not provide equivalent sign/command filtering or that movement-based gate.</p>
+<p><a href="https://github.com/Crazy-Crew/ChatManager">Official project documentation</a> <span aria-hidden="true">·</span> <a href="#/docs/guides/features~moderation">CoreChatX setup and features</a></p>
+</section>
+</div>
+</section>
+<section>
+<h2 id="previews">Item previews and interactive chat</h2>
+<p>CoreChatX creates temporary item and inventory snapshots when a message is sent, and can render supported previews as images for its own Discord bridge.</p>
+<div>
+<section aria-labelledby="chatitem-title" id="chatitem">
+<h3 id="chatitem-title">ChatItem</h3>
+<p><strong>Used for:</strong> Showing held items to other players through chat.</p>
+<p><strong>How CoreChatX replaces this use:</strong> CoreChatX covers item sharing with <code>[item]</code> and also provides armor, hotbar, inventory, ender-chest, and shulker previews. Configure token aliases and permissions in <code>chatitems.yml</code>.</p>
+<p><strong>Scope and differences:</strong> This takes over item sharing inside CoreChatX-managed chat. ChatItem's integrations with other chat handlers are not transferred. CoreChatX previews expire and are cleared on reload; they are not permanent inventory records.</p>
+<p><a href="https://github.com/dadus33-plugins/ChatItem">Official project documentation</a> <span aria-hidden="true">·</span> <a href="#/docs/guides/features~interactions">CoreChatX setup and features</a></p>
+</section>
+<section aria-labelledby="interactivechat-title" id="interactivechat">
+<h3 id="interactivechat-title">InteractiveChat</h3>
+<p><strong>Used for:</strong> Item, inventory, and ender-chest sharing, plus custom interactive keywords in chat.</p>
+<p><strong>How CoreChatX replaces this use:</strong> CoreChatX supplies clickable ChatItem snapshots and configurable keywords with hover text, links, commands, or suggestions. Use <code>chatitems.yml</code> for previews and <code>keywords.yml</code> for tokens such as <code>[rules]</code>.</p>
+<p><strong>Scope and differences:</strong> CoreChatX handles its own message pipeline rather than providing an InteractiveChat-compatible API. Recreate custom keywords, permissions, and supported resource-pack settings; existing InteractiveChat extensions are not automatically compatible.</p>
+<p><a href="https://github.com/LOOHP/InteractiveChat">Official project documentation</a> <span aria-hidden="true">·</span> <a href="#/docs/guides/features~interactions">CoreChatX setup and features</a></p>
+</section>
+<section aria-labelledby="interactivechat-discordsrv-title" id="interactivechat-discordsrv">
+<h3 id="interactivechat-discordsrv-title">InteractiveChat DiscordSRV Addon</h3>
+<p><strong>Used for:</strong> Bringing InteractiveChat content into DiscordSRV messages, including item/inventory sharing, and sending Discord images or GIFs into Minecraft.</p>
+<p><strong>How CoreChatX replaces this use:</strong> For Minecraft-to-Discord item and inventory images, CoreChatX combines its own Discord bridge with the <code>discord-images</code> settings in <code>chatitems.yml</code>. Supported snapshots can include menus for inspecting individual items.</p>
+<p><strong>Scope and differences:</strong> This replaces the outbound preview use case. It does not replace the addon's Discord-image/GIF display inside Minecraft. CoreChatX sends through its own bot integration; it is not a DiscordSRV addon.</p>
+<p><a href="https://github.com/LOOHP/InteractiveChat-DiscordSRV-Addon">Official project documentation</a> <span aria-hidden="true">·</span> <a href="#/docs/guides/features~interactions">CoreChatX setup and features</a></p>
+</section>
+</div>
+</section>
+<section>
+<h2 id="discord">Discord bridges and account linking</h2>
+<p>Choose one integration to own each bridged channel. CoreChatX includes its own bot connection; it does not require DiscordSRV or EssentialsX Discord.</p>
+<div>
+<section aria-labelledby="discordsrv-title" id="discordsrv">
+<h3 id="discordsrv-title">DiscordSRV</h3>
+<p><strong>Used for:</strong> Minecraft/Discord chat, console access, event forwarding, account linking, and further synchronization and voice features.</p>
+<p><strong>How CoreChatX replaces this use:</strong> CoreChatX covers two-way channel chat, supported server/player events, online lists, console commands/output, account linking, Discord-role admission checks, and Minecraft-to-Discord nickname updates. Configure the bot on standalone Paper or on Velocity for a network.</p>
+<p><strong>Scope and differences:</strong> DiscordSRV's proximity voice, bidirectional Minecraft-group/Discord-role synchronization, ban synchronization, and addon API are outside this replacement. A CoreChatX role requirement checks access; it does not assign Minecraft permission groups from Discord roles.</p>
+<p><a href="https://docs.discordsrv.com/">Official project documentation</a> <span aria-hidden="true">·</span> <a href="https://docs.discordsrv.com/synchronization/">Related reference</a> <span aria-hidden="true">·</span> <a href="#/docs/guides/features~bridges">CoreChatX setup and features</a></p>
+</section>
+<section aria-labelledby="essentialsx-discord-title" id="essentialsx-discord">
+<h3 id="essentialsx-discord-title">EssentialsX Discord / Discord Link</h3>
+<p><strong>Used for:</strong> Discord chat and event bridging, console relay and slash commands; Discord Link adds account-based admission and group/role synchronization.</p>
+<p><strong>How CoreChatX replaces this use:</strong> CoreChatX covers two-way chat, its supported event notifications, player lists, console controls, account linking, and linked-account or Discord-role requirements for joining. Its bot configuration is separate from EssentialsX.</p>
+<p><strong>Scope and differences:</strong> CoreChatX does not reproduce Discord Link's bidirectional Vault-group/Discord-role synchronization. Reconfigure channels and link accounts through CoreChatX; existing EssentialsX Discord Link records are not automatically imported.</p>
+<p><a href="https://essentialsx.net/wiki/modules">Official project documentation</a> <span aria-hidden="true">·</span> <a href="#/docs/guides/features~bridges">CoreChatX setup and features</a></p>
+</section>
+</div>
+</section>
+<section>
+<h2 id="appearance">Chat colors and overhead bubbles</h2>
+<p>Message appearance, nickname colors, and text above players are separate features. Choose the parts your server needs without assuming one setting controls all three.</p>
+<div>
+<section aria-labelledby="chatbubbles-title" id="chatbubbles">
+<h3 id="chatbubbles-title">ChatBubbles (thetealviper)</h3>
+<p><strong>Used for:</strong> Displaying chat above players, with hologram-provider support and integrations such as Citizens and Factions.</p>
+<p><strong>How CoreChatX replaces this use:</strong> CoreChatX has built-in overhead player-chat bubbles. Configure duration, distance, height, line length, and appearance in <code>chatbubbles.yml</code>, then control availability by channel, permission, and player preference.</p>
+<p><strong>Scope and differences:</strong> CoreChatX bubbles are local to the Paper backend. They do not replace a general hologram plugin, NPC dialogue, or ChatBubbles-specific Citizens/Factions integrations. This comparison refers to thetealviper's plugin, not similarly named client mods.</p>
+<p><a href="https://www.spigotmc.org/resources/chatbubbles-1-21-factions-citizens-compatible-placeholderapi.49387/">Official project documentation</a> <span aria-hidden="true">·</span> <a href="#/docs/paper/chatbubbles-yml">CoreChatX setup and features</a></p>
+</section>
+<section aria-labelledby="chatcolor-title" id="chatcolor">
+<h3 id="chatcolor-title">ChatColor / ChatColor2</h3>
+<p><strong>Used for:</strong> Letting players select colors and styles for their chat messages.</p>
+<p><strong>How CoreChatX replaces this use:</strong> CoreChatX covers permission-controlled color codes in player messages and administrator-defined MiniMessage colors in group or channel formats. It also has separate nickname-color permissions.</p>
+<p><strong>Scope and differences:</strong> This overlaps with colored chat, but does not reproduce a dedicated saved chat-color selection system. A colored nickname is not a saved message-color preference. Keep a separate color-selection solution if that exact player workflow is required, and check how it interacts with the active formatter.</p>
+<p><a href="https://github.com/sulphi-fox/ChatColor2">Official project documentation</a> <span aria-hidden="true">·</span> <a href="#/docs/reference/permission-reference">CoreChatX setup and features</a></p>
+</section>
+</div>
+</section>
+<section>
+<h2 id="communication">Communication tools inside larger suites</h2>
+<p>Keep the rest of an administration suite when you still use it. Only move the communication features you actually want CoreChatX to manage.</p>
+<div>
+<section aria-labelledby="essentialsx-title" id="essentialsx">
+<h3 id="essentialsx-title">EssentialsX — communication commands</h3>
+<p><strong>Used for:</strong> Private messages, replies, nicknames, ignores, social spy, mutes, and broadcasts alongside a much broader server-utilities suite.</p>
+<p><strong>How CoreChatX replaces this use:</strong> CoreChatX provides <code>/msg</code>, <code>/reply</code>, <code>/nick</code>, <code>/realname</code>, ignore controls, <code>/socialspy</code>, mutes, and broadcasts, using its own saved player data and Velocity network groups.</p>
+<p><strong>Scope and differences:</strong> This is a partial replacement of EssentialsX. Homes, teleportation, warps, economy, kits, mail, and other utilities stay with their existing provider. Decide which plugin owns overlapping commands; old nicknames, ignores, and mutes are not automatically transferred.</p>
+<p><a href="https://essentialsx.net/">Official project documentation</a> <span aria-hidden="true">·</span> <a href="https://essentialsx.net/commands">Related reference</a> <span aria-hidden="true">·</span> <a href="#/docs/reference/command-reference">CoreChatX setup and features</a></p>
+</section>
+<section aria-labelledby="cmi-title" id="cmi">
+<h3 id="cmi-title">CMI — chat and communication</h3>
+<p><strong>Used for:</strong> Chat formatting, private messages, social spy, mentions, and item sharing within a larger administration and gameplay suite.</p>
+<p><strong>How CoreChatX replaces this use:</strong> CoreChatX can take over those communication functions with its formats, PM commands, staff spy, mentions, and ChatItem previews. Player preferences and privacy settings are managed through <code>/ccxsettings</code> and related commands.</p>
+<p><strong>Scope and differences:</strong> This does not replace CMI's economy, portals, kits, holograms, inventory editing, or other administration features. CMI's regex filters and command spying are also separate from CoreChatX's word censoring and PM social spy. Configure ownership of overlapping features explicitly.</p>
+<p><a href="https://www.zrips.net/cmi/">Official project documentation</a> <span aria-hidden="true">·</span> <a href="#/docs/guides/features~players">CoreChatX setup and features</a></p>
+</section>
+</div>
+</section>
+<section>
+<h2 id="examples">What does replacing a feature look like?</h2>
+<p>These four independent examples show how to configure common uses after <a href="#/docs/guides/installation">installing CoreChatX</a>. Pick the ones you need; they are not a complete installation or migration procedure.</p>
+<div>
+<p><strong>Back up every file in the plugin folder before editing.</strong> These are partial examples: edit or merge the shown keys into the generated files, keep unrelated settings, and never add a second <code>channels:</code> or <code>keywords:</code> root. Use spaces for YAML indentation.</p>
+<p>On a network, apply the intended Paper settings to each participating backend and keep matching channel IDs. The Velocity setup and network groups must already be configured. For these examples, stop the affected server before editing, start it again afterward, and check the result with an ordinary player and a staff account.</p>
+</div>
+<div>
+<section aria-labelledby="example-formatting-title" id="example-formatting">
+<h3 id="example-formatting-title">1. Give global chat a consistent layout</h3>
+<p>A simple replacement for a chat-formatting module. This sets the global channel format directly, so a primary-group format in <code>chat.yml</code> will not override it.</p>
+<p><strong>File:</strong> <code>plugins/CoreChatX/channels.yml</code> on Paper. Edit the existing keys shown here.</p>
+<div><div class="code-block"><div class="code-header"><span>YAML</span><div><button aria-expanded="false" class="expand-code" type="button">Expand</button><button aria-label="Copy code" class="copy-code" type="button">Copy</button></div></div><pre tabindex="0"><code class="language-yaml">channels:
+  global:
+    format: "{rank_prefix}&lt;white&gt;{player_nickname}&lt;/white&gt;&lt;dark_gray&gt; » &lt;/dark_gray&gt;{message}"</code></pre></div></div>
+<p><strong>Expected result:</strong> global messages show the LuckPerms rank prefix, player nickname, and message. Keep the LuckPerms hook enabled if you want that prefix. For different layouts by rank, leave the channel format empty and configure <code>public-chat.group-formats</code> in <code>chat.yml</code> instead. The order is channel format, primary-group format, then the general public-chat format.</p>
+</section>
+<section aria-labelledby="example-staff-title" id="example-staff">
+<h3 id="example-staff-title">2. Create a staff-only chat shortcut</h3>
+<p>An example for replacing a dedicated staff-chat channel. Use an unused shortcut name if another plugin already owns <code>/sc</code>.</p>
+<p><strong>File:</strong> <code>plugins/CoreChatX/channels.yml</code> on Paper. Edit the existing keys shown here.</p>
+<div><div class="code-block"><div class="code-header"><span>YAML</span><div><button aria-expanded="false" class="expand-code" type="button">Expand</button><button aria-label="Copy code" class="copy-code" type="button">Copy</button></div></div><pre tabindex="0"><code class="language-yaml">channels:
+  staff:
+    enabled: true
+    default: false
+    shortcut: "sc"
+    scope: "NETWORK"
+    permission-send: "corechatx.channel.staff"
+    permission-receive: "corechatx.staff"
+    allow-chat-bubbles: false
+    export-to-bridges: false
+    format: "&lt;red&gt;[Staff]&lt;/red&gt; {player_nickname}&lt;dark_gray&gt; » &lt;/dark_gray&gt;{message}"</code></pre></div></div>
+<p><strong>Access:</strong> grant staff the two configured permission nodes; review <code>corechatx.staff</code> because other CoreChatX features also use it. For a narrowly scoped custom chat, you can choose your own send/receive nodes instead. Also grant <code>corechatx.command.channel</code> for channel commands, including the shortcut.<br/><strong>Expected result:</strong> <code>/sc</code> selects staff chat, while <code>/sc message</code> sends one staff message without changing the active channel. Authorized staff in the same CoreChatX network group can receive it. This example disables outgoing bridge exports and overhead bubbles; do not configure a Discord inbound route to this channel unless you intend to provide that access too.</p>
+</section>
+<section aria-labelledby="example-keywords-title" id="example-keywords">
+<h3 id="example-keywords-title">3. Turn a rules token into a clickable link</h3>
+<p>A small replacement for an interactive keyword feature. Replace the example URL with your real rules page; the token remains visible as ordinary text where keyword rendering is not available.</p>
+<p><strong>File:</strong> <code>plugins/CoreChatX/keywords.yml</code> on Paper. Edit the existing keys shown here.</p>
+<div><div class="code-block"><div class="code-header"><span>YAML</span><div><button aria-expanded="false" class="expand-code" type="button">Expand</button><button aria-label="Copy code" class="copy-code" type="button">Copy</button></div></div><pre tabindex="0"><code class="language-yaml">keywords:
+  rules:
+    enabled: true
+    tokens: ["[rules]"]
+    renderer: "&lt;yellow&gt;&lt;hover:show_text:'&lt;gray&gt;Open the server rules&lt;/gray&gt;'&gt;&lt;click:open_url:'https://example.com/rules'&gt;[Rules]&lt;/click&gt;&lt;/hover&gt;&lt;/yellow&gt;"
+    allow-placeholderapi: false
+    permission: ""
+    enabled-channels: []
+    disabled-channels: []</code></pre></div></div>
+<p><strong>Expected result:</strong> sending <code>[rules]</code> in supported CoreChatX chat produces a clickable <code>[Rules]</code> link with hover text. The empty permission allows all players; set a permission or channel allowlist if the token should be restricted. Minecraft may ask the player to confirm opening the link.</p>
+</section>
+<section aria-labelledby="example-bubbles-title" id="example-bubbles">
+<h3 id="example-bubbles-title">4. Keep overhead bubbles close to the player</h3>
+<p>A replacement for the nearby-player speech-bubble use case. This example keeps staff conversations out of bubbles and limits the visible distance.</p>
+<p><strong>File:</strong> <code>plugins/CoreChatX/chatbubbles.yml</code> on Paper. Edit the existing keys shown here.</p>
+<div><div class="code-block"><div class="code-header"><span>YAML</span><div><button aria-expanded="false" class="expand-code" type="button">Expand</button><button aria-label="Copy code" class="copy-code" type="button">Copy</button></div></div><pre tabindex="0"><code class="language-yaml">enabled: true
+default-enabled: true
+permission: "corechatx.chatbubbles.use"
+disabled-channels: ["staff"]
+max-visible-distance: 24
+max-line-length: 28
+max-plain-length: 80
+base-duration-ticks: 80
+max-duration-ticks: 160</code></pre></div></div>
+<p><strong>Expected result:</strong> eligible player messages create nearby overhead bubbles on that backend. Grant <code>corechatx.chatbubbles.use</code>, allow bubbles in the channel, and enable them in the player's <code>/ccxsettings</code>. <code>default-enabled</code> sets the default for a new preference; it does not overwrite a player's saved choice. Keep any other channel restrictions from your existing file.</p>
+</section>
+</div>
+</section>
+<section>
+<h2 id="keep-installed">Which plugins might you still keep?</h2>
+<p>A plugin can provide information that CoreChatX displays without being replaced by CoreChatX. These are common complementary roles.</p>
+<div>
+<section aria-labelledby="keep-luckperms">
+<h3 id="keep-luckperms">LuckPerms: permissions and ranks</h3>
+<p>Keep LuckPerms to assign groups, permissions, and metadata. CoreChatX reads the primary group and prefix to format chat; it does not become your permissions manager. LPC and LuckPerms have different roles.</p>
+<p><a href="https://luckperms.net/wiki/Home">LuckPerms documentation</a> <span aria-hidden="true">·</span> <a href="#/docs/paper/config-yml">CoreChatX hooks</a></p>
+</section>
+<section aria-labelledby="keep-placeholderapi">
+<h3 id="keep-placeholderapi">PlaceholderAPI: values from other plugins</h3>
+<p>Keep PlaceholderAPI and the expansions required by your chosen templates. CoreChatX's own placeholders work independently, but an external placeholder needs its provider and expansion where the Paper format is rendered.</p>
+<p><a href="https://wiki.placeholderapi.com/">PlaceholderAPI documentation</a> <span aria-hidden="true">·</span> <a href="#/docs/paper/chat-yml">CoreChatX formatting</a></p>
+</section>
+<section aria-labelledby="keep-tab">
+<h3 id="keep-tab">TAB: the player list</h3>
+<p>A rank prefix in chat does not configure the player list. Keep TAB when you use its tab-list formatting and other display features. Decide separately how names should appear in chat and outside it.</p>
+<p><a href="https://github.com/NEZNAMY/TAB/wiki/Feature-guide:-Tablist-name-formatting">TAB formatting documentation</a></p>
+</section>
+<section aria-labelledby="keep-deluxetags">
+<h3 id="keep-deluxetags">DeluxeTags: selectable cosmetic tags</h3>
+<p>Keep DeluxeTags if players unlock and choose a cosmetic tag from its menu. CoreChatX can render external placeholder values, but its nickname settings and rank formats do not provide that tag collection or selector. Follow DeluxeTags' PlaceholderAPI setup when using a separate chat formatter.</p>
+<p><a href="https://wiki.helpch.at/helpchat-plugins/deluxetags">DeluxeTags documentation</a> <span aria-hidden="true">·</span> <a href="#/docs/paper/chat-yml">CoreChatX formatting</a></p>
+</section>
+</div>
+</section>
+<section>
+<h2 id="switching-questions">Common replacement questions</h2>
+<div>
+<details>
+<summary>Can I install CoreChatX alongside my existing chat plugin?</summary>
+<div><p>Retain other plugins for the functions you still need, but give each chat function one owner. Two formatters or Discord routes handling the same message can produce duplicate output or conflicting behavior. Follow the other plugin's documentation to disable overlapping modules and resolve shared command names before enabling the replacement.</p></div>
+</details>
+<details>
+<summary>Can I reuse my old YAML, permissions, and player data?</summary>
+<div><p>Use old files as a reference, not as CoreChatX configuration. Recreate templates and permissions with the <a href="#/docs/instructions">CoreChatX reference</a>. There is no automatic importer for the compared plugins' nicknames, ignores, mutes, or account links. Keep a complete backup and decide how each saved setting will be restored or recreated before switching.</p></div>
+</details>
+<details>
+<summary>Do I need MySQL, Redis, or a client mod?</summary>
+<div><p>CoreChatX uses YAML by default and offers MySQL as an optional storage backend. MySQL is not required just to use channels, previews, or the supported Velocity network setup. CoreChatX does not require Redis for its network transport or a client mod for its standard chat features. Supported Paper and Velocity versions still matter; follow the <a href="#/docs/guides/installation">installation guide</a>.</p></div>
+</details>
+<details>
+<summary>Can players choose which settings stay enabled?</summary>
+<div><p><code>/ccxsettings</code> exposes player preferences such as private-message availability and chat bubbles. Players can choose whether their active channel persists or returns to the default after disconnecting, and can hide accessible channels with the relevant commands. Permissions and server configuration still control which features they may use; these preferences do not grant staff access.</p></div>
+</details>
+<details>
+<summary>Does replacing several plugins guarantee better performance?</summary>
+<div><p>No. A smaller plugin list does not by itself establish lower CPU, memory, or disk use. This page compares functions and configuration boundaries. Performance depends on the enabled features, traffic, integrations, and deployment; assess it on your own server.</p></div>
+</details>
+</div>
+</section>
+<section>
+<h2 id="before-switching">Before switching plugins</h2>
+<ol>
+<li><strong>Back up every file in the affected plugin folders first.</strong> Back up any database that contains their saved data as well.</li>
+<li><strong>List the features you use.</strong> Include formats, channels, commands, permissions, nicknames, mutes, ignores, account links, and any required integrations. Check the differences above against that list.</li>
+<li><strong>Recreate the configuration on a separate test server.</strong> Follow the <a href="#/docs/guides/installation">Paper or Velocity setup guide</a>. Keep LuckPerms and the PlaceholderAPI expansions needed by your chosen formats. CoreChatX does not replace these providers.</li>
+<li><strong>Give each feature one owner.</strong> Disable overlapping chat formatters, commands, token handlers, and Discord routes in the plugins you retain. Restart, then check chat delivery, permission restrictions, private messages, previews, and Discord forwarding before moving the setup to your server.</li>
+</ol>
+<div>
+<p><strong>Saved data is a separate step.</strong> CoreChatX does not include an automatic importer for the plugins compared here. Its <a href="#/docs/guides/migration">YAML-to-MySQL guide</a> migrates existing <em>CoreChatX</em> data; it does not convert another plugin's nicknames, mutes, ignores, or Discord links.</p>
+</div>
+<div>
+<a href="#/docs/instructions">Configuration reference</a>
+<a href="#/docs/guides/features">All CoreChatX features</a>
+</div>
+</section>
+</article>
+</div>

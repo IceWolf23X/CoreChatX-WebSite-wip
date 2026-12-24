@@ -1,5 +1,7 @@
 # Prima pubblicazione di CoreChatX-WebSite-wip
 
+> Aggiornamento locale del 7 ottobre 2026: i default correnti usano `CoreChatX-plugin/master`, commit `9d1ef37bd266f18e7451d61db7e8ebaf91a055c2`, versione `2026.3.2`. Le note di pubblicazione del 2 ottobre sotto sono storiche. Questa guida e il primo-publisher riguardano solo la repository WIP; non usarli per ricreare la repository principale esistente.
+
 ## Stato del pacchetto
 
 Pubblicazione completata il 2 ottobre 2026: [sito WIP](https://icewolf23x.github.io/CoreChatX-WebSite-wip/), repository pubblica su `main`, Pages tramite GitHub Actions e HTTPS. I default provengono dal branch `codex/fix-source-audit`, commit `eb06bd05f2a4d952ee7fee6323e3f52b32d7b145`. La descrizione della preparazione originale sotto rimane storica.

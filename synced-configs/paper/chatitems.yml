@@ -118,6 +118,8 @@ discord-images:
     description-format: "x{amount} - {material}"
     expired-message: "This ChatItem preview has expired."
     unavailable-message: "That item preview is unavailable."
+    # Busy clicks do not defer, render, or publish a backend request.
+    busy-message: "Another item preview is already in progress or the service is busy. Try again shortly."
   render:
     # Pixel scale used by inventory-like image renders: armor, hotbar, inventory, ender chest and shulker.
     # Higher values produce larger PNG files.

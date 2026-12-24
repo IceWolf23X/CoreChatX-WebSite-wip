@@ -15,9 +15,11 @@ On startup, CoreChatX prints a <code>CORECHATX</code> banner with version, autho
 <h2 class="reference-section" id="verify">Verify:<a aria-label="Link to Verify:" class="heading-anchor" href="#/docs/reference/troubleshooting-quick-reference~verify">#</a></h2>
 <ul>
 <li>every backend uses <code>deployment.mode: "PROXY"</code></li>
-<li>every backend has a unique <code>deployment.server-id</code></li>
+<li>every backend has a unique <code>deployment.server-id</code> matching its registered Velocity backend name</li>
 <li>every backend has <code>deployment.network-features-allowed: true</code></li>
 <li>every backend <code>deployment.network-channel</code> is present in Velocity <code>velocity-config.properties -&gt; network-channel</code></li>
+<li>when multiple groups are configured, every participating backend has a matching <code>backend-groups.&lt;server&gt;</code> assignment</li>
+<li>Velocity and all participating Paper backends run matching CoreChatX <code>2026.3.4</code> protocol-30 builds</li>
 <li>the Velocity jar is installed and started</li>
 <li>at least one eligible player connection exists for plugin-message transport when Paper needs a packet carrier</li>
 </ul>
@@ -33,6 +35,7 @@ In standalone mode, <code>NETWORK</code> channels fall back to normal local chat
 <li>outbound routing points to the intended external target</li>
 </ul>
 <p>In proxy mode, outbound export is performed only from the source backend to avoid duplicate external messages.</p>
+<p>Paper bridge exports use bounded admission and request lifetimes. When capacity is full, an external export can be dropped while Minecraft chat continues; check throttled overload diagnostics before treating the route or token as invalid.</p>
 <h2 id="discord-or-telegram-inbound-does-not-appear-in-minecraft">Discord or Telegram inbound does not appear in Minecraft<a aria-label="Link to Discord or Telegram inbound does not appear in Minecraft" class="heading-anchor" href="#/docs/reference/troubleshooting-quick-reference~discord-or-telegram-inbound-does-not-appear-in-minecraft">#</a></h2>
 <h2 class="reference-section" id="verify-3">Verify:<a aria-label="Link to Verify:" class="heading-anchor" href="#/docs/reference/troubleshooting-quick-reference~verify-3">#</a></h2>
 <ul>
@@ -41,6 +44,7 @@ In standalone mode, <code>NETWORK</code> channels fall back to normal local chat
 <li>the backend running the inbound listener is one that should locally display the message</li>
 <li>for Discord, the bot has the required Message Content intent when message content is needed</li>
 <li>for Telegram, the bot is reachable through Bot API long polling</li>
+<li>for Telegram, the source chat or chat/topic pair is explicitly present in <code>telegram.inbound.routes</code>; unmapped sources are denied by default</li>
 </ul>
 <p>Telegram uses Bot API <code>getUpdates</code>.
 It does not use MTProto, Telegram4J, webhook mode, or an embedded HTTP server.</p>
@@ -64,6 +68,7 @@ The login gate then blocks reconnection until the Discord requirement is satisfi
 <li><code>hooks.placeholderapi: true</code></li>
 <li>the expansion that owns the placeholder is installed and working</li>
 <li>the string being edited is a supported server-controlled template</li>
+<li>for Velocity-owned formats, PAPIProxyBridge is installed on Velocity and its Bukkit component plus PlaceholderAPI are installed on every participating backend</li>
 </ul>
 <p>Raw player message bodies do not pass through PlaceholderAPI.
 Mention token PlaceholderAPI context is the mentioned player, using <code>OfflinePlayer</code> where possible for cross-backend mentions.</p>
@@ -88,6 +93,7 @@ Mention token PlaceholderAPI context is the mentioned player, using <code>Offlin
 <p>Cross-server ChatItems use lightweight refs in chat and on-demand snapshot retrieval through Velocity.
 They intentionally avoid embedding a full inventory payload into every chat packet.</p>
 <h2 id="discord-chatitem-images-do-not-render">Discord ChatItem images do not render<a aria-label="Link to Discord ChatItem images do not render" class="heading-anchor" href="#/docs/reference/troubleshooting-quick-reference~discord-chatitem-images-do-not-render">#</a></h2>
+<p>Player-head profiles without an available texture resolve asynchronously. The current capture can show a fallback head; a later capture uses the resolved texture. Failed or timed-out lookups retain a cached fallback until <code>/corechatx reload</code> permits another lookup. Snapshot capture never waits for network-backed profile completion.</p>
 <h2 class="reference-section" id="verify-8">Verify:<a aria-label="Link to Verify:" class="heading-anchor" href="#/docs/reference/troubleshooting-quick-reference~verify-8">#</a></h2>
 <ul>
 <li><code>chatitems.yml -&gt; discord-images.enabled: true</code></li>
@@ -99,6 +105,7 @@ They intentionally avoid embedding a full inventory payload into every chat pack
 </ul>
 <p>Use <code>/corechatx itemcache status</code> to inspect warmup state. A rendering failure does not
 break the Minecraft ChatItem preview; it only prevents the Discord attachment.</p>
+<p>Renderer preparation runs asynchronously after startup and reload. Temporary unavailability while preparation is still running is expected; persistent failure requires checking asset download, resource-pack limits, cache diagnostics, and the current lifecycle generation.</p>
 <h2 id="chat-bubbles-are-missing">Chat bubbles are missing<a aria-label="Link to Chat bubbles are missing" class="heading-anchor" href="#/docs/reference/troubleshooting-quick-reference~chat-bubbles-are-missing">#</a></h2>
 <h2 class="reference-section" id="verify-9">Verify:<a aria-label="Link to Verify:" class="heading-anchor" href="#/docs/reference/troubleshooting-quick-reference~verify-9">#</a></h2>
 <ul>

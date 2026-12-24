@@ -17,8 +17,11 @@
 <li>outbound supports per-channel Telegram targets through <code>telegram.outbound.channel-targets</code></li>
 <li>outbound supports Telegram forum topics through <code>message-thread-id</code></li>
 <li>Telegram outbound clamps formatted messages to a safe Bot API-sized payload and logs when truncation happens</li>
-<li>inbound routes can use <code>chatId</code> or <code>chatId:messageThreadId</code></li>
-<li><code>debug-route-detection: true</code> logs safe detected route keys to help admins configure group/topic routing</li>
+<li>inbound routes can use <code>chatId</code> or <code>chatId:messageThreadId</code>; an exact topic route wins, then the chat route handles that chat and any topic without its own mapping</li>
+<li><code>telegram.inbound.allow-unmapped-chats</code> defaults to <code>false</code>, including when missing from an older file; without a matching route the update is dropped</li>
+<li><code>telegram.inbound.default-channel</code> is used only when <code>allow-unmapped-chats: true</code>; the default channel alone does not authorize inbound chats</li>
+<li>upgrades that previously relied on <code>default-channel</code> should add explicit routes for each allowed chat or topic; enable the fallback only when every otherwise unmapped chat reachable by the bot should be admitted</li>
+<li><code>debug-route-detection: true</code> logs safe detected route keys, including rejected unmapped chats/topics, so routes can be configured without enabling fallback admission</li>
 <li><code>deployment.bridges-allowed: false</code> prevents Telegram outbound and inbound runtime from starting even if <code>telegram.enabled</code> or <code>telegram.inbound.enabled</code> is true</li>
 <li><code>skip-pending-on-start: true</code> prevents old queued updates from flooding Minecraft when the bridge starts</li>
 <li>Telegram long-polling requests use a bounded HTTP timeout so reloads cannot leave an old polling request hanging indefinitely</li>

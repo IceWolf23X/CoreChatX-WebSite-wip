@@ -1,0 +1,259 @@
+<!doctype html>
+<html data-nested lang="en" data-theme="light" data-static-meta>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fcfcfb">
+<link id="site-favicon" rel="icon" type="image/png" href="/assets/img/corechatx-logo.png">
+<script src="/assets/js/data/site-config.js"></script>
+<script src="/assets/js/boot.js"></script>
+<link rel="stylesheet" href="/assets/css/tokens.css">
+<link rel="stylesheet" href="/assets/css/base.css">
+<link rel="stylesheet" href="/assets/css/landing.css">
+<link rel="stylesheet" href="/assets/css/docs.css">
+<link rel="stylesheet" href="/assets/css/syntax-highlight.css">
+<link rel="stylesheet" href="/assets/css/releases.css">
+<link rel="stylesheet" href="/assets/css/ultrawide.css">
+<script src="/assets/js/data/ui-text.js" defer></script>
+<script src="/assets/js/data/landing-content.js" defer></script>
+<script src="/assets/js/data/docs-content.js" defer></script>
+<script src="/assets/js/generated/docs-bodies.js" defer></script>
+<script src="/assets/js/generated/config-files.js" defer></script>
+<script src="/assets/js/generated/releases.js" defer></script>
+<script src="/assets/js/utils.js" defer></script>
+<script src="/assets/vendor/highlightjs/highlight.min.js" defer></script>
+<script src="/assets/vendor/highlightjs/languages/properties.min.js" defer></script>
+<script src="/assets/js/core/syntax-highlight.js" defer></script>
+<script src="/assets/js/core/renderer.js" defer></script>
+<script src="/assets/js/core/config-renderer.js" defer></script>
+<script src="/assets/js/core/releases-core.js" defer></script>
+<script src="/assets/js/core/github-releases.js" defer></script>
+<script src="/assets/js/core/releases-renderer.js" defer></script>
+<script src="/assets/js/docs.js" defer></script>
+<script src="/assets/js/search.js" defer></script>
+<script src="/assets/js/core/preview-gallery.js" defer></script>
+<script src="/assets/js/app.js" defer></script>
+<link rel="stylesheet" href="/assets/css/gallery.css">
+<link rel="stylesheet" href="/assets/css/showcase.css">
+<title>chatitems.yml · Paper configuration | CoreChatX</title>
+<meta name="description" content="chatitems.yml — Tokens, snapshots, Discord images and network safety limits.">
+<link rel="canonical" href="https://wiki-corechatx.icewolf23x.dev/docs/paper/chatitems-yml/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="chatitems.yml · Paper configuration | CoreChatX">
+<meta property="og:description" content="chatitems.yml — Tokens, snapshots, Discord images and network safety limits.">
+<meta property="og:url" content="https://wiki-corechatx.icewolf23x.dev/docs/paper/chatitems-yml/">
+<meta property="og:image" content="https://wiki-corechatx.icewolf23x.dev/assets/img/corechatx-logo.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="chatitems.yml · Paper configuration | CoreChatX">
+<meta name="twitter:description" content="chatitems.yml — Tokens, snapshots, Discord images and network safety limits.">
+<meta name="twitter:image" content="https://wiki-corechatx.icewolf23x.dev/assets/img/corechatx-logo.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"chatitems.yml · Paper configuration","url":"https://wiki-corechatx.icewolf23x.dev/docs/paper/chatitems-yml/","description":"chatitems.yml — Tokens, snapshots, Discord images and network safety limits.","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://wiki-corechatx.icewolf23x.dev/"},{"@type":"ListItem","position":2,"name":"Documentation","item":"https://wiki-corechatx.icewolf23x.dev/docs/instructions/"},{"@type":"ListItem","position":3,"name":"chatitems.yml · Paper configuration","item":"https://wiki-corechatx.icewolf23x.dev/docs/paper/chatitems-yml/"}]}}</script>
+
+</head>
+<body data-route="#/docs/paper/chatitems-yml">
+<svg aria-hidden="true" height="0" style="position:absolute;overflow:hidden" width="0" xmlns="http://www.w3.org/2000/svg"><defs><symbol id="i-arrow" viewbox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></symbol><symbol id="i-arrow-left" viewbox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6"></path></symbol><symbol id="i-chevron" viewbox="0 0 24 24"><path d="m9 5 7 7-7 7"></path></symbol><symbol id="i-external" viewbox="0 0 24 24"><path d="M14 3h7v7m0-7L10 14"></path><path d="M10 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5"></path></symbol><symbol id="i-download" viewbox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"></path></symbol><symbol id="i-moon" viewbox="0 0 24 24"><path d="M20.3 15.6A9 9 0 0 1 8.4 3.7a9 9 0 1 0 11.9 11.9Z"></path></symbol><symbol id="i-sun" viewbox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"></path></symbol><symbol id="i-menu" viewbox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"></path></symbol><symbol id="i-close" viewbox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"></path></symbol><symbol id="i-search" viewbox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m16 16 4 4"></path></symbol><symbol id="i-book" viewbox="0 0 24 24"><path d="M12 5c-3-2-6-2-10-1v15c4-1 7-1 10 1m0-15c3-2 6-2 10-1v15c-4-1-7-1-10 1V5Z"></path></symbol><symbol id="i-layers" viewbox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8l10-5Zm-10 9 10 5 10-5M2 16l10 5 10-5"></path></symbol><symbol id="i-compass" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="m16 8-2.5 5.5L8 16l2.5-5.5L16 8Z"></path></symbol><symbol id="i-server" viewbox="0 0 24 24"><rect height="7" rx="2" width="18" x="3" y="3"></rect><rect height="7" rx="2" width="18" x="3" y="14"></rect><path d="M7 6.5h.01M7 17.5h.01M11 6.5h6M11 17.5h6"></path></symbol><symbol id="i-network" viewbox="0 0 24 24"><rect height="6" rx="1" width="6" x="9" y="2"></rect><rect height="6" rx="1" width="6" x="2" y="16"></rect><rect height="6" rx="1" width="6" x="16" y="16"></rect><path d="M12 8v4m-7 4v-4h14v4"></path></symbol><symbol id="i-database" viewbox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M3 5v14c0 4 18 4 18 0V5M3 12c0 4 18 4 18 0"></path></symbol><symbol id="i-file" viewbox="0 0 24 24"><path d="M14 2H5a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9l-7-7Z"></path><path d="M14 2v7h7M7 13h10M7 17h7"></path></symbol><symbol id="i-code" viewbox="0 0 24 24"><path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 3l-4 18"></path></symbol><symbol id="i-message" viewbox="0 0 24 24"><path d="M21 14a3 3 0 0 1-3 3H8l-5 4V5a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v9Z"></path><path d="M7 7h10M7 11h6"></path></symbol><symbol id="i-mail" viewbox="0 0 24 24"><rect height="16" rx="2" width="20" x="2" y="4"></rect><path d="m2 6 10 7L22 6"></path></symbol><symbol id="i-bell" viewbox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"></path></symbol><symbol id="i-box" viewbox="0 0 24 24"><path d="m12 2 10 5v10l-10 5-10-5V7l10-5ZM2 7l10 5 10-5M12 12v10M7 4.5l10 5"></path></symbol><symbol id="i-shield" viewbox="0 0 24 24"><path d="m12 2 9 4v6c0 6-9 10-9 10S3 18 3 12V6l9-4Z"></path><path d="m8 12 3 3 5-6"></path></symbol><symbol id="i-sliders" viewbox="0 0 24 24"><path d="M4 21v-7m0-4V3M12 21v-3m0-4V3M20 21v-9m0-4V3M1 10h6m2 8h6m2-10h6"></path></symbol><symbol id="i-hash" viewbox="0 0 24 24"><path d="M5 8h16M3 16h16M11 3 7 21M17 3l-4 18"></path></symbol><symbol id="i-user" viewbox="0 0 24 24"><circle cx="12" cy="7" r="4"></circle><path d="M4 21v-2a8 8 0 0 1 16 0v2"></path></symbol><symbol id="i-users" viewbox="0 0 24 24"><path d="M16 21v-2a6 6 0 0 0-12 0v2m16-1v-2a5 5 0 0 0-3-4"></path><circle cx="10" cy="6" r="4"></circle><path d="M17 2a4 4 0 0 1 0 8"></path></symbol><symbol id="i-globe" viewbox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><ellipse cx="12" cy="12" rx="4" ry="10"></ellipse><path d="M2 12h20"></path></symbol><symbol id="i-bridge" viewbox="0 0 24 24"><path d="M3 7v14m18-14v14M3 12c6 5 12 5 18 0M6 14v5m4-3v3m4-3v3m4-5v5M1 19h22"></path><path d="M3 7a3 3 0 0 1 3-3h1m14 3a3 3 0 0 0-3-3h-1"></path></symbol><symbol id="i-discord" viewbox="0 0 24 24"><path d="M8 5 4 6 2 17l5 3 1-2m8-13 4 1 2 11-5 3-1-2M8 5l1-2m7 2-1-2M7 17c3 2 7 2 10 0M6 7c4-2 8-2 12 0"></path><circle cx="8" cy="12" r="1"></circle><circle cx="16" cy="12" r="1"></circle></symbol><symbol id="i-send" viewbox="0 0 24 24"><path d="m22 2-7 20-4-9L2 9 22 2ZM22 2 11 13"></path></symbol><symbol id="i-cursor" viewbox="0 0 24 24"><path d="m4 3 16 9-7 2-3 7L4 3Z"></path></symbol><symbol id="i-lock" viewbox="0 0 24 24"><rect height="12" rx="2" width="16" x="4" y="10"></rect><path d="M8 10V6a4 4 0 0 1 8 0v4M12 15v3"></path></symbol><symbol id="i-key" viewbox="0 0 24 24"><circle cx="8" cy="8" r="5"></circle><path d="m11.5 11.5 9 9M17 17l3-3m-6 0 3-3"></path></symbol><symbol id="i-check" viewbox="0 0 24 24"><path d="m5 12 4 4L19 6"></path></symbol><symbol id="i-help" viewbox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="M9 8a3 3 0 1 1 5 2c-1 1-2 1-2 4m0 3h.01"></path></symbol><symbol id="i-info" viewbox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="M12 11v6m0-10h.01"></path></symbol><symbol id="i-terminal" viewbox="0 0 24 24"><rect height="18" rx="2" width="20" x="2" y="3"></rect><path d="m6 8 4 4-4 4m7 0h5"></path></symbol><symbol id="i-image" viewbox="0 0 24 24"><rect height="18" rx="3" width="18" x="3" y="3"></rect><circle cx="8" cy="8" r="1.5"></circle><path d="m3 17 5-5 4 4 4-6 5 7"></path></symbol><symbol id="i-copy" viewbox="0 0 24 24"><rect height="13" rx="2" width="13" x="8" y="8"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></symbol><symbol id="i-list" viewbox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"></path></symbol><symbol id="i-print" viewbox="0 0 24 24"><path d="M6 9V2h12v7M6 17H3V9h18v8h-3M6 14h12v8H6zM17 11h.01"></path></symbol><symbol id="i-github" viewbox="0 0 24 24"><path d="M9 19c-4 1-4-2-6-2m15 4v-4a4 4 0 0 0-1-3c3-1 5-2 5-6a5 5 0 0 0-1-3 5 5 0 0 0 0-3s-1 0-4 2a14 14 0 0 0-8 0C6 2 5 2 5 2a5 5 0 0 0 0 3 5 5 0 0 0-1 3c0 4 2 5 5 6a4 4 0 0 0-1 3v4"></path></symbol></defs></svg>
+<div id="app-root"><header class="site-header"><div class="header-inner"><a class="brand" href="/" aria-label="CoreChatX home"><img src="/assets/img/corechatx-logo.png" width="34" height="34" alt=""><span>CoreChat<span class="brand-x">X</span></span></a><span class="family-label">A CoreX plugin</span><nav class="header-nav" id="header-nav" aria-label="Main navigation"><a href="/features/" data-nav="features">Features</a><a href="/#setup" data-nav="setup">Setup</a><a href="/docs/overview/" data-docs-link data-nav="docs">Documentation</a><a href="/#faq" data-nav="faq">FAQ</a><a href="/releases/" data-nav="releases">Releases</a></nav><div class="header-actions"><button class="icon-button header-search" data-search-open aria-label="Search documentation (Control K)" title="Search documentation · Ctrl K"><svg class="icon " aria-hidden="true"><use href="#i-search"></use></svg></button><button class="icon-button" data-theme-toggle aria-label="Switch to dark theme" title="Switch theme"><svg class="icon theme-moon" aria-hidden="true"><use href="#i-moon"></use></svg><svg class="icon theme-sun" aria-hidden="true"><use href="#i-sun"></use></svg></button><span class="header-divider" aria-hidden="true"></span><a class="button dark small" data-link="download" href="/releases/">Download<svg class="icon " aria-hidden="true"><use href="#i-download"></use></svg></a><button class="icon-button menu-toggle" data-menu-toggle aria-label="Open navigation" aria-expanded="false" aria-controls="header-nav"><svg class="icon " aria-hidden="true"><use href="#i-menu"></use></svg></button></div></div></header><main id="landing-main" tabindex="-1" class="container showcase"><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/docs/instructions/">Documentation</a> / chatitems.yml · Paper configuration</nav><h1>chatitems.yml · Paper configuration</h1><article class="prose"><h2 class="reference-section" id="purpose">Purpose:<a aria-label="Link to Purpose:" class="heading-anchor" href="/docs/paper/chatitems-yml/#purpose">#</a></h2>
+<ul>
+<li>token aliases</li>
+<li>permission nodes per token family</li>
+<li>visible token formatting</li>
+<li>preview expiration</li>
+<li>preview inventory titles</li>
+<li>Discord PNG rendering and embed text for ChatItem snapshots</li>
+<li>Discord item-inspection dropdowns</li>
+<li>vanilla/resource-pack asset resolution and render scaling</li>
+<li>cross-server snapshot request size and timeout limits</li>
+</ul>
+<h2 class="reference-section" id="current-bundled-default">Current bundled default:<a aria-label="Link to Current bundled default:" class="heading-anchor" href="/docs/paper/chatitems-yml/#current-bundled-default">#</a></h2>
+<pre><code># Chat item token configuration.
+# Every token is matched on sanitized player text.
+# If the sender lacks the configured permission, the message is still sent
+# but that token stays plain text and no preview is created.
+
+tokens:
+  item:
+    # [item] upgrades to [shulker] automatically when the held item is a shulker box
+    # and the sender has corechatx.chatitem.shulker.
+    # The snapshot stores the held item exactly as it looked when the message was sent.
+    aliases: [ &quot;[item]&quot;, &quot;[i]&quot; ]
+    permission: &quot;corechatx.chatitem.item&quot;
+    # In-game clickable token template. Placeholders: {token}, {name}, {material}, {amount}.
+    # {name} uses custom_name, then item_name, then material. {material} is lower-case without namespace, for example diamond_sword.
+    token-format: &quot;&lt;#79d6b8&gt;[item]&lt;/#79d6b8&gt;&quot;
+    shulker-token-format: &quot;&lt;#5fc7c2&gt;[shulker]&lt;/#5fc7c2&gt;&quot;
+  armor:
+    # Opens a read-only preview with helmet, chestplate, leggings, boots, and offhand.
+    aliases: [ &quot;[armor]&quot; ]
+    permission: &quot;corechatx.chatitem.armor&quot;
+    token-format: &quot;&lt;#6fb6ff&gt;[armor]&lt;/#6fb6ff&gt;&quot;
+  hotbar:
+    # Shows the first 9 inventory slots from the sender at message time.
+    aliases: [ &quot;[hotbar]&quot; ]
+    permission: &quot;corechatx.chatitem.hotbar&quot;
+    token-format: &quot;&lt;#8bc8ff&gt;[hotbar]&lt;/#8bc8ff&gt;&quot;
+  inventory:
+    # Includes the main inventory plus armor and offhand in a read-only snapshot.
+    aliases: [ &quot;[inventory]&quot;, &quot;[inv]&quot; ]
+    permission: &quot;corechatx.chatitem.inventory&quot;
+    token-format: &quot;&lt;#5aa9ff&gt;[inventory]&lt;/#5aa9ff&gt;&quot;
+  enderchest:
+    # Opens the sender ender chest snapshot captured when the message was sent.
+    aliases: [ &quot;[enderchest]&quot;, &quot;[ender]&quot;, &quot;[ec]&quot; ]
+    permission: &quot;corechatx.chatitem.enderchest&quot;
+    token-format: &quot;&lt;#7db8ff&gt;[enderchest]&lt;/#7db8ff&gt;&quot;
+
+previews:
+  # Snapshots are ephemeral runtime data. Reload clears them to avoid mixing old and new state.
+  # Expired or cleared previews will no longer open from old chat messages.
+  expire-after-minutes: 30
+  titles:
+    # {player_name} is always the real snapshot owner&#39;s username.
+    # {player_nickname} uses the owner&#39;s custom nickname when available.
+    item: &quot;&lt;#79d6b8&gt;{player_nickname}&#39;s item&lt;/#79d6b8&gt;&quot;
+    shulker: &quot;&lt;#5fc7c2&gt;{player_nickname}&#39;s shulker&lt;/#5fc7c2&gt;&quot;
+    armor: &quot;&lt;#6fb6ff&gt;{player_nickname}&#39;s armor&lt;/#6fb6ff&gt;&quot;
+    hotbar: &quot;&lt;#8bc8ff&gt;{player_nickname}&#39;s hotbar&lt;/#8bc8ff&gt;&quot;
+    inventory: &quot;&lt;#5aa9ff&gt;{player_nickname}&#39;s inventory&lt;/#5aa9ff&gt;&quot;
+    enderchest: &quot;&lt;#7db8ff&gt;{player_nickname}&#39;s ender chest&lt;/#7db8ff&gt;&quot;
+
+discord-images:
+  # Global toggle for Discord ChatItem inventory snapshots.
+  # When false, CoreChatX does not render, download assets for, or send ChatItem PNG attachments to Discord.
+  # Minecraft chat tokens and in-game clickable previews continue to work normally.
+  # When true, ChatItem tokens sent from Minecraft to Discord also send a rendered PNG attachment/embed.
+  # Embed colors are derived from previews.titles.* and token-format values above.
+  enabled: true
+  # Maximum unique ChatItem images attached per chat message. The protocol hard-caps this to 3.
+  max-images-per-message: 3
+  embed:
+    # Controls the Discord embed title for each ChatItem image.
+    # Set a value to &quot;&quot; to omit the title completely.
+    # For [item], this text is rendered into the attached PNG with the Minecraft bitmap font
+    # instead of being sent as Discord embed text.
+    # Custom item names use Minecraft&#39;s default italic tooltip style unless the rendered component overrides it.
+    # Common placeholders: {player_name}, {player_nickname}, {type}, {token}, {plain_text}.
+    # Item placeholders: {item_name}, {material}, {durability}, {durability_line}, {enchantments}, {lore}.
+    # Extra item tooltip placeholders: {attributes}, {potion_effects}, {banner_patterns}, {armor_trim},
+    # {unbreakable}, {can_place_on}, {can_break}, {book_metadata}, {firework_data}, {tooltip_extra}.
+    title:
+      item: &quot;{item_name}&quot;
+      armor: &quot;{player_nickname}&#39;s armor&quot;
+      hotbar: &quot;{player_nickname}&#39;s hotbar&quot;
+      inventory: &quot;{player_nickname}&#39;s inventory&quot;
+      enderchest: &quot;{player_nickname}&#39;s ender chest&quot;
+      shulker: &quot;{player_nickname}&#39;s shulker&quot;
+
+    # Controls the Discord embed description.
+    # For [item], these lines are rendered into the transparent attached PNG with the item icon.
+    # Custom lore lines use Minecraft&#39;s default italic tooltip style; enchantments, attributes and metadata do not.
+    # Each list entry becomes one rendered line.
+    # For [item], each detail placeholder adds its own blank line only when content exists.
+    # Empty rendered lines are removed, so missing metadata does not leave blank lines.
+    # Use [] to omit the description completely for that ChatItem type.
+    description:
+      item:
+        - &quot;{enchantments}&quot;
+        - &quot;{attributes}&quot;
+        - &quot;{potion_effects}&quot;
+        - &quot;{lore}&quot;
+        - &quot;{armor_trim}&quot;
+        - &quot;{banner_patterns}&quot;
+        - &quot;{unbreakable}&quot;
+        - &quot;{can_place_on}&quot;
+        - &quot;{can_break}&quot;
+        - &quot;{book_metadata}&quot;
+        - &quot;{firework_data}&quot;
+        - &quot;{durability_line}&quot;
+      armor: []
+      hotbar: []
+      inventory: []
+      enderchest: []
+      shulker: []
+  item-menu:
+    # Adds one or more Discord dropdown menus below non-[item] ChatItem images.
+    # Selecting an entry sends the selected item preview as an ephemeral message visible only to that Discord user.
+    # The menu expires with the same lifetime as the in-game clickable ChatItem preview token.
+    enabled: true
+    # Text shown inside each dropdown before a Discord user selects an item.
+    placeholder: &quot;Inspect an item&quot;
+    # Discord option label. Keep it short: Discord limits labels to 100 characters.
+    # Placeholders: {slot}, {slot_index}, {item_display_name}, {item_name}, {amount}, {material}, {durability}, {durability_line}, {enchantments}, {lore}.
+    # Extra tooltip placeholders are also available: {attributes}, {potion_effects}, {banner_patterns}, {armor_trim},
+    # {unbreakable}, {can_place_on}, {can_break}, {book_metadata}, {firework_data}, {tooltip_extra}.
+    label-format: &quot;Slot {slot}: {item_display_name}&quot;
+    # Optional Discord option description. Set to &quot;&quot; to omit it.
+    description-format: &quot;x{amount} - {material}&quot;
+    expired-message: &quot;This ChatItem preview has expired.&quot;
+    unavailable-message: &quot;That item preview is unavailable.&quot;
+    # Busy clicks do not defer, render, or publish a backend request.
+    busy-message: &quot;Another item preview is already in progress or the service is busy. Try again shortly.&quot;
+  render:
+    # Pixel scale used by inventory-like image renders: armor, hotbar, inventory, ender chest and shulker.
+    # Higher values produce larger PNG files.
+    scale: 8
+    # Pixel scale for the Discord [item] details panel: Minecraft font, tooltip background, spacing,
+    # and the base item icon before the icon-only multiplier below is applied.
+    # Set this to 0 or a negative value to reuse &quot;scale&quot; above.
+    single-item-details-scale: 8
+    # Multiplies only the item icon inside the Discord [item] details panel.
+    # Text and tooltip background keep single-item-details-scale.
+    single-item-details-icon-multiplier: 4
+  assets:
+    # &quot;auto&quot; uses the running Minecraft server version. A fixed version or latest-release can also be used.
+    minecraft-version: &quot;auto&quot;
+    # When true, CoreChatX downloads/extracts vanilla client assets into its local cache.
+    # No vanilla Minecraft assets are bundled inside the plugin jar.
+    download-vanilla-assets: true
+    # Optional resource pack zip/folder paths. Relative paths are resolved from the CoreChatX plugin folder.
+    resource-packs: []
+
+network:
+  # Network mode sends only lightweight snapshot refs in chat packets.
+  # Multiple ChatItem tokens in the same message share one snapshot bundle with per-token views.
+  # The full bundle is fetched from the source backend when a remote player clicks a view.
+  request-timeout-seconds: 5
+  # Maximum unique snapshot bundle refs attached to one network chat message.
+  # The plugin-message protocol currently hard-caps the effective value to 3.
+  max-snapshots-per-message: 3
+  max-compressed-bytes: 30000
+  max-uncompressed-bytes: 2097152
+  max-item-bytes: 262144
+</code></pre>
+<h2 class="reference-section" id="behavior-notes">Behavior notes:<a aria-label="Link to Behavior notes:" class="heading-anchor" href="/docs/paper/chatitems-yml/#behavior-notes">#</a></h2>
+<ul>
+<li>Minecraft previews are immutable snapshots captured when the message is accepted; expiration or reload makes old preview links fail closed</li>
+<li><code>discord-images.enabled</code> controls only rendered Discord attachments; in-game ChatItem tokens and clickable previews remain available</li>
+<li>Discord rendering uses locally cached vanilla client assets and optional resource packs; relative pack paths are resolved from <code>plugins/CoreChatX/</code></li>
+<li>non-item Discord snapshots can expose an item selector whose response is ephemeral to the selecting Discord user</li>
+<li><code>/corechatx itemcache warmup|status|cancel</code> manages the asynchronous render cache warmup and requires <code>corechatx.command.itemcache</code> for players</li>
+<li>if the sender lacks the required permission, the token stays plain text</li>
+<li>snapshots are runtime objects and are cleared on reload/restart</li>
+<li>multiple ChatItem tokens in the same player message share one snapshot UUID/bundle; each token click carries the requested view, such as <code>item</code>, <code>armor</code>, or <code>inventory</code></li>
+<li>snapshot UUIDs are treated as short-lived capability ids: anyone who received the rendered chat component can open the available preview views until it expires, but ids are random, not listed, and not persisted</li>
+<li>in proxy mode, chat packets carry only lightweight ChatItem bundle refs; on click, Velocity requests the full bundle from the source backend and forwards the response to the requesting backend</li>
+<li>Velocity can cache a returned remote bundle until it expires, so later clicks on other views from the same message do not have to ask the source backend again</li>
+<li>because current per-message parsing shares one bundle, normal chat generally emits one bundle ref even when the message contains several ChatItem tokens; <code>network.max-snapshots-per-message</code> remains a defensive protocol bound</li>
+<li>if the remote bundle is missing, expired, rejected, or not returned before <code>network.request-timeout-seconds</code>, the player receives the normal expired-preview feedback</li>
+<li>oversized or invalid ChatItem bundle payloads are rejected without blocking the chat message itself</li>
+<li><code>network.max-compressed-bytes</code>, <code>network.max-uncompressed-bytes</code>, and <code>network.max-item-bytes</code> protect Paper-side bundle serialization and import during remote click handling</li>
+<li><code>network.request-timeout-seconds</code> is clamped to at least <code>1</code></li>
+<li>ChatItem byte limits are clamped to at least <code>1024</code> bytes</li>
+<li><code>discord-images.item-menu.busy-message</code> is the ephemeral response for duplicate or overloaded item-menu clicks; admission allows one in-flight preview per Discord user, one per menu/slot, and <code>32</code> total per instance before defer, rendering, or backend publication begins</li>
+<li>item-menu work has a fixed <code>30</code>-second deadline, shortened when the menu expires; success, failure, timeout, reload, and shutdown release its reservation</li>
+<li>Paper and the single Velocity bot each retain at most <code>256</code> historical menus. FIFO eviction under load can expire a menu before <code>previews.expire-after-minutes</code>; the configured expired feedback is then used</li>
+<li>Paper retains at most <code>1,024</code> snapshot UUIDs, <code>32</code> per owner, and <code>16,384</code> structural units. Expired or individually oversized snapshots are rejected; owner-oldest and then global-oldest entries are evicted when full</li>
+<li>Velocity accepts a full remote snapshot only as the response to a pending source/requester request. Unsolicited, wrong-source, duplicate, and conflicting late publications fail closed instead of replacing a current cached snapshot</li>
+<li>Velocity retains at most <code>1,000</code> remote snapshot payloads and <code>5,000</code> routes. Discord image transfer is also bounded to <code>64</code> unfinished transfers and <code>32 MiB</code> globally, with <code>16</code> transfers and <code>8 MiB</code> per backend</li>
+<li>renderer preparation runs asynchronously after startup and reload. Discord images can be temporarily unavailable while assets prepare, but in-game previews remain available; proxy backends prepare renderers even without a local Discord bot because Velocity can request their images</li>
+<li>vanilla client downloads are staged with a <code>256 MiB</code> compressed cap, Mojang SHA-1 and size verification, <code>8 MiB</code> metadata cap, <code>30</code>-second metadata deadline, and three-minute client deadline. Extraction permits at most <code>100,000</code> entries, <code>32 MiB</code> per expanded entry, and <code>512 MiB</code> expanded total</li>
+<li>custom resource-pack assets are limited to <code>8 MiB</code> each, metadata to <code>256 KiB</code>, listings to <code>100,000</code> entries and <code>16 MiB</code> of index data, directory depth and overlays to <code>64</code>, and ZIP files to <code>512 MiB</code>. Rejected assets fall through to lower-priority packs or verified vanilla assets when available</li>
+<li>PNG preflight limits each axis to <code>4,096</code> pixels, total pixels to <code>4,194,304</code>, and decoded working data and inflater output to <code>64 MiB</code> each</li>
+<li>the shared base-icon cache keeps <code>512</code> memory entries and up to <code>512 MiB</code> on disk under <code>chatitem-renderer/render-cache</code>. Ordinary reload clears memory but preserves disk accounting; filesystem inspection or cleanup failure disables disk caching while rendering continues in memory</li>
+<li>do not share the render-cache directory with another active instance or redirect it through symbolic links or reparse points. Repair an inaccessible cache filesystem and restart to create a fresh disk-cache owner</li>
+</ul>
+<p>ChatItem enchantment text omits the <code>I</code> suffix only when both the actual level and the server-defined maximum are 1. Other levels remain visible, including registered plugin/datapack enchantments and stored enchantments on enchanted books.</p>
+<p>Initial ChatItem rendering reuses bounded resource-pack file listings while loading texture atlases, avoiding repeated full scans. Resource-pack precedence, path validation and fallback behavior remain intact.</p>
+<hr/>
+</article><p><a href="/docs/instructions/">Browse documentation</a> · <a href="/releases/">Download CoreChatX</a></p></main><footer class="site-footer"><div class="container"><div class="footer-main"><div><a class="brand" href="/" aria-label="CoreChatX home"><img src="/assets/img/corechatx-logo.png" width="34" height="34" alt=""><span>CoreChat<span class="brand-x">X</span></span></a><p class="footer-caption">One suite, not ten plugins.</p></div><nav class="footer-nav" aria-label="Footer"><a href="/docs/overview/">Overview</a><a href="/docs/instructions/">Instructions</a><a href="https://github.com/IceWolf23X/CoreChatX-issues" data-link="github" target="_blank" rel="noopener noreferrer">GitHub</a><a href="/releases/" data-link="download">Releases</a><a href="/docs/reference/changelog/">Changelog</a><a href="https://modrinth.com/plugin/corechatx" data-link="modrinth" target="_blank" rel="noopener noreferrer">Modrinth</a><a data-legal-link href="/privacy.html">Privacy &amp; cookies</a></nav></div><div class="footer-bottom"><span>© 2026 CoreChatX · A CoreX plugin by IceWolf23X.</span><a href="/docs/reference/source-notes/">Documentation scope</a></div></div></footer></div>
+</body>
+</html>

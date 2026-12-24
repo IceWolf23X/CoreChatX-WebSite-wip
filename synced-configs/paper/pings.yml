@@ -8,7 +8,9 @@ mentions:
 custom-pings:
   # Each entry is generic and fully data-driven:
   # trigger = visible token matched in chat
-  # use-permission = who may activate it
+  # use-permission = Bukkit permission required for Minecraft activation
+  # Telegram and generic remote senders can activate only pings with an empty use-permission.
+  # Their source metadata cannot grant Bukkit permissions or Discord roles.
   # receive-permission = who may be targeted; leave blank for everyone online
   # discord-roles = Discord role IDs allowed to activate this ping from Discord; empty blocks Discord usage
   # bypass-toggle = if true, recipients are notified even when they disabled ping sound/actionbar

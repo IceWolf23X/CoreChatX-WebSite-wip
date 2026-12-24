@@ -19,16 +19,20 @@
 <li><code>discord.enabled: false</code> disables Discord inbound even if <code>discord.inbound.enabled: true</code></li>
 <li>Discord outbound applies a small backoff when Discord responds with HTTP 429 rate limits</li>
 <li>Discord outbound clamps formatted messages to a safe API-sized payload and logs when truncation happens</li>
+<li>Paper shares bounded outbound capacity across Discord, Telegram, emoji refresh, and standalone ChatItem uploads: <code>64</code> complete operations and HTTP exchanges globally, with <code>16</code> of each per destination</li>
+<li>outbound connection setup is limited to <code>10</code> seconds, each complete operation to <code>30</code> seconds, and Discord emoji JSON to <code>1 MiB</code>. Full capacity drops new bridge work immediately while Minecraft delivery continues</li>
 <li>the bot must also have access to the guild channels listed in <code>discord.default-channel-id</code> or <code>discord.inbound.channel-routes</code></li>
 <li>CoreChatX ignores inbound messages from bots and webhooks</li>
 <li>inbound messages are sanitized and clamped by <code>discord.inbound.max-length</code> before they enter Minecraft chat</li>
 <li><code>account-linking.sync-mc-name</code> keeps the linked guild member nickname aligned to the Minecraft nickname, falling back to the real username</li>
-<li><code>connection-messages</code> mirrors only join/quit announcements actually accepted by the CoreChatX lifecycle; <code>event-messages</code> currently supports death and advancement sources</li>
+<li><code>connection-messages</code> mirrors only join/quit announcements accepted by the CoreChatX lifecycle; <code>event-messages</code> supports death and advancement sources. Death mirrors require an uncancelled, nonblank public message with <code>showDeathMessages</code> enabled and main-scoreboard team visibility set to <code>ALWAYS</code>; advancement mirrors are unchanged</li>
 <li><code>player-list</code> has a text command and optional slash command; <code>EPHEMERAL</code> is real for slash replies and falls back to DM for text commands</li>
 <li><code>channel-description.interval-seconds</code> is clamped to at least 60 seconds and connection-triggered updates are debounced</li>
 <li><code>server-status</code> sends standalone startup and clean-shutdown embeds with optional per-server overrides</li>
 <li>in proxy mode, Discord bridge I/O and account linking are configured on Velocity; Paper <code>discord.yml</code> can only run the optional console-only backend bot</li>
 <li>use a separate Discord bot token for each proxy backend console bot to avoid duplicated gateway sessions</li>
+<li>console live logging retains at most <code>1,024</code> queued entries and <code>262,144</code> queued text characters. Oldest entries are dropped first and the next successful delivery reports the loss</li>
+<li>Discord console history, send, and edit operations have a fixed <code>30</code>-second timeout; failed or ambiguous sends are not automatically retried</li>
 <li>per-channel Discord formats can be configured in <code>channels.yml</code> under <code>channels.&lt;id&gt;.discord.outbound-format</code> and <code>channels.&lt;id&gt;.discord.inbound-format</code></li>
 </ul>
 <hr/>

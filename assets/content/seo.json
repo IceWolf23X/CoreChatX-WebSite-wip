@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "pages": [
+    {
+      "path": "",
+      "title": "{{product}} | Chat for Paper and Velocity",
+      "description": "{{description}}"
+    },
+    {
+      "path": "reference.html",
+      "index": false,
+      "title": "{{product}} — Full reference",
+      "description": "Complete {{product}} configuration, command, permission and setup reference."
+    },
+    {
+      "path": "privacy.html"
+    }
+  ]
+}

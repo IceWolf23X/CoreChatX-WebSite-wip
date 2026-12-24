@@ -40,6 +40,9 @@ telegram:
 
     skip-pending-on-start: true
     max-length: 400
+    # Unmapped chats/topics are dropped by default. Enable only to preserve the legacy fallback below.
+    allow-unmapped-chats: false
+    # Used only when allow-unmapped-chats is explicitly enabled.
     default-channel: "global"
     # Display name used for Telegram -> Minecraft messages.
     # Tokens: {source}, {source_type}, {sender_name}

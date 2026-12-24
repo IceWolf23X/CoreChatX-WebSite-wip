@@ -19,3 +19,6 @@ _site.tmp/
 # Optional local Windows launchers for first publication.
 /Publish-Wip.ps1
 /PUBBLICA-WIP.cmd
+
+# Preserve local historical main-site backups.
+CoreChatX-website-*-backup-*.zip

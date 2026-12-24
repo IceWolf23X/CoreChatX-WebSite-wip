@@ -19,6 +19,7 @@
 <ul>
 <li>set <code>deployment.mode: "PROXY"</code></li>
 <li>set a unique <code>deployment.server-id</code></li>
+<li>make <code>deployment.server-id</code> match that server's registered Velocity backend name, case-insensitively</li>
 <li>set <code>deployment.network-channel</code> to the CoreChatX group that backend should join</li>
 <li>set <code>deployment.network-features-allowed: true</code></li>
 </ul>
@@ -26,6 +27,7 @@
 <ul>
 <li>install the Velocity CoreChatX jar</li>
 <li>list every allowed group channel in <code>velocity-config.properties -&gt; network-channel</code></li>
+<li>when more than one group is configured, map every participating backend with <code>backend-groups.&lt;server&gt;=&lt;network-channel&gt;</code></li>
 </ul>
 <h2 class="reference-section" id="example-backend-identities">Example backend identities:<a aria-label="Link to Example backend identities:" class="heading-anchor" href="#/docs/instructions/quick-install-patterns~example-backend-identities">#</a></h2>
 <ul>
@@ -60,13 +62,14 @@
 <li>install the Paper jar on every backend</li>
 <li>install the Velocity jar on the proxy</li>
 <li>set every backend to <code>deployment.mode: "PROXY"</code></li>
-<li>give every backend a unique <code>deployment.server-id</code></li>
+<li>give every backend a unique <code>deployment.server-id</code> that matches its registered Velocity backend name</li>
 <li>set each backend <code>deployment.network-channel</code> to the isolated group it should join</li>
 <li>include each backend group channel in <code>plugins/corechatx/velocity-config.properties -&gt; network-channel</code></li>
+<li>if more than one group is configured, add a <code>backend-groups.&lt;server&gt;</code> mapping for every participating backend</li>
 <li>set <code>deployment.network-features-allowed: true</code> on each backend that should participate in cross-server features</li>
 <li>restart the affected Paper backends and Velocity after changing identity or network channel values</li>
 </ul>
-<p>For <code>2026.2.0</code> upgrades, a clean setup is recommended. Regenerate fresh Paper and Velocity config files, then reapply server-specific values such as <code>deployment.*</code>, channels, Discord token, Discord routes and required role IDs. In proxy mode, do not reuse old backend runtime YAML as authoritative network data because Velocity now owns runtime/user state.</p>
+<p>For a <code>2026.3.4</code> network upgrade, stop Paper backends before Velocity, preserve all plugin folders, worlds and the database when used, install matching Paper and Velocity JARs, then start Velocity first. Mixed <code>2026.3.1</code>/<code>2026.3.4</code> networks are incompatible; the upgrade itself adds no database migration beyond the V004 schema already required by <code>2026.3.1</code>. Follow the <a href="#/docs/guides/installation~existing">complete upgrade procedure</a> before reopening player access.</p>
 <h2 class="reference-section" id="for-bridge-installs">For bridge installs:<a aria-label="Link to For bridge installs:" class="heading-anchor" href="#/docs/instructions/quick-install-patterns~for-bridge-installs">#</a></h2>
 <ul>
 <li>keep <code>deployment.bridges-allowed: true</code></li>
@@ -82,6 +85,7 @@
 <ul>
 <li>install PlaceholderAPI on every backend that must render placeholders</li>
 <li>install the expansions required by your formats</li>
+<li>for Velocity-owned formats, install PAPIProxyBridge on Velocity and its Bukkit component on every participating backend; a proxy-only bridge cannot resolve backend PlaceholderAPI values</li>
 <li>keep raw player messages separate from admin templates</li>
 <li>remember that mention token placeholders use the mentioned player as context</li>
 <li>test offline-player placeholder behavior before relying on it for cross-backend hover text</li>
@@ -94,3 +98,4 @@
 <li>accept that expired or rejected snapshots should fail closed with a normal expired-preview message</li>
 </ul>
 <hr/>
+<p>On standalone Paper, public-chat suggestions include online account names and plain custom nicknames, including <code>@name</code> forms. Suggestions follow joins, departures, nickname changes and per-viewer Bukkit visibility. Velocity retains ownership of chat completions in <code>PROXY</code> mode. Nickname mention matching and <code>/msg</code> target completion keep their existing behavior.</p><p>Incoming network messages require the exact enabled <code>NETWORK</code> channel named in the packet. Missing, blank, unknown, disabled, <code>SERVER</code> and <code>LOCAL_RADIUS</code> channel IDs are rejected without falling back to the receiving backend's default channel or audience.</p>

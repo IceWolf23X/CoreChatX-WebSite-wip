@@ -30,7 +30,7 @@ window.COREX_SITE = {
   releases: {
     provider: 'github',
     owner: 'IceWolf23X',
-    repository: 'CoreChatX-WebSite-wip',
+    repository: 'CoreChatX-website',
     cacheMinutes: 15,
     requestTimeoutMs: 10000,
     maxPages: 10, // 100 releases/page; refuses partial catalogs if this is exceeded.
@@ -42,10 +42,11 @@ window.COREX_SITE = {
 
   assets: {
     heroPreview: {
-      /* Upload actual screenshots to assets/img/, then add their relative paths.
+      /* The first slide is a local frame from the customization demo.
        * 0 valid images = placeholder; 1 = static image; 2+ = automatic gallery.
        * The commented paths below are examples, not bundled screenshot files. */
       images: [
+        { src: 'assets/img/demos/01-customization.webp', alt: 'A Minecraft chat hover card shows a player profile and a private message shortcut' },
         // { src: 'assets/img/chat-01.webp', alt: 'Public chat', caption: 'Public chat with mentions.' },
         // { src: 'assets/img/chat-02.webp', alt: 'Item preview', caption: 'Share a saved item preview.' }
       ],
@@ -56,7 +57,7 @@ window.COREX_SITE = {
       objectFit: 'contain',   // 'contain' shows the whole image; 'cover' may crop it.
       /* Backwards-compatible single-image source, used only if images is empty. */
       src: '',
-      alt: 'CoreChatX public chat running in Minecraft'
+      alt: 'CoreChatX plugin logo'
     }
   },
 

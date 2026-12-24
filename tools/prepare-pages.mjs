@@ -4,7 +4,16 @@ import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { buildDocsBundle } from './build-docs-bundle.mjs';
+import { buildPrivacyPage } from './build-privacy-page.mjs';
+import { buildSitemap } from './build-sitemap.mjs';
+import { buildPageMeta } from './build-page-meta.mjs';
 export const STATIC_ENTRIES = ['index.html', 'reference.html', 'assets', 'synced-configs'];
+export const OPTIONAL_ROOT_FILES = ['privacy.html',
+  'features.html', 'installation.html', 'advancement-sync.html', 'migration.html',
+  'migration-paper.html', 'migration-velocity.html', 'faq.html', 'tags.html',
+  'changelog.html', 'docs.html', 'configuration.html', 'CNAME', 'robots.txt',
+  'sitemap.xml', 'googlee11c6bb42d6e0aeb.html'
+];
 
 async function verifyTree(file) {
   const stat = await fs.lstat(file);
@@ -17,12 +26,20 @@ async function verifyTree(file) {
   else if (!stat.isFile()) throw new Error(`Unsupported public file type: ${file}`);
 }
 
-/** Package public assets after verifying any authored documentation matches its offline snapshot. */
+/** Package public assets only after authored documentation, privacy and crawler outputs pass freshness checks. */
 export async function preparePages(root) {
   root = path.resolve(root);
+  // Include only named compatibility and hosting files when this checkout provides them.
+  const publicEntries = [...STATIC_ENTRIES, ...OPTIONAL_ROOT_FILES.filter(file => existsSync(path.join(root, file)))];
   // Validate before touching the existing output. This also prevents symlink traversal.
-  for (const entry of STATIC_ENTRIES) await verifyTree(path.join(root, entry));
+  for (const entry of publicEntries) await verifyTree(path.join(root, entry));
   if (existsSync(path.join(root, 'assets/js/data/docs-content.js'))) await buildDocsBundle(root, { check: true });
+  if (existsSync(path.join(root, 'assets/content/privacy.json'))) await buildPrivacyPage(root, { check: true });
+  let generated = [];
+  if (existsSync(path.join(root, 'assets/content/seo.json'))) {
+    await buildPageMeta(root, { check: true });
+    ({generated} = await buildSitemap(root, { check: true }));
+  }
   const output = path.join(root, '_site');
   const staging = path.join(root, '_site.tmp');
   for (const dir of [output, staging]) {
@@ -31,11 +48,15 @@ export async function preparePages(root) {
   }
   await fs.rm(staging, { recursive: true, force: true });
   await fs.mkdir(staging);
-  for (const entry of STATIC_ENTRIES) await fs.cp(path.join(root, entry), path.join(staging, entry), { recursive: true, dereference: false });
+  for (const entry of publicEntries) await fs.cp(path.join(root, entry), path.join(staging, entry), { recursive: true, dereference: false });
+  for (const {file} of generated) {
+    await fs.mkdir(path.dirname(path.join(staging,file)),{recursive:true});
+    await fs.copyFile(path.join(root,file),path.join(staging,file));
+  }
   await fs.writeFile(path.join(staging, '.nojekyll'), '');
   // Environment metadata is for build provenance only; it contains no credentials.
   await fs.writeFile(path.join(staging, 'build-info.json'), JSON.stringify({
-    repository: process.env.GITHUB_REPOSITORY || 'IceWolf23X/CoreChatX-WebSite-wip',
+    repository: process.env.GITHUB_REPOSITORY || null,
     commit: process.env.SITE_BUILD_COMMIT || process.env.GITHUB_SHA || null
   }, null, 2) + '\n');
   await fs.rm(output, { recursive: true, force: true });

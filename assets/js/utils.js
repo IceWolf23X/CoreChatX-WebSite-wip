@@ -65,5 +65,22 @@
     }
     return { view:'landing', id:'', anchor:value.replace(/^\//, '') };
   }
-  return { escapeHTML:escapeHTML, search:search, routeParts:routeParts };
+  // Convert only recognized routes. File previews retain their local hash router.
+  function publicPath(hash) {
+    var r=routeParts(hash);
+    if (r.view==='docs' && r.id!=='not-found') return '/docs/'+r.id+'/'+(r.anchor?'#'+r.anchor:'');
+    if (r.view==='releases') return '/releases/'+(r.id?hash:'');
+    if (hash==='#/') return '/';
+    if (/^#\/[a-z-]+$/.test(hash)) return '/#'+hash.slice(2);
+    return hash;
+  }
+  function publicLinks(scope) {
+    if (!/^https?:$/.test(location.protocol)) return;
+    scope.querySelectorAll('a[href]').forEach(function(a){
+      var href=a.getAttribute('href').replace(/^index\.html#/,'#');
+      if (href.startsWith('#/')) a.setAttribute('href',publicPath(href));
+      else if (/^(features\/|reference\.html|privacy\.html|synced-configs\/)/.test(href)) a.setAttribute('href','/'+href);
+    });
+  }
+  return { publicPath:publicPath, publicLinks:publicLinks, escapeHTML:escapeHTML, search:search, routeParts:routeParts };
 }));

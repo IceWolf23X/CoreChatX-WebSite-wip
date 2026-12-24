@@ -5,7 +5,7 @@ name: Notify website about config changes
 
 on:
   push:
-    branches: [codex/fix-source-audit]
+    branches: [master]
     paths:
       - 'corechatx-paper/src/main/resources/*.yml'
       - 'corechatx-paper/src/main/resources/locales/**'
@@ -24,5 +24,5 @@ jobs:
           GH_TOKEN: ${{ secrets.COREX_WEBSITE_DISPATCH_TOKEN }}
         run: |
           gh api --method POST \
-            repos/IceWolf23X/CoreChatX-WebSite-wip/dispatches \
+            repos/IceWolf23X/CoreChatX-website/dispatches \
             -f event_type='corex-plugin-defaults-updated'

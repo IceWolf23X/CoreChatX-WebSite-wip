@@ -25,13 +25,15 @@
 <h2 class="reference-section" id="operational-notes">Operational notes:<a aria-label="Link to Operational notes:" class="heading-anchor" href="#/docs/paper/config-yml~operational-notes">#</a></h2>
 <ul>
 <li><code>deployment.mode</code>, <code>deployment.server-id</code>, and <code>deployment.network-channel</code> require restart</li>
+<li>in <code>PROXY</code>, <code>deployment.server-id</code> must match the registered Velocity backend name, case-insensitively; being merely unique is not sufficient</li>
+<li>with multiple Velocity groups, <code>deployment.network-channel</code> must match that backend's explicit <code>backend-groups.&lt;velocity-server-name&gt;</code> assignment</li>
 <li>the startup log prints a <code>CORECHATX</code> banner with version, author, Paper architecture, GitHub and wiki links, then the deployment summary and transport state</li>
 <li>invalid proxy channel config does not crash the whole plugin; it degrades transport and logs the reason</li>
 <li>network channels must use lowercase Minecraft namespaced-key style, such as <code>corechatx:main</code> or <code>corechatx:network/main</code></li>
 <li>invalid channel examples include <code>CoreChatX:main</code>, <code>core chat x:main</code>, <code>corechatx</code>, and <code>corechatx:Main</code></li>
 <li><code>deployment.bridges-allowed: false</code> disables outbound bridge dispatch and inbound Discord/Telegram chat bridge runtime; Discord console-only bots can still start through <code>discord.console.*</code></li>
 <li><code>deployment.network-features-allowed: false</code> leaves <code>PROXY</code> deployment bootable but intentionally disables proxy transport and all cross-server features</li>
-<li><code>deployment.pending-pm-timeout-seconds</code> is clamped to at least 5 seconds</li>
+<li><code>deployment.pending-pm-timeout-seconds</code> defaults to <code>20</code> and is clamped to at least <code>5</code>; it bounds remote PM result waiting, independently of the optional PM cooldown</li>
 <li>with <code>hooks.placeholderapi: true</code>, almost every player-facing configurable string supports PlaceholderAPI placeholders when PlaceholderAPI is installed</li>
 <li>CoreChatX also registers <code>%corechatx_player_nickname%</code>, <code>%corechatx_first_join_date%</code> and <code>%corechatx_messages_count%</code> for other plugins when PlaceholderAPI is installed</li>
 </ul>
@@ -42,19 +44,23 @@
 <li>For Velocity-owned network announcements, install PremiumVanish on Velocity and leave <code>velocity-config.properties -&gt; hooks.premiumvanish=true</code>. Configure PremiumVanish's backend/proxy synchronization according to its own installation instructions; a backend-only PremiumVanish installation cannot provide the proxy API hook.</li>
 <li>The hook is optional and enabled by default. Without PremiumVanish, announcements retain their existing behavior. Set the hook flag to <code>false</code> to disable this integration explicitly. Paper hook changes apply through <code>/corechatx reload</code>; Velocity changes require a restart.</li>
 <li>When an installed PremiumVanish API is incompatible or a visibility query fails, CoreChatX suppresses connection announcements and logs one diagnostic for that hook instance instead of assuming the player is visible. After fixing the provider, reload CoreChatX on Paper or restart Velocity to reinitialize the hook. If Velocity cannot bind the hide/show events, quit announcements are suppressed because its online-only API cannot safely be queried after disconnect.</li>
-<li>This integration controls connection announcements and their bridge copies. It does not filter TAB entries, player lists, chat, or other events, and does not generate fake joins/quits when vanish is toggled.</li>
+<li>On Velocity, the same hook filters CoreChatX-managed TAB entries and custom chat completions through PremiumVanish's per-viewer visibility decision. Vanished players are omitted from the shared backend directory even when a privileged viewer can see them in TAB. Entries owned by other plugins are not claimed or removed.</li>
+<li>Hide/show events, joins, and backend switches refresh visibility. Permission-level changes are reconciled periodically, and a pending transition waits for the provider's matching state instead of publishing stale presence.</li>
+<li>If a projection query fails, hidden or unknown identities remain excluded while the last verified normal sessions remain visible. Restart Velocity after repairing a failed provider binding or query.</li>
+<li>The integration still does not filter ordinary chat or create fake join/quit announcements when vanish is toggled.</li>
 </ul>
 <h2 id="optional-full-advancement-synchronization">Optional full advancement synchronization<a aria-label="Link to Optional full advancement synchronization" class="heading-anchor" href="#/docs/paper/config-yml~optional-full-advancement-synchronization">#</a></h2>
 <p><code>advancement-sync.enabled</code> opts Paper into group-owned progress synchronization and live public advancement announcements. It defaults to <code>false</code>. The Velocity endpoint is independently disabled until configured in <code>velocity-advancements.properties</code>.</p>
+<p><code>advancement-sync.enabled</code>, <code>advancement-sync.endpoint</code>, and <code>advancement-sync.token</code> are boot-scoped. Restart the affected Paper backend after changing them; <code>/corechatx reload</code> retains the running service and credentials.</p>
 <p>Follow <a href="#/docs/reference/source-notes~external-references">the full advancement synchronization guide</a> before enabling it. It covers complete plugin/world/database backups, backend group pins, unique credentials, local HTTP or remote HTTPS, progressive merging of existing criteria, silent historical restoration, revocations, shutdown order and YAML/MySQL backup support. Disable overlapping advancement synchronization in other plugins first. All participating builds must match; the native silent-restoration adapter fails closed on unsupported Paper internals.</p>
 <h2 id="optional-death-messages-across-backends">Optional death messages across backends<a aria-label="Link to Optional death messages across backends" class="heading-anchor" href="#/docs/paper/config-yml~optional-death-messages-across-backends">#</a></h2>
 <p>This option lets players see public death announcements from other Paper backends in the same Velocity group. It is <strong>disabled by default</strong>, including when the setting is missing from an existing configuration. Standalone servers keep their normal local death messages.</p>
 <ol>
 <li>
-<p>Install builds that support this option on Velocity and all participating Paper backends, then restart them. Existing protocol-29 messages are unchanged, but older builds cannot handle the new death-message packet types.</p>
+<p>Install matching current builds on Velocity and all participating Paper backends, then restart them. CoreChatX 2026.3.4 uses plugin-message protocol <code>30</code> and rejects protocol <code>29</code> and older; mixed network JARs are unsupported. The death-message payload fields themselves are unchanged.</p>
 </li>
 <li>
-<p>On each participating Paper backend, confirm <code>deployment.mode: "PROXY"</code>, <code>deployment.network-features-allowed: true</code>, and a <code>deployment.network-channel</code> belonging to the intended Velocity group. Keep its <code>deployment.server-id</code> aligned with its registered backend name. Deployment identity changes require a restart.</p>
+<p>On each participating Paper backend, confirm <code>deployment.mode: "PROXY"</code>, <code>deployment.network-features-allowed: true</code>, and a <code>deployment.network-channel</code> belonging to the intended Velocity group. With multiple groups, the channel must match <code>backend-groups.&lt;velocity-server-name&gt;</code> on the proxy. Keep <code>deployment.server-id</code> equal to that registered backend name. Deployment identity changes require a restart.</p>
 </li>
 <li>
 <p>In each of those Paper servers' <code>plugins/CoreChatX/config.yml</code>, set:</p>

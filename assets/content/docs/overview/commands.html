@@ -7,10 +7,12 @@
 <li>Discord linking: <code>/discord link</code>, <code>/discord unlink</code>, <code>/discord linked</code>, plus administrative force-link/unlink operations</li>
 <li>player settings: <code>/chatsettings</code> (<code>/ccxsettings</code>)</li>
 <li>staff communication and moderation: <code>/broadcast</code> (<code>/bc</code>), <code>/mute</code>, <code>/unmute</code>, <code>/mutechat</code>, and <code>/clearchat</code></li>
+<li>storage operations: <code>/ccxstorage</code> on Paper and Velocity for status, checks, verified backups, migration, rollback, history, resume, and safe abort</li>
 </ul>
 <p>Player-facing commands default to normal access, while reload, moderation, social spy,
 broadcast, item-cache administration, cross-player nickname changes, and Discord link
 administration default to operators. Dynamic channel, ping, keyword, privacy, and ChatItem
 permissions remain configurable.</p>
+<p>Velocity also provides <code>/broadcast</code>: one-group proxies use <code>/broadcast &lt;message&gt;</code>, while multi-group proxies use <code>/broadcast &lt;group|all&gt; &lt;message&gt;</code>. Proxy permissions come from the Velocity permission provider.</p>
 <p>The commands are designed around the same communication layer, so they feel connected instead of random.</p>
 <hr/>

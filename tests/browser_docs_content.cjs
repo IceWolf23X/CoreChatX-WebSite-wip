@@ -23,7 +23,7 @@ async function run() {
     await expect(page.locator('#landing-view')).toBeVisible();
     // Read the actual hydrated catalog that the wiki and search consume.
     const articles = await page.evaluate(() => window.COREX_DOCS.articles.map(article => ({ id: article.id, title: article.title, config: !!article.configFile })));
-    assert.equal(articles.length, 67);
+    assert.equal(articles.length, 76);
 
     // Route through the real app rather than assigning article markup in the test.
     async function navigate(id) { await page.evaluate(route => window.CCX.navigate(route), '#/docs/' + id); }
@@ -52,7 +52,7 @@ async function run() {
     await navigate('overview');
     await expect(page.locator('#article-body .doc-card')).toHaveCount(24);
     await navigate('instructions');
-    await expect(page.locator('#article-body .doc-card')).toHaveCount(43);
+    await expect(page.locator('#article-body .doc-card')).toHaveCount(52);
 
     await page.keyboard.press('Control+k');
     await expect(page.locator('#search-dialog')).toBeVisible();
@@ -67,7 +67,7 @@ async function run() {
 
     for (const width of [390, 1440, 3440]) {
       await page.setViewportSize({ width, height: 1000 });
-      for (const id of ['overview', 'instructions', 'paper/chat-yml']) {
+      for (const id of ['overview', 'instructions', 'paper/chat-yml', 'guides/features', 'guides/installation', 'guides/plugin-comparisons', 'guides/advancement-sync', 'guides/migration-paper', 'guides/migration-velocity', 'reference/changelog']) {
         await navigate(id);
         // Wait for responsive layout before checking its actual geometry.
         await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
@@ -76,13 +76,13 @@ async function run() {
     }
 
     await page.goto(pathToFileURL(path.join(root, 'reference.html')).href);
-    await expect(page.locator('.reference-article')).toHaveCount(67);
+    await expect(page.locator('.reference-article')).toHaveCount(76);
     await expect(page.locator('.config-synced-file')).toHaveCount(20);
     // The independent reference must retain the same article identity and ordering as the wiki.
     assert.deepEqual(await page.locator('.reference-article').evaluateAll(nodes => nodes.map(node => node.dataset.articleId)), articles.map(article => article.id));
     assert.deepEqual(errors, []);
     assert.deepEqual(external, []);
-    console.log(JSON.stringify({ status: 'PASS', mode: 'real file://, offline', articles: articles.length, configPages, referenceArticles: 67, javascriptErrors: errors.length, externalRequests: external.length, widths: [390, 1440, 3440] }));
+    console.log(JSON.stringify({ status: 'PASS', mode: 'real file://, offline', articles: articles.length, configPages, referenceArticles: 76, javascriptErrors: errors.length, externalRequests: external.length, widths: [390, 1440, 3440] }));
   } finally { await browser.close(); }
 }
 
