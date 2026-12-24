@@ -56,3 +56,30 @@ test('each public route has independent initial HTML and crawlable links',async(
   }
   assert.match(await read('reference.html'),/name="robots" content="noindex,follow"/);
 });
+
+test('project Pages keeps generated links and runtime routes under its mount', async () => {
+  const base = 'https://example.github.io/CoreChatX-WebSite-wip/';
+  const context = vm.createContext({
+    window: {}, URL, document: {currentScript: {src: base+'assets/js/utils.js'}}
+  });
+  vm.runInContext(await read('assets/js/utils.js'),context);
+  const utils=context.window.CCX_UTILS;
+  assert.equal(utils.publicPath('#/docs/paper/chat-yml~purpose'),'/CoreChatX-WebSite-wip/docs/paper/chat-yml/#purpose');
+  assert.equal(utils.publicPath('#/releases'),'/CoreChatX-WebSite-wip/releases/');
+  assert.equal(utils.publicPath('#/'),'/CoreChatX-WebSite-wip/');
+
+  const urls = [...(await read('sitemap.xml')).matchAll(/<loc>(.*?)<\/loc>/g)];
+  const files = new Set();
+  for (const [,url] of urls) {
+    const route = new URL(url).pathname.slice(1);
+    const html = await read(route.endsWith('.html') ? route : route+'index.html');
+    for (const [,value] of html.matchAll(/\b(?:src|href)="([^"]+)"/g)) {
+      if (/^(?:#|https?:|mailto:)/.test(value)) continue;
+      const resolved = new URL(value,base+route);
+      assert.ok(resolved.href.startsWith(base),route+' → '+value);
+      const file = resolved.pathname.slice(new URL(base).pathname.length);
+      files.add(!file || file.endsWith('/') ? file+'index.html' : file);
+    }
+  }
+  for(const file of files) await read(file);
+});

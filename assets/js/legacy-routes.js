@@ -141,6 +141,6 @@
   else if (root.document) {
     const local = target(root.document.body.dataset.legacyPage, root.location.hash);
     const path = root.CCX_UTILS && root.CCX_UTILS.publicPath(local.slice('index.html'.length));
-    root.location.replace(/^https?:$/.test(root.location.protocol) && path && path.startsWith('/docs/') ? path : local);
+    root.location.replace(/^https?:$/.test(root.location.protocol) && path && path.startsWith(root.CCX_UTILS.siteRoot+'docs/') ? path : local);
   }
 }(typeof window !== 'undefined' ? window : globalThis));

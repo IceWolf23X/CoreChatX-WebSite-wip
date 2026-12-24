@@ -30,9 +30,10 @@ export async function publicPages(root,check) {
     if(!articles.has(id))throw Error('Missing documentation: '+id);
     return link('/docs/'+id+'/',label||articles.get(id).title);
   }
-  function links(html){
+  function links(html,prefix='./'){
     return html.replace(/href="(#\/[^"]*)"/g,(_,hash)=>'href="'+utils.publicPath(hash)+'"')
-      .replace(/(src|href)="(assets\/|privacy\.html|reference\.html|features\/)/g,'$1="/$2');
+      .replace(/(src|href)="(assets\/|privacy\.html|reference\.html|features\/)/g,'$1="/$2')
+      .replace(/(src|href)="\/(?!\/)/g,'$1="'+prefix);
   }
   async function write(file,html){
     let dir=root;
@@ -52,10 +53,10 @@ export async function publicPages(root,check) {
     return template.replace(/<div id="app-root">[\s\S]*?<\/div>\s*<\/body>/,()=>'<div id="app-root">'+content+'</div>\n</body>');
   }
   const header=view.header(), footer=view.footer();
-  await write('index.html',mount(shell,links(header+view.landing()).replaceAll('="/assets/','="assets/')));
+  await write('index.html',mount(shell,links(header+view.landing())));
   const reference=await read('reference.html');
   const directory=docs.groups.map(g=>'<h2>'+E(g.label)+'</h2><ul>'+docs.articles.filter(a=>a.group===g.id).map(a=>'<li>'+doc(a.id)+'</li>').join('')+'</ul>').join('');
-  await write('reference.html',mount(reference,'<main class="static-reference prose"><h1>'+E(product)+' reference</h1>'+directory+'</main>'));
+  await write('reference.html',mount(reference,'<main class="static-reference prose"><h1>'+E(product)+' reference</h1>'+links(directory)+'</main>'));
 
   async function add(slug,name,description,content,route='',parents=[],image=site.brand.logo){
     if(!/^(?:[a-z0-9-]+\/)+$/.test(slug)||seen.has(slug))throw Error('Invalid or duplicate page '+slug);
@@ -72,7 +73,7 @@ export async function publicPages(root,check) {
       .replace(/<!-- COREX_SEO_START -->[\s\S]*?<!-- COREX_SEO_END -->/,()=>meta)
       .replace('<html ','<html data-nested ').replace('<body>','<body data-route="'+E(route)+'">');
     const file=slug+'index.html';
-    await write(file,links(html));
+    await write(file,links(html,'../'.repeat(slug.split('/').length-1)));
     files.push({path:slug,file});
   }
   for(const mode of ['overview','instructions']){

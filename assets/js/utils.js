@@ -65,13 +65,16 @@
     }
     return { view:'landing', id:'', anchor:value.replace(/^\//, '') };
   }
+  // The script lives under assets/js/ in both project Pages and domain-root builds.
+  var script=typeof document!=='undefined' && document.currentScript;
+  var siteRoot=script && script.src ? new URL('../../',script.src).pathname : '/';
   // Convert only recognized routes. File previews retain their local hash router.
   function publicPath(hash) {
     var r=routeParts(hash);
-    if (r.view==='docs' && r.id!=='not-found') return '/docs/'+r.id+'/'+(r.anchor?'#'+r.anchor:'');
-    if (r.view==='releases') return '/releases/'+(r.id?hash:'');
-    if (hash==='#/') return '/';
-    if (/^#\/[a-z-]+$/.test(hash)) return '/#'+hash.slice(2);
+    if (r.view==='docs' && r.id!=='not-found') return siteRoot+'docs/'+r.id+'/'+(r.anchor?'#'+r.anchor:'');
+    if (r.view==='releases') return siteRoot+'releases/'+(r.id?hash:'');
+    if (hash==='#/') return siteRoot;
+    if (/^#\/[a-z-]+$/.test(hash)) return siteRoot+'#'+hash.slice(2);
     return hash;
   }
   function publicLinks(scope) {
@@ -79,8 +82,8 @@
     scope.querySelectorAll('a[href]').forEach(function(a){
       var href=a.getAttribute('href').replace(/^index\.html#/,'#');
       if (href.startsWith('#/')) a.setAttribute('href',publicPath(href));
-      else if (/^(features\/|reference\.html|privacy\.html|synced-configs\/)/.test(href)) a.setAttribute('href','/'+href);
+      else if (/^(features\/|reference\.html|privacy\.html|synced-configs\/)/.test(href)) a.setAttribute('href',siteRoot+href);
     });
   }
-  return { publicPath:publicPath, publicLinks:publicLinks, escapeHTML:escapeHTML, search:search, routeParts:routeParts };
+  return { siteRoot:siteRoot, publicPath:publicPath, publicLinks:publicLinks, escapeHTML:escapeHTML, search:search, routeParts:routeParts };
 }));

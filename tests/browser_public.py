@@ -7,6 +7,7 @@ import shutil
 from playwright.sync_api import sync_playwright, expect
 
 def run(base, media):
+    prefix=urlparse(base).path
     with sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path=shutil.which('chromium') or None)
         page = browser.new_page(reduced_motion='reduce', viewport={'width':390,'height':844})
@@ -36,8 +37,9 @@ def run(base, media):
         assert len(set(features))==8
         for path in features:
             requests.clear()
-            visit(path)
-            expect(page.locator('#header-nav [data-nav=features]')).to_have_attribute('href','/features/')
+            assert path.startswith(prefix+'/features/')
+            visit(path[len(prefix):])
+            expect(page.locator('#header-nav [data-nav=features]')).to_have_attribute('href',prefix+'/features/')
             assert not any(url.endswith('.gif') for url in requests)
             page.wait_for_function('document.querySelector("#demo-image").naturalWidth===1056')
             page.locator('[data-play-demo]').click()
@@ -52,7 +54,7 @@ def run(base, media):
         expect(page.locator('html')).to_have_attribute('data-theme','dark')
         page.keyboard.press('Control+k')
         page.locator('#search-input').fill('discord-images.enabled')
-        expect(page.locator('.search-result').first).to_have_attribute('href',re.compile('^/docs/paper/chatitems-yml/'))
+        expect(page.locator('.search-result').first).to_have_attribute('href',re.compile('^'+re.escape(prefix)+'/docs/paper/chatitems-yml/'))
         page.keyboard.press('Enter')
         expect(page.locator('#article-title')).to_have_text('chatitems.yml')
         page.goto(base+'/configuration.html#4-2-chat-yml')
@@ -62,6 +64,7 @@ def run(base, media):
         expect(page.locator('#purpose')).to_be_visible()
         visit('/releases/')
         expect(page.locator('.release-file').first).to_be_visible()
+        page.unroute_all()
         page.set_viewport_size({'width':1440,'height':900})
         visit('/docs/instructions/')
         articles=page.evaluate('COREX_DOCS.articles.map(a=>[a.id,a.title])')

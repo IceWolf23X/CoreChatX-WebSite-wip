@@ -3,8 +3,9 @@
   'use strict';
   var cfg = window.COREX_SITE || {};
   if (document.documentElement.hasAttribute('data-nested')) {
-    cfg.brand.logo='/'+cfg.brand.logo;
-    cfg.brand.favicon='/'+cfg.brand.favicon;
+    var base=new URL('../../',document.currentScript.src);
+    cfg.brand.logo=new URL(cfg.brand.logo,base).href;
+    cfg.brand.favicon=new URL(cfg.brand.favicon,base).href;
   }
   var themeCfg = cfg.theme || {};
   var brand = cfg.brand || {};

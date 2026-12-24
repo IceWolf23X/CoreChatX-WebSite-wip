@@ -89,7 +89,7 @@
   }
   function navigate(hash){
     if(hosted && hash.startsWith('#/'))return location.assign(U.publicPath(hash));
-    if(hosted && hash.startsWith('/docs/'))return location.assign(hash);
+    if(hosted && hash.startsWith(U.siteRoot+'docs/'))return location.assign(hash);
     if(location.hash===hash)renderRoute(false);
     else location.hash=hash;
   }
