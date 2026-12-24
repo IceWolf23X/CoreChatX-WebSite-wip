@@ -5,7 +5,7 @@
 .showcase p:not(.eyebrow) { color:var(--muted); line-height:1.75; max-width:72ch; margin-block:1rem; }
 .showcase a:not(.button) { color:var(--accent); text-decoration:underline; text-underline-offset:.2em; }
 .showcase a:hover { color:var(--accent-hover); }
-.showcase .button:hover { color:var(--on-accent); }
+.showcase .button.primary:hover { color:var(--on-accent); }
 .showcase-grid,.chart-grid { display:grid; gap:1.25rem; grid-template-columns:repeat(2,minmax(0,1fr)); margin-block:2rem; }
 .showcase-grid section { border-top:1px solid var(--line); padding-block:1.25rem; }
 .showcase-grid h3 { font-size:1.15rem; letter-spacing:-.025em; }
@@ -13,7 +13,7 @@
 .chart-grid a { display:block; min-width:0; }
 .chart-panel { min-width:0; }
 .chart-actions { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.5rem; margin-bottom:.75rem; }
-.chart-actions button { min-height:44px; }
+.chart-actions .button { min-height:44px; color:var(--ink); }
 .chart-scroll { overflow-x:auto; border-radius:12px; }
 .chart-scroll img { transition-property:none; }
 .chart-scroll.enlarged img { width:980px; max-width:none; }
