@@ -107,7 +107,7 @@ window.COREX_DOCS = {
       "id": "overview/introduction",
       "group": "overview",
       "title": "Introduction",
-      "description": "Complete documentation reference, configuration details and operational notes.",
+      "description": "Explore how Minecraft chat, item previews, player settings and bridges work together across Paper and Velocity.",
       "icon": "file",
       "bodyFile": "assets/content/docs/overview/introduction.html"
     },
@@ -299,7 +299,7 @@ window.COREX_DOCS = {
       "id": "instructions/introduction",
       "group": "getting-started",
       "title": "About this reference",
-      "description": "Complete documentation reference, configuration details and operational notes.",
+      "description": "Find setup steps, configuration files and troubleshooting guidance for standalone Paper servers and Velocity networks.",
       "icon": "file",
       "bodyFile": "assets/content/docs/instructions/introduction.html"
     },
@@ -535,7 +535,7 @@ window.COREX_DOCS = {
       "id": "runtime/playerdata-yml",
       "group": "runtime",
       "title": "playerdata.yml",
-      "description": "Complete documentation reference, configuration details and operational notes.",
+      "description": "Where Paper saves player preferences and when the file is created.",
       "icon": "sliders",
       "bodyFile": "assets/content/docs/runtime/playerdata-yml.html"
     },
@@ -543,7 +543,7 @@ window.COREX_DOCS = {
       "id": "runtime/state-yml",
       "group": "runtime",
       "title": "state.yml",
-      "description": "Complete documentation reference, configuration details and operational notes.",
+      "description": "How global server state is stored and when the file is created.",
       "icon": "file",
       "bodyFile": "assets/content/docs/runtime/state-yml.html"
     },
@@ -551,7 +551,7 @@ window.COREX_DOCS = {
       "id": "runtime/channeldata-yml",
       "group": "runtime",
       "title": "channeldata.yml",
-      "description": "Complete documentation reference, configuration details and operational notes.",
+      "description": "How active channel selections persist for individual players.",
       "icon": "hash",
       "bodyFile": "assets/content/docs/runtime/channeldata-yml.html"
     },
@@ -559,7 +559,7 @@ window.COREX_DOCS = {
       "id": "runtime/ignoredata-yml",
       "group": "runtime",
       "title": "ignoredata.yml",
-      "description": "Complete documentation reference, configuration details and operational notes.",
+      "description": "Where player ignore lists are saved and how to manage them safely.",
       "icon": "file",
       "bodyFile": "assets/content/docs/runtime/ignoredata-yml.html"
     },
@@ -567,7 +567,7 @@ window.COREX_DOCS = {
       "id": "runtime/mutedata-yml",
       "group": "runtime",
       "title": "mutedata.yml",
-      "description": "Complete documentation reference, configuration details and operational notes.",
+      "description": "Where active mutes are stored and what to check before editing moderation data.",
       "icon": "file",
       "bodyFile": "assets/content/docs/runtime/mutedata-yml.html"
     },
@@ -575,7 +575,7 @@ window.COREX_DOCS = {
       "id": "runtime/discordlinks-yml",
       "group": "runtime",
       "title": "discordlinks.yml",
-      "description": "Complete documentation reference, configuration details and operational notes.",
+      "description": "How standalone servers store linked accounts and pending codes with expiration times.",
       "icon": "bridge",
       "bodyFile": "assets/content/docs/runtime/discordlinks-yml.html"
     },

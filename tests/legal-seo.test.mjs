@@ -53,7 +53,7 @@ test('static notice includes controller, real keys, canonical and clear persiste
   assert.ok(html.includes('corex.github-releases.v2:' + (site.releases.owner + '/' + site.releases.repository).toLowerCase()));
   assert.match(html, /not automatically deleted/);
   assert.match(html, /Until changed or cleared/);
-  assert.ok(html.includes(new URL('privacy.html', site.links.official).href));
+  assert.ok(html.includes(new URL('privacy.html', (site.previewUrl || site.links.official)).href));
   assert.match(html, /<main[^>]+id="privacy-main"/);
   assert.doesNotMatch(html, /\{\{|fetch\(|github-releases\.js|<script[^>]+src="https:/);
   await buildPrivacyPage(dir, { check: true });
@@ -96,13 +96,13 @@ test('sitemap lists indexable absolute canonical pages and preserves robots dire
   assert.equal(result.count, 2);
   const xml = await fs.readFile(path.join(dir, 'sitemap.xml'), 'utf8');
   const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
-  assert.deepEqual(locs, ['', 'privacy.html'].map(page => new URL(page, site.links.official).href));
+  assert.deepEqual(locs, ['', 'privacy.html'].map(page => new URL(page, (site.previewUrl || site.links.official)).href));
   assert.match(xml, /xmlns="http:\/\/www.sitemaps.org\/schemas\/sitemap\/0.9"/);
   assert.doesNotMatch(xml, /<lastmod>|#\/|index.html|features.html/);
   const robots = await fs.readFile(path.join(dir, 'robots.txt'), 'utf8');
   assert.match(robots, /Disallow: \/internal\/\n# Keep this policy/);
   assert.equal((robots.match(/Sitemap:/g) || []).length, 1);
-  assert.ok(robots.includes('Sitemap: ' + new URL('sitemap.xml', site.links.official).href));
+  assert.ok(robots.includes('Sitemap: ' + new URL('sitemap.xml', (site.previewUrl || site.links.official)).href));
   assert.equal((await buildSitemap(dir, { check: true })).changed, 0);
 });
 
@@ -152,7 +152,7 @@ test('initial search metadata is specific, canonical and idempotent', async t =>
     assert.match(html, /data-static-meta/);
     assert.equal((html.match(/<title>/g)||[]).length,1);
     assert.equal((html.match(/rel="canonical"/g)||[]).length,1);
-    assert.ok(html.includes(new URL(file==='index.html'?'':file,site.links.official).href));
+    assert.ok(html.includes(new URL(file==='index.html'?'':file,(site.previewUrl || site.links.official)).href));
     assert.doesNotMatch(html, /Old generic|\{\{/);
   }
   assert.equal((await buildPageMeta(dir, {check:true})).changed,0);

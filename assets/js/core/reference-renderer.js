@@ -10,6 +10,25 @@
     (ui.legal ? '<footer class="container legal-reference-footer"><a data-legal-link href="'+E(ui.legal.href)+'">'+E(ui.legal.label)+'</a></footer>' : '')+
     '<div class="toast" id="toast" role="status" aria-live="polite"></div>';
   document.getElementById('app-root').innerHTML=html;
+  // Standalone article IDs can recur in the combined reference. Keep local
+  // accessibility associations together without changing the source wiki links.
+  document.querySelectorAll('.reference-article').forEach(function(section){
+    var prefix='ref-'+section.dataset.articleId.replaceAll('/','--')+'--';
+    var ids=new Map();
+    section.querySelectorAll('[id]').forEach(function(el){
+      ids.set(el.id,prefix+el.id);
+      el.id=prefix+el.id;
+    });
+    ['aria-labelledby','aria-describedby','aria-controls','for'].forEach(function(attr){
+      section.querySelectorAll('['+attr+']').forEach(function(el){
+        el.setAttribute(attr,el.getAttribute(attr).split(/\s+/).map(function(id){return ids.get(id)||id;}).join(' '));
+      });
+    });
+    section.querySelectorAll('a[href^="#"]').forEach(function(a){
+      var id=a.getAttribute('href').slice(1);
+      if(ids.has(id))a.setAttribute('href','#'+ids.get(id));
+    });
+  });
   window.COREX_CONFIG_VIEW.renderMounts(document.getElementById('reference-main'));
   if(window.COREX_HIGHLIGHT)window.COREX_HIGHLIGHT.render(document.getElementById('reference-main'));
 

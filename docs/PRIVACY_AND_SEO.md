@@ -47,3 +47,7 @@ The home and full reference have product-specific titles, descriptions and one c
 References: [Google title-link guidance](https://developers.google.com/search/docs/appearance/title-link), [snippet descriptions](https://developers.google.com/search/docs/appearance/snippet) and [canonical URLs](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls). Search engines can choose their own displayed title or snippet. No ranking or indexing guarantee is made.
 
 The public privacy-contact anchor is surrounded by Cloudflare `email_off` comments. Production verification found automatic provider email obfuscation on the notice; this narrow documented exclusion keeps the explicitly public contact readable and clickable without JavaScript. It does not change account/zone settings or other addresses. See [Cloudflare email-obfuscation exceptions](https://developers.cloudflare.com/waf/tools/scrape-shield/email-address-obfuscation/).
+
+## Preview publishing
+
+Only the WIP checkout sets `previewUrl` in the site configuration. The generators use it for self-referencing links, social cards and the sitemap inventory and emit `noindex,follow` on preview pages. Never submit the preview inventory to search engines. For production, omit `previewUrl` and regenerate all outputs. Check that the home, article, feature and download pages have no indexing restriction. The combined reference and compatibility redirects retain their own exclusion.

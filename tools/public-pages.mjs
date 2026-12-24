@@ -21,7 +21,7 @@ export async function publicPages(root,check) {
   }
   const {COREX_SITE:site,COREX_DOCS:docs,COREX_LANDING:landing,COREX_RENDERER:view,
     COREX_CONFIG_FILES:configs,CCX_UTILS:utils}=ctx.window;
-  const E=utils.escapeHTML, product=site.brand.product, base=site.links.official;
+  const E=utils.escapeHTML, product=site.brand.product, base=(site.previewUrl || site.links.official);
   const showcase=landing.showcase, articles=new Map(docs.articles.map(a=>[a.id,a]));
   const shell=await read('index.html');
   const files=[], seen=new Set();
@@ -61,12 +61,14 @@ export async function publicPages(root,check) {
   async function add(slug,name,description,content,route='',parents=[],image=site.brand.logo){
     if(!/^(?:[a-z0-9-]+\/)+$/.test(slug)||seen.has(slug))throw Error('Invalid or duplicate page '+slug);
     seen.add(slug);
-    const url=new URL(slug,base).href, title=E(name+' | '+product);
+    const url=new URL(slug,base).href;
+    const label=name.length+product.length+3>65 ? name.split(' · ')[0] : name;
+    const title=E(label+' | '+product);
     const trail=[['Home',''],...parents,[name,slug]];
     const crumbs=trail.map(([label,part],i)=>i===trail.length-1?E(label):link('/'+part,label)).join(' / ');
     const schema={'@type':'WebPage',name,url,description,breadcrumb:{'@type':'BreadcrumbList',
       itemListElement:trail.map(([label,part],i)=>({'@type':'ListItem',position:i+1,name:label,item:new URL(part,base).href}))}};
-    const meta='<title>'+title+'</title>\n<meta name="description" content="'+E(description)+'">\n<link rel="canonical" href="'+E(url)+'">\n'+
+    const meta=(site.previewUrl?'<meta name="robots" content="noindex,follow">\n':'')+'<title>'+title+'</title>\n<meta name="description" content="'+E(description)+'">\n<link rel="canonical" href="'+E(url)+'">\n'+
       social(title,E(description),E(url),E(new URL(image,base).href),schema);
     const body='<main id="landing-main" tabindex="-1" class="container showcase"'+(route?'':' data-feature-page')+'><nav class="breadcrumbs" aria-label="Breadcrumb">'+crumbs+'</nav><h1>'+E(name)+'</h1>'+content+'</main>';
     const html=mount(shell,header+body+footer)

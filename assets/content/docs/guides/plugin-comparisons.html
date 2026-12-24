@@ -71,7 +71,7 @@
 <p><strong>Used for:</strong> Chat prefixes and suffixes, join/quit messages, word controls, chat clearing, and other chat-management features.</p>
 <p><strong>How CoreChatX replaces this use:</strong> CoreChatX covers the chat-formatting role, customizable join/quit messages, word censoring, repeat checks, and <code>/clearchat</code>. Configure these in <code>chat.yml</code>, <code>messages.yml</code>, <code>filter.yml</code>, and <code>moderation.yml</code>.</p>
 <p><strong>Scope and differences:</strong> ChatEx also documents tab-list prefix/suffix formatting and advertisement blocking. CoreChatX chat formatting does not replace a tab-list manager or a dedicated advertisement detector.</p>
-<p><a href="https://www.spigotmc.org/resources/chatex.71041/">Official project documentation</a> <span aria-hidden="true">·</span> <a href="#/docs/guides/features~moderation">CoreChatX setup and features</a></p>
+<p><a href="https://github.com/TheJeterLP/ChatEx/wiki">ChatEx wiki</a> <span aria-hidden="true">·</span> <a href="#/docs/guides/features~moderation">CoreChatX setup and features</a></p>
 </section>
 </div>
 </section>
@@ -84,7 +84,7 @@
 <p><strong>Used for:</strong> Public and private channels, local-distance chat, network channels, permissions, formatting, and moderation tools.</p>
 <p><strong>How CoreChatX replaces this use:</strong> CoreChatX can take over global, local, staff, and custom channels with separate send/receive permissions. Use <code>NETWORK</code>, <code>SERVER</code>, or <code>LOCAL_RADIUS</code> in <code>channels.yml</code>; private messages and social spy are included.</p>
 <p><strong>Scope and differences:</strong> CoreChatX uses a different channel and permission model. Its player mutes do not reproduce VentureChat's per-channel mute model, and <code>/clearchat</code> is not selective removal of individual messages. Rebuild channel access and use the supported Velocity topology.</p>
-<p><a href="https://www.spigotmc.org/resources/venturechat.771/">Official project documentation</a> <span aria-hidden="true">·</span> <a href="#/docs/guides/features~channels">CoreChatX setup and features</a></p>
+<p><a href="https://github.com/Aust1n46/VentureChat">VentureChat project</a> <span aria-hidden="true">·</span> <a href="#/docs/guides/features~channels">CoreChatX setup and features</a></p>
 </section>
 <section aria-labelledby="huskchat-title" id="huskchat">
 <h3 id="huskchat-title">HuskChat</h3>
@@ -112,14 +112,14 @@
 <p><strong>Used for:</strong> Channel-based chat with distance limits, private messages, custom formats, and channel moderation.</p>
 <p><strong>How CoreChatX replaces this use:</strong> CoreChatX covers administrator-defined global, local, staff, and custom channels. Configure who may send and receive, give channels shortcuts, and let players choose or hide accessible channels.</p>
 <p><strong>Scope and differences:</strong> Herochat channel ownership, moderators, passwords, and channel-specific bans or mutes are a different model. CoreChatX channels are configured by the server administrator, and its player mutes are not per-channel moderation.</p>
-<p><a href="https://www.spigotmc.org/resources/herochat.19264/">Official project documentation</a> <span aria-hidden="true">·</span> <a href="#/docs/guides/features~channels">CoreChatX setup and features</a></p>
+<p><a href="https://dev.bukkit.org/projects/herochat">Herochat on Bukkit</a> <span aria-hidden="true">·</span> <a href="#/docs/guides/features~channels">CoreChatX setup and features</a></p>
 </section>
 <section aria-labelledby="multichat-title" id="multichat">
 <h3 id="multichat-title">MultiChat</h3>
 <p><strong>Used for:</strong> BungeeCord network chat with backend prefixes, private messages, staff streams, player-created group chats, and moderation.</p>
 <p><strong>How CoreChatX replaces this use:</strong> CoreChatX can handle cross-server public chat, one-to-one PMs, staff channels, ignores, mutes, and announcements on Paper plus Velocity. Keep matching channel definitions on the participating backends.</p>
 <p><strong>Scope and differences:</strong> MultiChat player-created group chats, regex actions, and BungeeCord/Sponge integrations are not reproduced by a CoreChatX network group. A CoreChatX group separates network routing and saved data; it is not a player-managed chat room.</p>
-<p><a href="https://www.spigotmc.org/resources/multichat-full-rgb-colour-support.26204/">Official project documentation</a> <span aria-hidden="true">·</span> <a href="#/docs/guides/installation~velocity">CoreChatX setup and features</a></p>
+<p><a href="https://github.com/MultiChat/Development">MultiChat source and documentation</a> <span aria-hidden="true">·</span> <a href="#/docs/guides/installation~velocity">CoreChatX setup and features</a></p>
 </section>
 <section aria-labelledby="ultimatechat-title" id="ultimatechat">
 <h3 id="ultimatechat-title">UltimateChat / UChat</h3>
@@ -140,7 +140,7 @@
 <p><strong>Used for:</strong> Four private staff-chat channels with configurable messages, RGB formatting, and PlaceholderAPI support.</p>
 <p><strong>How CoreChatX replaces this use:</strong> Create staff, moderator, administrator, or other channels in CoreChatX, each with its own send/receive permissions, shortcut, and format. Use <code>NETWORK</code> when authorized staff on other backends in the same group should receive messages.</p>
 <p><strong>Scope and differences:</strong> Recreate each access rule explicitly; a familiar channel name does not transfer permissions. Review bridge exports and disable bubbles for private staff conversations. This comparison refers to Xdlob9's StaffChatReloaded project.</p>
-<p><a href="https://www.spigotmc.org/resources/staffchatreloaded-1-12-1-21-11-4-types-of-chat-channels.51565/">Official project documentation</a> <span aria-hidden="true">·</span> <a href="#/docs/paper/channels-yml">CoreChatX setup and features</a></p>
+<p><a href="https://api.spiget.org/v2/resources/51565">StaffChatReloaded · Spiget resource record (JSON)</a> <span aria-hidden="true">·</span> <a href="#/docs/paper/channels-yml">CoreChatX setup and features</a></p>
 </section>
 </div>
 </section>
@@ -220,7 +220,7 @@
 <p><strong>Used for:</strong> Displaying chat above players, with hologram-provider support and integrations such as Citizens and Factions.</p>
 <p><strong>How CoreChatX replaces this use:</strong> CoreChatX has built-in overhead player-chat bubbles. Configure duration, distance, height, line length, and appearance in <code>chatbubbles.yml</code>, then control availability by channel, permission, and player preference.</p>
 <p><strong>Scope and differences:</strong> CoreChatX bubbles are local to the Paper backend. They do not replace a general hologram plugin, NPC dialogue, or ChatBubbles-specific Citizens/Factions integrations. This comparison refers to thetealviper's plugin, not similarly named client mods.</p>
-<p><a href="https://www.spigotmc.org/resources/chatbubbles-1-21-factions-citizens-compatible-placeholderapi.49387/">Official project documentation</a> <span aria-hidden="true">·</span> <a href="#/docs/paper/chatbubbles-yml">CoreChatX setup and features</a></p>
+<p><a href="https://github.com/thetealviper/Spigot_ChatBubbles">ChatBubbles source</a> <span aria-hidden="true">·</span> <a href="#/docs/paper/chatbubbles-yml">CoreChatX setup and features</a></p>
 </section>
 <section aria-labelledby="chatcolor-title" id="chatcolor">
 <h3 id="chatcolor-title">ChatColor / ChatColor2</h3>

@@ -148,7 +148,11 @@
     return '<section class="container showcase" aria-labelledby="usage"><p class="eyebrow">bStats</p><h2 id="usage">CoreChatX across Minecraft servers</h2><div class="chart-grid">'+
       ['paper','velocity'].map(function(id){
         var label=id==='paper'?'Paper / Purpur':'Velocity',url=E(s.charts+id+'-chart.svg');
-        return '<a href="'+url+'" rel="noreferrer"><span>'+label+' · View full chart</span><img data-chart="'+url+'" width="980" height="390" loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="'+label+' server and player activity reported to bStats"></a>';
+        return '<div class="chart-panel"><div class="chart-actions"><a href="'+url+'" rel="noreferrer">'+label+' · View full chart</a>'+
+          '<button type="button" class="button small" aria-controls="chart-'+id+'" aria-expanded="false" hidden>Enlarge</button></div>'+
+          '<div class="chart-scroll" id="chart-'+id+'" role="region" aria-label="'+label+' bStats history">'+
+          '<img data-chart="'+url+'" width="980" height="390" loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="'+label+' server and player activity reported to bStats"></div>'+
+          '<p class="chart-help" hidden>Swipe or use the arrow keys to explore the chart.</p></div>';
       }).join('')+'</div></section>';
   }
   function renderLanding() {
@@ -193,7 +197,18 @@
   root.querySelectorAll('[data-product-name]').forEach(function(el){el.textContent=site.brand.product;});
   if(/^https?:$/.test(location.protocol)){
     root.querySelectorAll('[data-chart]').forEach(function(img){
-      img.addEventListener('error',function(){img.hidden=true;});
+      var panel=img.closest('.chart-panel'),box=img.parentElement,button=panel.querySelector('button');
+      var hint=panel.querySelector('.chart-help');
+      img.addEventListener('load',function(){button.hidden=false;});
+      img.addEventListener('error',function(){img.hidden=true;button.hidden=true;});
+      button.addEventListener('click',function(){
+        var open=box.classList.toggle('enlarged');
+        button.textContent=open?'Fit chart':'Enlarge';
+        button.setAttribute('aria-expanded',String(open));
+        hint.hidden=!open;
+        box.tabIndex=open?0:-1;
+        if(open){box.focus({preventScroll:true});box.scrollTo({left:box.scrollWidth,behavior:'instant'});}
+      });
       img.src=img.dataset.chart;
     });
   }else{

@@ -30,6 +30,12 @@ def run(base, media):
         visit('/')
         page.locator('[data-chart]').first.scroll_into_view_if_needed()
         page.wait_for_function('document.querySelectorAll("[data-chart]").length===2 && [...document.querySelectorAll("[data-chart]")].every(i=>i.naturalWidth>0)')
+        for panel in page.locator('.chart-panel').all():
+            button = panel.locator('button')
+            button.click()
+            page.wait_for_function('e=>e.scrollWidth>e.clientWidth && e.scrollLeft>0', arg=panel.locator('.chart-scroll').element_handle(), timeout=3000)
+            button.click()
+            assert panel.locator('.chart-scroll').evaluate('e=>e.scrollWidth===e.clientWidth')
         page.locator('[data-menu-toggle]').click()
         page.locator('#header-nav [data-nav=features]').click()
         expect(page).to_have_url(base+'/features/')

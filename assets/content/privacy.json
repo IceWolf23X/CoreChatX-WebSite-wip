@@ -6,7 +6,7 @@
     "name": "Mirica Andrei Valentin",
     "email": "miricaandrei2004@gmail.com"
   },
-  "summary": "This notice explains the technical data, browser storage and external services involved when you use the {{product}} website. There are no site accounts, advertising pixels or audience-analytics scripts in the current website code.",
+  "summary": "Learn how the {{product}} website handles technical data, browser storage, release downloads and third-party services. Find privacy contacts and your rights.",
   "sections": [
     {
       "id": "scope",
@@ -94,7 +94,7 @@
     { "label": "Cloudflare privacy policy", "url": "https://www.cloudflare.com/privacypolicy/" },
     { "label": "Google privacy policy", "url": "https://policies.google.com/privacy" },
     { "label": "Modrinth privacy policy", "url": "https://modrinth.com/legal/privacy" },
-    { "label": "GDPR", "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng" },
+    { "label": "European Commission — GDPR and EU data protection", "url": "https://commission.europa.eu/law/law-topic/data-protection/data-protection-eu_en" },
     { "label": "Cookie and similar-technology guidance", "url": "https://www.garanteprivacy.it/web/guest/home/docweb/-/docweb-display/docweb/9677876" }
   ]
 }

@@ -23,20 +23,22 @@ test('each public route has independent initial HTML and crawlable links',async(
   const paths=['','privacy.html','releases/','features/','docs/overview/','docs/instructions/',
     ...COREX_DOCS.articles.map(a=>'docs/'+a.id+'/'),
     ...COREX_LANDING.showcase.features.map(f=>'features/'+f.slug+'/')];
-  const base=COREX_SITE.links.official;
+  const base=COREX_SITE.previewUrl || COREX_SITE.links.official;
   const urls=[...(await read('sitemap.xml')).matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);
   assert.deepEqual(urls.sort(),paths.map(p=>base+p).sort());
   const titles=new Set(), descriptions=new Set(), pages=new Map();
   for(const p of paths){
     const html=await read(p.endsWith('.html')?p:p+'index.html');
     pages.set('/'+p,html);
+    assert.equal(html.includes('name="robots" content="noindex,follow"'),Boolean(COREX_SITE.previewUrl),p);
+    assert.ok(html.includes('property="og:image" content="'+base+'assets/'),p);
     assert.equal((html.match(/<h1\b/g)||[]).length,1,p);
     assert.equal((html.match(/rel="canonical"/g)||[]).length,1,p);
     assert.ok(html.includes('rel="canonical" href="'+base+p+'"'),p);
     const title=html.match(/<title>(.+?)<\/title>/)?.[1];
     const desc=html.match(/name="description" content="([^"]+)"/)?.[1];
-    assert.ok(title && !titles.has(title),p);
-    assert.ok(desc && !descriptions.has(desc),p);
+    assert.ok(title && title.replaceAll('&amp;', '&').length<=65 && !titles.has(title),p);
+    assert.ok(desc && desc.replaceAll('&amp;', '&').length<=165 && !descriptions.has(desc),p);
     titles.add(title);
     descriptions.add(desc);
     assert.ok(html.includes('property="og:url" content="'+base+p+'"'),p);
@@ -48,8 +50,8 @@ test('each public route has independent initial HTML and crawlable links',async(
   }
   for(const [from,html] of pages){
     for(const [,href] of html.matchAll(/<a\b[^>]*?\shref="([^"]+)"/g)){
-      const {pathname,hash,origin}=new URL(href,new URL(from,base));
-      if(origin!==new URL(base).origin || ['/reference.html','/index.html'].includes(pathname)) continue;
+      const {pathname,hash,origin}=new URL(href,new URL(from,COREX_SITE.links.official));
+      if(origin!==new URL(COREX_SITE.links.official).origin || ['/reference.html','/index.html'].includes(pathname)) continue;
       assert.ok(pages.has(pathname),from+' → '+href);
       if(hash)assert.ok(pages.get(pathname).includes('id="'+hash.slice(1)+'"'),from+' → '+href);
     }
@@ -71,7 +73,7 @@ test('project Pages keeps generated links and runtime routes under its mount', a
   const urls = [...(await read('sitemap.xml')).matchAll(/<loc>(.*?)<\/loc>/g)];
   const files = new Set();
   for (const [,url] of urls) {
-    const route = new URL(url).pathname.slice(1);
+    const route = url.slice(urls[0][1].length);
     const html = await read(route.endsWith('.html') ? route : route+'index.html');
     for (const [,value] of html.matchAll(/\b(?:src|href)="([^"]+)"/g)) {
       if (/^(?:#|https?:|mailto:)/.test(value)) continue;

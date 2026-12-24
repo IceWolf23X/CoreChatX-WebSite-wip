@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://wiki-corechatx.icewolf23x.dev/sitemap.xml
+Sitemap: https://icewolf23x.github.io/CoreChatX-WebSite-wip/sitemap.xml

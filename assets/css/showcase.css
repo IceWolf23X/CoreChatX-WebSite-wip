@@ -11,7 +11,15 @@
 .showcase-grid h3 { font-size:1.15rem; letter-spacing:-.025em; }
 .chart-grid img,.demo img { display:block; width:100%; height:auto; border-radius:12px; }
 .chart-grid a { display:block; min-width:0; }
-.chart-grid span { display:block; margin-bottom:.75rem; }
+.chart-panel { min-width:0; }
+.chart-actions { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.5rem; margin-bottom:.75rem; }
+.chart-actions button { min-height:44px; }
+.chart-scroll { overflow-x:auto; border-radius:12px; }
+.chart-scroll img { transition-property:none; }
+.chart-scroll.enlarged img { width:980px; max-width:none; }
+.chart-scroll:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+.chart-panel .chart-help { font-size:.9rem; }
+@media(min-width:1101px){.chart-actions button{display:none}}
 .demo { max-width:1056px; margin:2rem auto; }
 .demo img { background:var(--surface-alt); }
 .demo figcaption,.showcase-links { display:flex; flex-wrap:wrap; gap:1rem; align-items:center; margin:1.25rem 0; font-size:.92rem; }

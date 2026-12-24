@@ -5,6 +5,7 @@
  */
 window.COREX_SITE = {
   schemaVersion: 1,
+  previewUrl: 'https://icewolf23x.github.io/CoreChatX-WebSite-wip/',
   brand: {
     family: 'CoreX',
     product: 'CoreChatX',
