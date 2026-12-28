@@ -18,13 +18,15 @@
 <script defer src="assets/js/editor/model.js"></script>
 <script defer src="assets/js/editor/files.js"></script>
 <script defer src="assets/js/editor/preview.js"></script>
+<script defer src="assets/js/editor/guidance.js"></script>
 <script defer src="assets/js/editor/app.js"></script>
 </head>
 <body>
-<a class="skip-link" href="#workspace">Skip to editor</a>
+<a class="skip-link" href="#main">Skip to editor</a>
 <header class="site-header">
   <div class="header-inner">
     <a class="brand" href="index.html"><img src="assets/img/corechatx-logo.png" alt="" width="34" height="34"><span>CoreChat<span class="brand-x">X</span></span></a>
+    <button id="home" class="text-link" hidden>Start menu</button>
     <a class="text-link" href="index.html#/docs/overview">Wiki</a>
     <a class="muted" href="privacy.html">Privacy</a>
     <button class="icon-button" id="theme" aria-label="Toggle light and dark theme" title="Toggle theme">
@@ -33,39 +35,104 @@
   </div>
 </header>
 <noscript>Enable JavaScript to edit the bundled defaults locally.</noscript>
-<main id="workspace" tabindex="-1">
+<main id="main" tabindex="-1">
+  <input id="picker" hidden type="file" multiple accept=".yml,.yaml,.properties" autocomplete="off">
+  <section id="welcome" class="start">
+    <div class="start-heading">
+      <span class="badge purple">CoreChatX 2026.3.7 · WIP preview</span>
+      <h1 tabindex="-1">Set up CoreChatX</h1>
+      <p>Start with the included files or bring your own. Choose settings, check the result, then download your configuration.</p>
+    </div>
+    <button id="resume" class="button primary" hidden>Resume my changes</button>
+    <div class="entry-grid">
+      <button id="scratch" class="launch">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h16"/><circle cx="9" cy="5" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="8" cy="19" r="2"/></svg>
+        <strong>Start from scratch</strong><span>Choose your server setup. Walk through each relevant file with explanations and a checklist.</span><b>Guided setup →</b>
+      </button>
+      <button id="bring" class="launch">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 15v5h16v-5"/></svg>
+        <strong>Import existing files</strong><span>Open local YAML or properties files. Keep your comments, layout and custom settings.</span><b>Choose files →</b>
+      </button>
+      <button id="browse" class="launch">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H4v18h16V8l-5-5H8M14 3v6h6M8 13h8M8 17h5"/></svg>
+        <strong>Edit defaults</strong><span>Go straight to any of the 20 files. Switch between visual controls, raw text and changes.</span><b>Open editor →</b>
+      </button>
+    </div>
+    <p class="local-note">Files stay in this tab. Use placeholders for credentials. Download your work before leaving.</p>
+  </section>
+  <section id="topology" class="start" hidden>
+    <button class="text-link" id="start-back">← Back to start</button>
+    <div class="start-heading">
+      <h1 tabindex="-1">How will players connect?</h1>
+      <p>We’ll start with the bundled 2026.3.7 defaults. Keep any setting as it is or change it along the way.</p>
+    </div>
+    <div class="entry-grid">
+      <button id="single" class="launch">
+        <strong>Standalone Paper</strong>
+        <span>One server handles chat and saves player data. Uses the 15 Paper files as supplied. For Purpur, check compatibility with your exact build.</span>
+        <b>Configure one server →</b>
+      </button>
+      <button id="network" class="launch">
+        <strong>Velocity network</strong>
+        <span>Velocity owns shared data. We’ll select proxy mode and enable network communication for one Paper backend. Use a unique registered name per backend.</span>
+        <b>Configure 15 Paper + 5 Velocity files →</b>
+      </button>
+    </div>
+    <p class="local-note">This preview edits local files only. Wait for final JARs, check compatibility and verify your backups before deployment.</p>
+  </section>
+  <div id="workspace" hidden>
   <section class="intro">
-    <div><h1>Configuration editor</h1>
-      <p>CoreChatX 2026.3.7 · Local to this tab. Download your changes before leaving.</p>
+    <div class="session-heading">
+      <h1 id="session-name">Configuration editor</h1>
+      <p id="progress-label"></p>
+      <progress id="progress" aria-labelledby="progress-label" hidden></progress>
     </div>
     <div class="actions">
-      <input id="picker" hidden type="file" multiple accept=".yml,.yaml,.properties" autocomplete="off">
-      <button class="button" id="import"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 15v5h16v-5"/></svg>Import</button>
-      <button class="button" id="zip">Export ZIP</button>
-      <button class="button primary" id="download"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Download file</button>
+      <button class="button small" id="import">Import</button>
+      <button class="button small" id="download">Download file</button>
+      <button class="button small" id="zip">Export ZIP</button>
+      <button class="button small primary" id="review">Review &amp; export</button>
     </div>
   </section>
-  <div class="layout">
+  <div id="journey" hidden>
+    <button id="previous" class="subtle">← Back</button>
+    <span id="step-label"></span>
+    <button class="button small primary" id="next">Next file →</button>
+  </div>
+  <section id="summary" hidden aria-labelledby="summary-title">
+    <h2 tabindex="-1" id="summary-title">Review your configuration</h2>
+    <p id="summary-info"></p><div id="review-notes"></div>
+    <div class="actions"><button id="return" class="button">Back to editing</button><button id="bundle" class="button primary">Download ZIP</button></div>
+    <section id="network-review" hidden aria-label="Network export destinations"></section>
+    <div id="file-summary"></div>
+  </section>
+  <div class="layout" id="layout">
     <nav class="library" aria-label="Configuration files">
+      <h2 class="file-nav-title">Your files</h2>
       <label class="find"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></svg>
-        <input id="search" type="search" aria-label="Find files and keys" placeholder="Find files and keys" autocomplete="off" spellcheck="false">
+        <input id="search" type="search" aria-label="Find files and keys" placeholder="Find a setting…" autocomplete="off" spellcheck="false">
       </label>
       <select id="mobile-files" aria-label="Open file"></select>
       <div id="files"></div>
       <div id="results" hidden></div>
     </nav>
-    <section class="work" aria-labelledby="filename">
+    <section class="work" aria-labelledby="file-heading">
       <div class="file-title">
-        <h2 id="filename" tabindex="-1"></h2>
+        <h2 id="file-heading" tabindex="-1"></h2>
+        <span id="filename"></span>
         <a class="jump-preview" href="#preview">Preview ↓</a>
         <a id="guide" class="text-link">File guide ↗</a>
       </div>
+      <p id="file-purpose"></p>
+      <p id="destination" hidden></p>
+      <div id="context" hidden></div>
       <div class="toolbar">
         <div id="modes" role="group" aria-label="Editor mode">
           <button data-mode="visual" aria-pressed="true">Visual</button>
           <button data-mode="text" aria-pressed="false">Text</button>
           <button data-mode="diff" aria-pressed="false">Changes</button>
         </div>
+        <button class="subtle" id="advanced" aria-pressed="false" aria-controls="fields">Advanced</button>
         <button id="undo" class="subtle">Undo</button>
         <button id="reset" class="subtle">Reset file</button>
       </div>
@@ -81,6 +148,7 @@
           <button id="fold" class="subtle">Collapse all</button>
           <button id="add-root" class="subtle">+ Key</button>
         </div>
+        <p id="expert-note" hidden>Advanced shows the original keys, source notes and line numbers. Add or remove entries here, or reset one value at a time.</p>
         <div id="fields"></div>
       </div>
       <div id="text" hidden>
@@ -90,6 +158,7 @@
       <div id="diff" hidden></div>
     </section>
     <aside class="preview" aria-label="Chat preview" id="preview">
+      <section class="apply"><h2>Using this file</h2><p id="apply-note"></p><p id="local-info">Edits stay in this tab. Download your files before leaving.</p></section>
       <div class="file-title"><h2>Chat preview</h2><a class="jump-preview" href="#workspace">Back to editor ↑</a><span class="badge purple">Sample</span></div>
       <div class="canvas">
         <div id="bubble"></div>
@@ -115,12 +184,13 @@
       </details>
       <details class="notes"><summary>Files, limits and privacy</summary>
         <p>Import UTF-8 admin files up to 256 KiB each. Names match the catalog. For a renamed copy, open the target first and import one file. Use dummy secrets. Text, changes and downloads can expose sensitive values.</p>
-        <p>Visual supports block maps and lists, single-line flow collections, quoted text, booleans, decimal numbers and null. Use Text for advanced YAML, tags, anchors, multiline values and continued properties. Some valid files cannot be edited visually.</p>
-        <p>Checks cover syntax in this subset, default types and selected ranges. Always test your configuration on a staging server. ZIP includes all 20 files, including unchanged defaults and the generated Velocity template. Back up your server first.</p>
+        <p>Use Advanced for technical names, source comments, per-field reset and adding entries. Visual supports block maps and lists, single-line flow collections, quoted text, booleans, decimal numbers and null. Use Text for advanced YAML, tags, anchors, multiline values and continued properties. Some valid files cannot be edited visually.</p>
+        <p>Checks cover syntax in this subset, default types and selected ranges. Always test your configuration on a staging server. ZIP includes all files for the chosen setup, including unchanged defaults. Edit defaults includes all 20 files. Back up your server first.</p>
       </details>
     </aside>
   </div>
 
+  </div>
 </main>
 <dialog id="style" aria-labelledby="style-title">
   <form method="dialog" autocomplete="off">

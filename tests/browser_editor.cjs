@@ -51,7 +51,7 @@ async function run() {
     let accept = true;
     page.on('dialog', async dialog => { if (accept) await dialog.accept(); else await dialog.dismiss(); });
     const use = id => page.locator('#' + id);
-    const field = name => page.getByLabel(name, {exact:true});
+    const field = name => page.locator('[data-path="'+name+'"]');
     const mode = name => page.locator('[data-mode="' + name + '"]').click();
     const choose = id => page.locator('#mobile-files').evaluate((select, value) => {
       select.value = value;
@@ -64,7 +64,10 @@ async function run() {
       await fits(page);
     }
     await page.getByRole('link', {name:'Config editor',exact:true}).click();
-    await expect(use('filename')).toHaveText('paper/chat.yml');
+    await expect(use('welcome')).toBeVisible();
+    await use('browse').click();
+    await expect(use('filename')).toHaveText('paper/config.yml');
+    await choose('paper/chat.yml');
     await expect(use('chat')).toContainText('Sky');
     await expect(use('effects')).toContainText('Nova');
     assert.ok(await page.locator('#chat .gradient').count() >= 2);
@@ -100,13 +103,14 @@ async function run() {
     await expect(field('public-chat.format')).toHaveValue(/<gradient:#79d6b8:#5aa9ff>Sample<\/gradient>/);
     await expect(use('chat')).toContainText('Sample Sky');
     await use('group').selectOption('vip');
-    await expect(use('effective')).toContainText('group-formats.vip');
+    await expect(use('effective')).toContainText('VIP chat line');
+    await expect(use('effective').locator('button')).toHaveAttribute('title','public-chat.group-formats.vip');
     await expect(use('chat')).not.toContainText('Sample');
     await use('channel').selectOption('local');
     await choose('paper/channels.yml');
     await field('channels.local.format').fill('Local {message}');
     await expect(use('chat')).toContainText('Local');
-    await expect(use('effective')).toContainText('channels.local.format');
+    await expect(use('effective').locator('button')).toHaveAttribute('title','channels.local.format');
     await page.locator('#chat [data-tip]').first().focus();
     await expect(use('tip')).toHaveText('Click to read the rules');
     await use('permissions').uncheck();
@@ -119,6 +123,7 @@ async function run() {
     await mode('diff');
     await expect(use('diff')).toContainText('Local {message}');
     await mode('visual');
+    await use('advanced').click();
     await page.getByRole('button',{name:'Reset channels.local.format',exact:true}).click();
     await expect(field('channels.local.format')).toHaveValue('');
     await choose('paper/chat.yml');
@@ -173,7 +178,7 @@ async function run() {
     await expect(use('toast')).toContainText('Two files');
     await expect(field('extra.0.name')).toHaveValue("O'Neil");
     await choose('velocity/velocity-config.properties');
-    await field('update-check.enabled').selectOption('false');
+    await field('update-check.enabled').uncheck();
     assert.equal((await download(page,'#download')).toString(),'! keep\r\nupdate-check.enabled=false\r\ncustom\\ key=two');
     const archive = await download(page,'#zip');
     assert.ok(archive.includes(Buffer.from(expected.replace('note:', 'note2:'))));
@@ -184,12 +189,16 @@ async function run() {
     });
     assert.doesNotMatch(storage,/O''Neil|note2|extra|custom\\ key/);
     await page.reload();
+    await expect(use('welcome')).toBeVisible();
+    await use('browse').click();
+    await choose('paper/chat.yml');
     await expect(use('filename')).toHaveText('paper/chat.yml');
     await expect(field('public-chat.format')).not.toHaveValue(/Sample/);
 
     await page.goto(base + 'index.html#/docs/paper/keywords-yml');
     await page.locator('#article-body a[href="editor.html#paper/keywords.yml"]').click();
     await expect(use('filename')).toHaveText('paper/keywords.yml');
+    await use('advanced').click();
     await use('add-root').click();
     await use('new-key').fill('custom');
     await use('new-type').selectOption('map');
@@ -209,6 +218,7 @@ async function run() {
     await expect(use('warning-list').locator('button')).toHaveCount(2);
     await page.goto(base + 'editor.html');
     await page.reload();
+    await use('browse').click();
     for (const width of [3440,1280,1051,1024,800,790,390,360,320]) {
       await page.setViewportSize({width,height:width>1400?1000:844});
       await fits(page);
@@ -222,7 +232,7 @@ async function run() {
         await capture(page,'mobile-text');
         await mode('visual');
         await use('mobile-files').selectOption('paper/chat.yml');
-        await field('public-chat.enabled').selectOption('false');
+        await field('public-chat.enabled').uncheck();
         await expect(use('chat')).toContainText('disabled');
         await use('reset').click();
       }
