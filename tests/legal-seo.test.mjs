@@ -40,20 +40,21 @@ async function settings(dir) {
   return context.window.COREX_SITE;
 }
 
-// The notice must expose controller and real storage persistence without relying on client rendering.
+// The notice must expose one escaped plain mailto contact and real storage persistence without client rendering.
 test('static notice includes controller, real keys, canonical and clear persistence', async t => {
   const dir = await fixture(t), site = await settings(dir);
+  await editJSON(dir, 'assets/content/privacy.json', policy => { policy.controller.email = 'privacy&rights@example.test'; });
   await buildPrivacyPage(dir);
   const html = await fs.readFile(path.join(dir, 'privacy.html'), 'utf8');
   const policy = JSON.parse(await fs.readFile(path.join(dir, 'assets/content/privacy.json'), 'utf8'));
   assert.ok(html.includes(policy.controller.name));
-  assert.ok(html.includes('mailto:' + policy.controller.email));
-  assert.ok(html.includes('<!--email_off--><a href="mailto:' + policy.controller.email + '">'), 'Public privacy contact must remain readable when provider email obfuscation is enabled');
+  assert.ok(html.includes('<a href="mailto:privacy&amp;rights@example.test">privacy&amp;rights@example.test</a>'));
+  assert.doesNotMatch(html, /<!--\/?email_off-->/, 'Public privacy contact must not use provider-specific email wrappers');
   assert.ok(html.includes(site.theme.storageKey));
   assert.ok(html.includes('corex.github-releases.v2:' + (site.releases.owner + '/' + site.releases.repository).toLowerCase()));
   assert.match(html, /not automatically deleted/);
   assert.match(html, /Until changed or cleared/);
-  assert.ok(html.includes(new URL('privacy.html', (site.previewUrl || site.links.official)).href));
+  assert.ok(html.includes(new URL('privacy.html', site.links.official).href));
   assert.match(html, /<main[^>]+id="privacy-main"/);
   assert.doesNotMatch(html, /\{\{|fetch\(|github-releases\.js|<script[^>]+src="https:/);
   await buildPrivacyPage(dir, { check: true });
@@ -88,21 +89,21 @@ test('stale legal preflight preserves notice and previous packaged website', asy
 });
 
 // Sitemap discovery uses real canonical pages and retains pre-existing crawler instructions.
-test('sitemap lists indexable absolute canonical pages and preserves robots directives', async t => {
+test('sitemap lists three absolute canonical pages and preserves robots directives', async t => {
   const dir = await fixture(t), site = await settings(dir);
   await buildPrivacyPage(dir);
   await fs.writeFile(path.join(dir, 'robots.txt'), 'User-agent: *\nDisallow: /internal/\n# Keep this policy\nSitemap: https://old.example/sitemap.xml\n');
   const result = await buildSitemap(dir);
-  assert.equal(result.count, 2);
+  assert.equal(result.count, 3);
   const xml = await fs.readFile(path.join(dir, 'sitemap.xml'), 'utf8');
   const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
-  assert.deepEqual(locs, ['', 'privacy.html'].map(page => new URL(page, (site.previewUrl || site.links.official)).href));
+  assert.deepEqual(locs, ['', 'reference.html', 'privacy.html'].map(page => new URL(page, site.links.official).href));
   assert.match(xml, /xmlns="http:\/\/www.sitemaps.org\/schemas\/sitemap\/0.9"/);
   assert.doesNotMatch(xml, /<lastmod>|#\/|index.html|features.html/);
   const robots = await fs.readFile(path.join(dir, 'robots.txt'), 'utf8');
   assert.match(robots, /Disallow: \/internal\/\n# Keep this policy/);
   assert.equal((robots.match(/Sitemap:/g) || []).length, 1);
-  assert.ok(robots.includes('Sitemap: ' + new URL('sitemap.xml', (site.previewUrl || site.links.official)).href));
+  assert.ok(robots.includes('Sitemap: ' + new URL('sitemap.xml', site.links.official).href));
   assert.equal((await buildSitemap(dir, { check: true })).changed, 0);
 });
 
@@ -152,7 +153,7 @@ test('initial search metadata is specific, canonical and idempotent', async t =>
     assert.match(html, /data-static-meta/);
     assert.equal((html.match(/<title>/g)||[]).length,1);
     assert.equal((html.match(/rel="canonical"/g)||[]).length,1);
-    assert.ok(html.includes(new URL(file==='index.html'?'':file,(site.previewUrl || site.links.official)).href));
+    assert.ok(html.includes(new URL(file==='index.html'?'':file,site.links.official).href));
     assert.doesNotMatch(html, /Old generic|\{\{/);
   }
   assert.equal((await buildPageMeta(dir, {check:true})).changed,0);

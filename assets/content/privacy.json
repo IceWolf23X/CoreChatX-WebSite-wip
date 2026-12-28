@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "title": "Privacy & cookies",
-  "updated": "2026-10-08",
+  "updated": "2026-12-28",
   "controller": {
     "name": "Mirica Andrei Valentin",
     "email": "miricaandrei2004@gmail.com"
   },
-  "summary": "Learn how the {{product}} website handles technical data, browser storage, release downloads and third-party services. Find privacy contacts and your rights.",
+  "summary": "This notice explains the technical data, browser storage and external services involved when you use the {{product}} website. There are no site accounts, advertising pixels or audience-analytics scripts in the current website code.",
   "sections": [
     {
       "id": "scope",
@@ -20,7 +20,7 @@
       "id": "hosting",
       "title": "Hosting and technical connection data",
       "paragraphs": [
-        "GitHub Pages hosts the site and Cloudflare provides content delivery and security. These services process technical connection information, which can include IP addresses, requested resources, request times and browser or protocol information, to deliver and protect the service. GitHub states that visitor IP addresses are logged for security.",
+        "GitHub Pages hosts this preview. Technical connection information can include IP addresses, requested resources, request times and browser or protocol information. GitHub states that visitor IP addresses are logged for security.",
         "The site has no registration or contact form and does not maintain its own visitor-account database. This does not mean that browsing involves no personal data: infrastructure services still handle the technical information needed for a connection."
       ]
     },
@@ -28,7 +28,7 @@
       "id": "releases-external",
       "title": "Release catalog, downloads and external links",
       "paragraphs": [
-        "On the homepage, usage charts load from GitHub Pages as they approach the viewport. Playing a feature animation requests the original GIF from raw.githubusercontent.com. These image requests send technical connection data such as your IP address to GitHub. Opening the Releases view requests public release metadata from the GitHub API. The catalog request does not include GitHub sign-in credentials. Downloading a file connects your browser to GitHub and its download infrastructure; ordinary connection data is involved in those requests.",
+        "Opening the Releases view requests public release metadata from the GitHub API. The catalog request does not include GitHub sign-in credentials. Downloading a file connects your browser to GitHub and its download infrastructure; ordinary connection data is involved in those requests.",
         "Links to GitHub, Modrinth or other external sites open services governed by their own privacy notices. The website does not load those sites' account or marketing pages merely because their links are displayed."
       ]
     },
@@ -37,12 +37,9 @@
       "title": "Cookies and browser storage",
       "paragraphs": [
         "The current site code does not set advertising or profiling cookies. It uses the functional browser storage listed below to remember your chosen appearance and reuse public release information. These records are not site-generated visitor identifiers or cross-site advertising profiles.",
-        "Cloudflare can use technical security cookies when a security check or challenge requires them. Whether a particular cookie is set depends on the security feature invoked. Its purpose and lifetime follow the provider's configuration and cookie documentation; this notice does not claim that every Cloudflare cookie is present on every visit."
+        "The configuration editor reads files you select into this tab. The editor does not upload files or write configuration drafts to browser storage. Downloads may contain sensitive values and remain on your device. Use example credentials and keep exported copies private."
       ],
-      "storageTable": true,
-      "links": [
-        { "label": "Cloudflare cookie documentation", "url": "https://developers.cloudflare.com/fundamentals/reference/policies-compliances/cloudflare-cookies/" }
-      ]
+      "storageTable": true
     },
     {
       "id": "purposes",
@@ -64,7 +61,7 @@
       "id": "providers-transfers",
       "title": "Service providers and international processing",
       "paragraphs": [
-        "The services involved are GitHub for hosting, the release API and downloads; Cloudflare for delivery and security; and Gmail if you contact the controller. Modrinth and other linked services are involved when you choose to visit them.",
+        "The preview uses GitHub for hosting, the release API and downloads. Gmail is involved if you contact the controller. Modrinth and other linked services are involved when you choose to visit them.",
         "These providers operate internationally, so relevant technical data or correspondence may be processed outside your country or the European Economic Area. Their linked privacy notices describe the applicable transfer arrangements and safeguards. Contact the controller for questions about processing related to this website."
       ]
     },
@@ -91,10 +88,9 @@
   "sources": [
     { "label": "GitHub Pages and visitor data", "url": "https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages" },
     { "label": "GitHub privacy statement", "url": "https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" },
-    { "label": "Cloudflare privacy policy", "url": "https://www.cloudflare.com/privacypolicy/" },
     { "label": "Google privacy policy", "url": "https://policies.google.com/privacy" },
     { "label": "Modrinth privacy policy", "url": "https://modrinth.com/legal/privacy" },
-    { "label": "European Commission — GDPR and EU data protection", "url": "https://commission.europa.eu/law/law-topic/data-protection/data-protection-eu_en" },
+    { "label": "GDPR", "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng" },
     { "label": "Cookie and similar-technology guidance", "url": "https://www.garanteprivacy.it/web/guest/home/docweb/-/docweb-display/docweb/9677876" }
   ]
 }

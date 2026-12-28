@@ -17,6 +17,12 @@ deployment:
   # When false, Paper still boots in PROXY mode but proxy transport is intentionally disabled.
   # Cross-server chat, PM routing, player directory sync, and proxy-owned runtime data operations will not run.
   network-features-allowed: false
+  # Optional exact numeric IPs of the real proxy socket peer (not the forwarded player IP).
+  # Omitted or [] preserves existing deployments; hostnames, CIDR, ports and scopes are invalid.
+  # Any invalid explicit value blocks all inbound proxy messages. Ignored in STANDALONE.
+  # Reload to apply. Example: ["127.0.0.1", "::1"]. No DNS lookup is performed.
+  # This is not session authentication: also restrict backend access and use secure forwarding.
+  proxy-peer-allowlist: []
   pending-pm-timeout-seconds: 20
 
 debug: false

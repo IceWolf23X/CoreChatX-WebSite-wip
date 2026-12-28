@@ -143,6 +143,14 @@ chatitems:
   # Hover shown on clickable chat preview tokens.
   click-to-open: "<gray>Click to open the saved preview.</gray>"
   expired: "{prefix} <red>This preview has expired or was cleared during reload/restart.</red>"
+  discord-image-eye: "<#78d8fe>👁</#78d8fe>"
+  discord-image-hover: "<gray>Preview this Discord image in your offhand.</gray>"
+  discord-image-expired: "{prefix} <yellow>This image preview has expired. Use the original attachment link.</yellow>"
+  discord-image-too-large: "{prefix} <yellow>This image is too large to preview. You can still open the attachment link.</yellow>"
+  discord-image-unavailable: "{prefix} <red>Cannot display this image. You can still open the attachment link.</red>"
+  discord-image-busy: "{prefix} <yellow>An image is loading or the service is busy. Try again shortly.</yellow>"
+  map-unsupported-mode: "{prefix} <yellow>Switch to Survival or Adventure to preview a map.</yellow>"
+  map-unavailable: "{prefix} <red>Cannot display this map right now. Close any open inventory and try again.</red>"
 
 # Update announcements are sent only to OP players. Clicking opens the version page.
 updates:

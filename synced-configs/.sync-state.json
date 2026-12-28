@@ -1,10 +1,11 @@
 {
   "schemaVersion": 1,
   "sourceRepository": "IceWolf23X/CoreChatX-plugin",
-  "sourceRef": "master",
-  "sourceCommit": "3e120e246d8058925abd57c2ffa1030cf8d71cf5",
-  "filesChanged": 18,
-  "sourceVersion": "2026.3.4",
+  "sourceRef": "dev/map-preview-2026.3.6",
+  "sourceCommit": null,
+  "baseCommit": "31685944f3eb7362e4329c625020266437b43fc4",
   "sourceState": "local-working-tree",
+  "filesChanged": 5,
+  "sourceVersion": "2026.3.7",
   "lineEndingPolicy": "LF-normalized public defaults"
 }

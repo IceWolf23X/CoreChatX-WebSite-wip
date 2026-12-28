@@ -5,7 +5,6 @@
  */
 window.COREX_SITE = {
   schemaVersion: 1,
-  previewUrl: 'https://icewolf23x.github.io/CoreChatX-WebSite-wip/',
   brand: {
     family: 'CoreX',
     product: 'CoreChatX',
@@ -23,7 +22,7 @@ window.COREX_SITE = {
     modrinth: 'https://modrinth.com/plugin/corechatx',
     github: 'https://github.com/IceWolf23X/CoreChatX-issues',
     issues: 'https://github.com/IceWolf23X/CoreChatX-issues/issues',
-    official: 'https://wiki-corechatx.icewolf23x.dev/'
+    official: 'https://icewolf23x.github.io/CoreChatX-WebSite-wip/'
   },
 
   // Public releases attached to the WEBSITE repository, not to the private plugin.
@@ -43,11 +42,11 @@ window.COREX_SITE = {
 
   assets: {
     heroPreview: {
-      /* The first slide is a local frame from the customization demo.
+      /* Use the plugin logo temporarily; replace it with actual screenshots when available.
        * 0 valid images = placeholder; 1 = static image; 2+ = automatic gallery.
        * The commented paths below are examples, not bundled screenshot files. */
       images: [
-        { src: 'assets/img/demos/01-customization.webp', alt: 'A Minecraft chat hover card shows a player profile and a private message shortcut' },
+        { src: 'assets/img/corechatx-logo.png', alt: 'CoreChatX plugin logo' },
         // { src: 'assets/img/chat-01.webp', alt: 'Public chat', caption: 'Public chat with mentions.' },
         // { src: 'assets/img/chat-02.webp', alt: 'Item preview', caption: 'Share a saved item preview.' }
       ],

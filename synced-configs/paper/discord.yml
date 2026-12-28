@@ -51,6 +51,7 @@ account-linking:
     unlinked-dm: "Link your Minecraft account before chatting in this channel. Run /discord link in-game, then use the Discord /{link_command} command with that code here."
     linked: "Your Discord account is now linked to {player_name}."
     unlinked: "Your Discord account has been unlinked."
+    unavailable: "Discord account linking data is temporarily unavailable. Try again later."
     not-linked: "This Discord account is not linked to a Minecraft account."
     already-linked: "This Discord account or Minecraft account is already linked. Unlink it first."
     code-not-found: "That link code is invalid or expired."

@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en" data-static-meta>
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Configuration editor · CoreChatX</title>
+<link id="site-favicon" rel="icon" type="image/png" href="assets/img/corechatx-logo.png">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/editor.css">
+<script src="assets/js/data/site-config.js"></script>
+<script src="assets/js/boot.js"></script>
+<script defer src="assets/js/generated/config-files.js"></script>
+<script defer src="assets/js/editor/syntax.js"></script>
+<script defer src="assets/js/editor/model.js"></script>
+<script defer src="assets/js/editor/files.js"></script>
+<script defer src="assets/js/editor/preview.js"></script>
+<script defer src="assets/js/editor/app.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#workspace">Skip to editor</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html"><img src="assets/img/corechatx-logo.png" alt="" width="34" height="34"><span>CoreChat<span class="brand-x">X</span></span></a>
+    <a class="text-link" href="index.html#/docs/overview">Wiki</a>
+    <a class="muted" href="privacy.html">Privacy</a>
+    <button class="icon-button" id="theme" aria-label="Toggle light and dark theme" title="Toggle theme">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg>
+    </button>
+  </div>
+</header>
+<noscript>Enable JavaScript to edit the bundled defaults locally.</noscript>
+<main id="workspace" tabindex="-1">
+  <section class="intro">
+    <div><h1>Configuration editor</h1>
+      <p>CoreChatX 2026.3.7 · Local to this tab. Download your changes before leaving.</p>
+    </div>
+    <div class="actions">
+      <input id="picker" hidden type="file" multiple accept=".yml,.yaml,.properties" autocomplete="off">
+      <button class="button" id="import"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 15v5h16v-5"/></svg>Import</button>
+      <button class="button" id="zip">Export ZIP</button>
+      <button class="button primary" id="download"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Download file</button>
+    </div>
+  </section>
+  <div class="layout">
+    <nav class="library" aria-label="Configuration files">
+      <label class="find"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></svg>
+        <input id="search" type="search" aria-label="Find files and keys" placeholder="Find files and keys" autocomplete="off" spellcheck="false">
+      </label>
+      <select id="mobile-files" aria-label="Open file"></select>
+      <div id="files"></div>
+      <div id="results" hidden></div>
+    </nav>
+    <section class="work" aria-labelledby="filename">
+      <div class="file-title">
+        <h2 id="filename" tabindex="-1"></h2>
+        <a class="jump-preview" href="#preview">Preview ↓</a>
+        <a id="guide" class="text-link">File guide ↗</a>
+      </div>
+      <div class="toolbar">
+        <div id="modes" role="group" aria-label="Editor mode">
+          <button data-mode="visual" aria-pressed="true">Visual</button>
+          <button data-mode="text" aria-pressed="false">Text</button>
+          <button data-mode="diff" aria-pressed="false">Changes</button>
+        </div>
+        <button id="undo" class="subtle">Undo</button>
+        <button id="reset" class="subtle">Reset file</button>
+      </div>
+      <div class="status">
+        <span id="state" role="status"></span>
+        <button class="subtle" id="problem" hidden></button>
+        <button class="subtle" id="discard" hidden>Discard draft</button>
+      </div>
+      <details id="warnings" class="notes" hidden><summary>Review all warnings</summary><div id="warning-list"></div></details>
+      <div id="visual">
+        <div class="nav-line">
+          <select id="jump" aria-label="Jump to section"></select>
+          <button id="fold" class="subtle">Collapse all</button>
+          <button id="add-root" class="subtle">+ Key</button>
+        </div>
+        <div id="fields"></div>
+      </div>
+      <div id="text" hidden>
+        <div class="nav-line"><label>Line <input id="line" type="number" min="1" value="1"></label><button class="subtle" id="go">Go</button><span id="position"></span></div>
+        <div class="source"><pre id="numbers" aria-hidden="true"></pre><textarea id="raw" aria-label="Configuration text" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off" wrap="off"></textarea></div>
+      </div>
+      <div id="diff" hidden></div>
+    </section>
+    <aside class="preview" aria-label="Chat preview" id="preview">
+      <div class="file-title"><h2>Chat preview</h2><a class="jump-preview" href="#workspace">Back to editor ↑</a><span class="badge purple">Sample</span></div>
+      <div class="canvas">
+        <div id="bubble"></div>
+        <div class="player"><span class="face" aria-hidden="true"></span>Aster</div>
+        <div id="chat"></div>
+        <div id="tip" hidden></div>
+      </div>
+      <div id="effective"></div>
+      <div class="sample">
+        <label>Channel<select id="channel"></select></label>
+        <label>Primary group<select id="group"></select></label>
+        <label>Nickname<input id="nickname" value="&lt;gradient:#8fffe1:#87baff&gt;Sky&lt;/gradient&gt;" maxlength="180" autocomplete="off"></label>
+        <label>Rank prefix<input id="rank" value="&lt;gold&gt;[VIP] &lt;/gold&gt;" maxlength="120" autocomplete="off"></label>
+        <label class="wide">Message<textarea id="message" rows="2" maxlength="256" autocomplete="off">Hey @Nova, try [rules] @staff</textarea></label>
+        <label class="wide check"><input id="permissions" type="checkbox" checked> Assume token permissions</label>
+      </div>
+      <p id="effects"></p>
+      <div id="inspect" hidden><h3>Selected format</h3><div class="canvas" id="formatted"></div></div>
+      <details class="notes"><summary>How the preview works</summary>
+        <p>For local Minecraft chat, a nonblank channel format wins. Next comes the LuckPerms primary group in lowercase, then public-chat.format. Global omits the channel prefix. Without LuckPerms the fallback rank applies.</p>
+        <p>Try @Nova, @staff, [item] or [rules]. Exact words are checked for custom pings, items, keywords and mentions in that order. Hover or focus underlined text. Click actions are inert.</p>
+        <p>This illustration uses fictional players and a subset of colors, gradients, styles and hover text. Unsupported tags can appear literally. It does not resolve PlaceholderAPI, permissions, filters, actual nick rules, item data or delivery. Nothing is sent.</p>
+      </details>
+      <details class="notes"><summary>Files, limits and privacy</summary>
+        <p>Import UTF-8 admin files up to 256 KiB each. Names match the catalog. For a renamed copy, open the target first and import one file. Use dummy secrets. Text, changes and downloads can expose sensitive values.</p>
+        <p>Visual supports block maps and lists, single-line flow collections, quoted text, booleans, decimal numbers and null. Use Text for advanced YAML, tags, anchors, multiline values and continued properties. Some valid files cannot be edited visually.</p>
+        <p>Checks cover syntax in this subset, default types and selected ranges. Always test your configuration on a staging server. ZIP includes all 20 files, including unchanged defaults and the generated Velocity template. Back up your server first.</p>
+      </details>
+    </aside>
+  </div>
+
+</main>
+<dialog id="style" aria-labelledby="style-title">
+  <form method="dialog" autocomplete="off">
+    <h2 id="style-title">Style text</h2>
+    <p class="muted">Wrap the selection or insert a new fragment at the cursor.</p>
+    <label>Text or placeholder<textarea id="fragment" rows="2" spellcheck="false"></textarea></label>
+    <label>Style<select id="decoration"><option value="gradient">Gradient</option><option value="color">Color</option><option value="bold">Bold</option><option value="italic">Italic</option><option value="underlined">Underline</option><option value="hover">Hover text</option></select></label>
+    <div class="actions"><label id="first-color">Start<input type="color" id="from" value="#79d6b8"></label><label id="last-color">End<input type="color" id="to" value="#5aa9ff"></label></div>
+    <label id="hint-wrap" hidden>Hover label<input id="hint" value="Read the rules" maxlength="160"></label>
+    <div class="canvas" id="swatch"></div>
+    <div class="actions"><button type="button" class="button" id="cancel-style">Cancel</button><button type="submit" class="button primary">Apply style</button></div>
+  </form>
+</dialog>
+<dialog id="add" aria-labelledby="add-title">
+  <form method="dialog" autocomplete="off">
+    <h2 id="add-title">Add entry</h2>
+    <label id="key-wrap">Key<input id="new-key" maxlength="256"></label>
+    <label>Type<select id="new-type"><option>string</option><option>boolean</option><option>integer</option><option>decimal</option><option>list</option><option>map</option><option>null</option></select></label>
+    <label id="value-wrap">Value<textarea id="new-value" rows="3" spellcheck="false"></textarea></label>
+    <p id="add-error" role="alert"></p>
+    <div class="actions"><button type="button" id="cancel" class="button">Cancel</button><button type="submit" class="button primary">Add</button></div>
+  </form>
+</dialog>
+<div id="toast" class="toast" role="status"></div>
+</body>
+</html>

@@ -1,24 +1,26 @@
 {
-  "verifiedOn": "2026-10-31",
-  "pluginVersion": "2026.3.4",
+  "verifiedOn": "2026-12-28",
+  "pluginVersion": "2026.3.7",
   "sourceRepository": "IceWolf23X/CoreChatX-plugin",
-  "sourceRef": "master",
-  "sourceCommit": "3e120e246d8058925abd57c2ffa1030cf8d71cf5",
-  "verification": "All 19 allow-listed public defaults match the local 2026.3.4 plugin working tree after LF normalization. sourceCommit identifies the base commit, not a committed 2026.3.4 release. Blob identities, byte sizes and SHA-256 describe the published LF-normalized bytes. The separately generated advancement template retains its runtime-default values. No live server configuration or credentials were copied.",
+  "sourceRef": "dev/map-preview-2026.3.6",
+  "sourceCommit": null,
+  "baseCommit": "31685944f3eb7362e4329c625020266437b43fc4",
+  "sourceState": "local-working-tree",
+  "verification": "All 19 allow-listed defaults match the local 2026.3.7 Paper and Velocity source resources after LF normalization. The branch name predates the version change. baseCommit identifies the working tree base only. The generated advancement template matches VelocityAdvancementConfig. Final release JARs have not been compared.",
   "files": [
     {
       "file": "paper/config.yml",
-      "gitBlobSha": "eca75aa4bc35fce11ca36785a6c3c9cf453b8686",
-      "bytes": 4586,
-      "sha256": "eda6d0d40857adbcd3fbb6709c21f15e9d66a56ede14263fa0599c730023d86a",
-      "options": 43
+      "gitBlobSha": "f61d76b69ca68d9167dd8627e24d3e28c53a47be",
+      "bytes": 5067,
+      "sha256": "60a716d069d7fb253a13e3af4995b1abdd4a40be6119fa6592bb3771354e0a86",
+      "options": 44
     },
     {
       "file": "paper/messages.yml",
-      "gitBlobSha": "ac530487f310c81feb34c1e84981ef1f7aad05cc",
-      "bytes": 11036,
-      "sha256": "5457bf941ba8b39484e8cebeea2d39bf04f549f9ef4b5cf53f2c744b47336eb7",
-      "options": 125
+      "gitBlobSha": "0180620261f1bb108d69319141b8d20ce35316d1",
+      "bytes": 11864,
+      "sha256": "eaacd69550a759bf35c597228b637dc2139a2ff75f58e2276b8e8aaf501ca830",
+      "options": 133
     },
     {
       "file": "paper/chat.yml",
@@ -43,10 +45,10 @@
     },
     {
       "file": "paper/chatitems.yml",
-      "gitBlobSha": "2e7fa7428d7a4450f86e063522d48850e40d3502",
-      "bytes": 8185,
-      "sha256": "566abf3889433fa49128693d97fc0acb789481ab407da9bc6dcf8d5cb6939c53",
-      "options": 71
+      "gitBlobSha": "858c4ef10bcc6eac9fbbb164675db3e2ba04e7e9",
+      "bytes": 9509,
+      "sha256": "c9e9912b3c86ebd01e01b3778c0fc406f4285ea93eb3343d3e11fb5be469b1c0",
+      "options": 83
     },
     {
       "file": "paper/keywords.yml",
@@ -92,10 +94,10 @@
     },
     {
       "file": "paper/discord.yml",
-      "gitBlobSha": "5653ecf39aef59686a79213a4711111079889a14",
-      "bytes": 13043,
-      "sha256": "d562a034bad79fdb5e4d222acc44822295b8c29139cc9554f9e10e8f55094865",
-      "options": 139
+      "gitBlobSha": "52f8ea05c39e07aaa8dc658c2198e18b52b2298c",
+      "bytes": 13136,
+      "sha256": "2c591387c0eed1615e67c62219b581b121dd73dd1c61c55c99a6f99b244a22a2",
+      "options": 140
     },
     {
       "file": "paper/telegram.yml",
@@ -106,10 +108,10 @@
     },
     {
       "file": "paper/locales/en_us.yml",
-      "gitBlobSha": "9496866f6d7aa9548cd42e3f35dd981674babd72",
-      "bytes": 851,
-      "sha256": "02d9199ca26ebe0c35f02ac6cc6825ffd8d817caccd2a887f2148aa9ae12e897",
-      "options": 17
+      "gitBlobSha": "2fec3785319088c53ddd99e8d2deff177c04de39",
+      "bytes": 1691,
+      "sha256": "07458af696f3938081135c04e1d4872e45b2e7f2a2b2ef0975fa14ccb0210603",
+      "options": 26
     },
     {
       "file": "velocity/velocity-config.properties",
@@ -139,6 +141,5 @@
       "sha256": "31d22bf11eb52b7b4c1aaa222a2985385dd8275aa34ef4f7f453d47e974c47cf",
       "options": 25
     }
-  ],
-  "sourceState": "local-working-tree"
+  ]
 }

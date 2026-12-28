@@ -34,7 +34,7 @@ COREX_PLUGIN_READ_TOKEN
 
 Use a fine-grained PAT or GitHub App token with **read-only access to the private plugin repository contents**. Do not grant broader permissions than needed.
 
-The workflow that consumes it is `.github/workflows/sync-plugin-configs.yml`. It is disabled in the published WIP repository until this secret is configured. After adding the secret, enable it in Actions or run `gh workflow enable sync-plugin-configs.yml --repo IceWolf23X/CoreChatX-website`.
+The workflow that consumes it is `.github/workflows/sync-plugin-configs.yml`. It is disabled in the published WIP repository until this secret is configured. After adding the secret, enable it in Actions or run `gh workflow enable sync-plugin-configs.yml --repo IceWolf23X/CoreChatX-WebSite-wip`.
 
 ### Optional website write token
 
@@ -55,7 +55,7 @@ An example notifier workflow is included at `docs/examples/plugin-repository-not
 OWNER/WEBSITE_REPOSITORY
 ```
 
-with the actual website repository when adapting the template. The example in this WIP package is already configured for `IceWolf23X/CoreChatX-website`.
+with the actual website repository when adapting the template. The example in this WIP package is already configured for `IceWolf23X/CoreChatX-WebSite-wip`.
 
 The plugin repository needs its own secret, for example:
 

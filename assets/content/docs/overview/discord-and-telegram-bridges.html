@@ -37,4 +37,14 @@ same gate prevents reconnection until access is restored.</p>
 <p>That matters because channel rules, formatting, network behavior, and bridge routing should agree with each other.
 If they do not, players notice.
 Admins notice faster.</p>
+<h2 class="reference-section" id="discord-media">Discord images in Minecraft<a aria-label="Link to Discord images in Minecraft" class="heading-anchor" href="index.html#/docs/overview/discord-and-telegram-bridges~discord-media">#</a></h2>
+<p>The filename opens the original link. Click the separate eye icon beside eligible media to preview it in Minecraft. The server fetches the image on demand and fits it to a 128 × 128 map in your offhand. Use Survival or Adventure with no container open.</p>
+<p>Only you see your preview. Click another eye to switch images. Previously loaded images can reopen immediately while cached. The display lasts up to 10 seconds by default, then your current offhand item reappears.</p>
+<ul>
+<li><strong>Attachments.</strong> PNG and JPEG support still images. GIF and APNG can animate. Spoilers, WebP uploads and ordinary pasted URLs do not get an eye.</li>
+<li><strong>Native stickers.</strong> Discord can send PNG, APNG or GIF stickers even without message text. Some 2D Lottie stickers can animate, including shapes with changing position, scale or opacity. Text, gradients, masks, 3D layers and embedded images fall outside this subset. Uploading or linking a JSON file does not create a sticker preview.</li>
+<li><strong>GIF links.</strong> A KLIPY, legacy Tenor or GIPHY page needs matching Discord embed data and an approved Discord image proxy. A bare link or an MP4 alone is insufficient. If the proxy returns only one frame, clicking the eye shows a notice that the preview is unavailable. No animation opens, and you can still use the original page link.</li>
+</ul>
+<p><strong>What has been checked?</strong> Development tests decoded one real KLIPY example and one native Lottie sticker into multiple frames. Tenor and GIPHY used simulated events. These checks do not establish playback in a live Minecraft client or support for every sticker.</p>
+<p>If the eye is missing or the preview fails, the original link stays in chat. Click the filename or GIF page link to open it in your browser. See <a href="index.html#/docs/paper/chatitems-yml~preview-settings">permissions, expiry and media limits</a>. For the other direction, see <a href="index.html#/docs/overview/chat-item-previews~filled-maps">sharing maps and containers on Discord</a>.</p>
 <hr/>

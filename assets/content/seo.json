@@ -8,7 +8,6 @@
     },
     {
       "path": "reference.html",
-      "index": false,
       "title": "{{product}} — Full reference",
       "description": "Complete {{product}} configuration, command, permission and setup reference."
     },

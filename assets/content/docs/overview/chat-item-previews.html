@@ -7,6 +7,7 @@
 <li>inventory</li>
 <li>ender chest</li>
 </ul>
+<p>Hold an item and type <code>[item]</code> or <code>[i]</code>. With shulker permission, the same token shares the contents of a held shulker box. Use <code>[inv]</code> for your inventory or <code>[hotbar]</code> for the first nine slots.</p>
 <p>Multiple ChatItem tokens in the same message can reuse the same captured player state while still opening the correct view.</p>
 <p>Snapshots and historical Discord menus use bounded retention. Under sustained load, the oldest preview can expire before its configured lifetime; opening a preview does not renew its retention. See <a href="#/docs/paper/chatitems-yml">chatitems.yml behavior</a> for the current limits and network admission rules.</p>
 <p>On a Velocity network, players on another backend can still click and open the preview through lightweight snapshot references and on-demand retrieval.
@@ -19,6 +20,7 @@ That keeps network chat cleaner and avoids stuffing heavy item data into the mai
 <li>expose Discord dropdowns that return an ephemeral preview of a selected inventory item</li>
 <li>warm, inspect, or cancel the item render cache through <code>/corechatx itemcache</code></li>
 </ul>
+<p>With the stock item template, <code>discord-images.render.native-tooltip</code> defaults to <code>true</code> and shows the visible Paper tooltip, including bundle contents. Set it to <code>false</code> for classic placeholders. Custom titles or description lists keep their configured layout. The renderer can also use custom item models from configured resource packs.</p>
 <p>Discord rendering is independent from the in-game preview: an asset/render failure does
 not remove the Minecraft ChatItem token.</p>
 <p>A channel with <code>export-to-bridges: false</code> stops Discord ChatItem image work before preparation or sending. The channel can still use local Minecraft ChatItems when <code>allow-chatitems</code> permits them.</p>
@@ -26,4 +28,16 @@ not remove the Minecraft ChatItem token.</p>
 <p>Player heads use texture data already present in the snapshot whenever possible. If a texture is missing, the current capture returns a fallback immediately while a bounded asynchronous lookup runs; a later capture can use the cached texture. Failed or timed-out lookups keep the fallback until <code>/corechatx reload</code> permits another lookup.</p>
 <p>ChatItem enchantment text omits the <code>I</code> suffix only when both the actual level and the server-defined maximum are 1. Other levels remain visible, including registered plugin/datapack enchantments and stored enchantments on enchanted books.</p>
 <p>Initial ChatItem rendering reuses bounded resource-pack file listings while loading texture atlases, avoiding repeated full scans. Resource-pack precedence, path validation and fallback behavior remain intact.</p>
+<h2 class="reference-section" id="filled-maps">Filled maps and nested Discord previews<a aria-label="Link to filled maps and nested Discord previews" class="heading-anchor" href="index.html#/docs/overview/chat-item-previews~filled-maps">#</a></h2>
+<ol>
+<li>Hold a filled map in your main hand and send <code>[item]</code> or <code>[i]</code> in a channel that allows ChatItems. <code>[Map]</code> is the default clickable label. You do not need to type <code>[map]</code>.</li>
+<li>In Survival or Adventure, close any open container and click <code>[Map]</code>. The captured view appears in your offhand for up to 10 seconds by default. Changing slots ends the preview. Your real offhand item stays on the server and reappears when the preview ends.</li>
+<li>With Discord image export enabled, a held map appears directly as a PNG of the terrain and artwork the sender could see, without a dropdown. Live player trackers are omitted. Check which channels receive the image before sharing private locations.</li>
+</ol>
+<p>An empty map behaves like an ordinary item. With map previews enabled, a blank or unreadable filled map leaves the token as plain text.</p>
+<h3 id="inspect-containers">Inspect a shared inventory on Discord<a aria-label="Link to inspecting a shared inventory" class="heading-anchor" href="index.html#/docs/overview/chat-item-previews~inspect-containers">#</a></h3>
+<p>Open the dropdown below an <code>[inv]</code> or <code>[hotbar]</code> image. Select a filled map directly to see its captured PNG, or select a shulker box, then a bundle inside it, then the map. Each container opens its own grid. Selecting an ordinary item shows its details.</p>
+<p>You can also share a nonempty bundle or another supported container with <code>[item]</code> when its contents are stored in the item itself. CoreChatX does not open a placed block in the world.</p>
+<p>Only you see your selection replies. To choose another slot, use an earlier dropdown again before it expires. There is no Back button. This navigation is specific to Discord. Minecraft inventory previews remain read-only.</p>
+<p>See <a href="index.html#/docs/paper/chatitems-yml~preview-settings">preview settings and limits</a> or learn how to <a href="index.html#/docs/overview/discord-and-telegram-bridges~discord-media">preview Discord images in Minecraft</a>.</p>
 <hr/>

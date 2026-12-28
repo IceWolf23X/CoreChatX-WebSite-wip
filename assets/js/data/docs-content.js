@@ -5,7 +5,7 @@ window.COREX_DOCS = {
     "product": "CoreChatX",
     "articleCount": 76,
     "editingModel": "Article HTML is maintained in assets/content/docs/. This file contains the catalog; tools/build-docs-bundle.mjs assembles the offline bodies.",
-    "pluginVersion": "2026.3.4"
+    "pluginVersion": "2026.3.7"
   },
   "groups": [
     {
@@ -107,7 +107,7 @@ window.COREX_DOCS = {
       "id": "overview/introduction",
       "group": "overview",
       "title": "Introduction",
-      "description": "Explore how Minecraft chat, item previews, player settings and bridges work together across Paper and Velocity.",
+      "description": "Complete documentation reference, configuration details and operational notes.",
       "icon": "file",
       "bodyFile": "assets/content/docs/overview/introduction.html"
     },
@@ -211,7 +211,7 @@ window.COREX_DOCS = {
       "id": "overview/chat-item-previews",
       "group": "overview",
       "title": "Chat Item Previews",
-      "description": "Share item and inventory snapshots in Minecraft and Discord.",
+      "description": "Share filled maps and inventory snapshots, then inspect nested containers on Discord.",
       "icon": "box",
       "bodyFile": "assets/content/docs/overview/chat-item-previews.html"
     },
@@ -243,7 +243,7 @@ window.COREX_DOCS = {
       "id": "overview/discord-and-telegram-bridges",
       "group": "overview",
       "title": "Discord And Telegram Bridges",
-      "description": "Optional two-way bridges, linking, events and routing.",
+      "description": "Two-way chat, Discord image and sticker previews, linking, events and routing.",
       "icon": "bridge",
       "bodyFile": "assets/content/docs/overview/discord-and-telegram-bridges.html"
     },
@@ -299,7 +299,7 @@ window.COREX_DOCS = {
       "id": "instructions/introduction",
       "group": "getting-started",
       "title": "About this reference",
-      "description": "Find setup steps, configuration files and troubleshooting guidance for standalone Paper servers and Velocity networks.",
+      "description": "Complete documentation reference, configuration details and operational notes.",
       "icon": "file",
       "bodyFile": "assets/content/docs/instructions/introduction.html"
     },
@@ -443,7 +443,7 @@ window.COREX_DOCS = {
       "id": "paper/chatitems-yml",
       "group": "paper",
       "title": "chatitems.yml",
-      "description": "Tokens, snapshots, Discord images and network safety limits.",
+      "description": "Item tokens, filled maps, Discord image settings and preview limits.",
       "icon": "box",
       "configFile": {
         "type": "config-file",
@@ -535,7 +535,7 @@ window.COREX_DOCS = {
       "id": "runtime/playerdata-yml",
       "group": "runtime",
       "title": "playerdata.yml",
-      "description": "Where Paper saves player preferences and when the file is created.",
+      "description": "Complete documentation reference, configuration details and operational notes.",
       "icon": "sliders",
       "bodyFile": "assets/content/docs/runtime/playerdata-yml.html"
     },
@@ -543,7 +543,7 @@ window.COREX_DOCS = {
       "id": "runtime/state-yml",
       "group": "runtime",
       "title": "state.yml",
-      "description": "How global server state is stored and when the file is created.",
+      "description": "Complete documentation reference, configuration details and operational notes.",
       "icon": "file",
       "bodyFile": "assets/content/docs/runtime/state-yml.html"
     },
@@ -551,7 +551,7 @@ window.COREX_DOCS = {
       "id": "runtime/channeldata-yml",
       "group": "runtime",
       "title": "channeldata.yml",
-      "description": "How active channel selections persist for individual players.",
+      "description": "Complete documentation reference, configuration details and operational notes.",
       "icon": "hash",
       "bodyFile": "assets/content/docs/runtime/channeldata-yml.html"
     },
@@ -559,7 +559,7 @@ window.COREX_DOCS = {
       "id": "runtime/ignoredata-yml",
       "group": "runtime",
       "title": "ignoredata.yml",
-      "description": "Where player ignore lists are saved and how to manage them safely.",
+      "description": "Complete documentation reference, configuration details and operational notes.",
       "icon": "file",
       "bodyFile": "assets/content/docs/runtime/ignoredata-yml.html"
     },
@@ -567,7 +567,7 @@ window.COREX_DOCS = {
       "id": "runtime/mutedata-yml",
       "group": "runtime",
       "title": "mutedata.yml",
-      "description": "Where active mutes are stored and what to check before editing moderation data.",
+      "description": "Complete documentation reference, configuration details and operational notes.",
       "icon": "file",
       "bodyFile": "assets/content/docs/runtime/mutedata-yml.html"
     },
@@ -575,7 +575,7 @@ window.COREX_DOCS = {
       "id": "runtime/discordlinks-yml",
       "group": "runtime",
       "title": "discordlinks.yml",
-      "description": "How standalone servers store linked accounts and pending codes with expiration times.",
+      "description": "Complete documentation reference, configuration details and operational notes.",
       "icon": "bridge",
       "bodyFile": "assets/content/docs/runtime/discordlinks-yml.html"
     },
@@ -731,7 +731,7 @@ window.COREX_DOCS = {
       "id": "guides/installation",
       "group": "guides",
       "title": "Installation and upgrades",
-      "description": "Platform requirements, dependency placement, first start and upgrades to 2026.3.4.",
+      "description": "Platform requirements, dependency placement, first start and upgrades to 2026.3.7.",
       "icon": "book",
       "bodyFile": "assets/content/docs/guides/installation.html"
     },
@@ -787,7 +787,7 @@ window.COREX_DOCS = {
       "id": "reference/changelog",
       "group": "reference",
       "title": "Release changelog",
-      "description": "Release notes from 2026.1.0 through 2026.3.4, newest first.",
+      "description": "CoreChatX 2026.3.7 feature overview and release notes from 2026.1.0 through 2026.3.6.",
       "icon": "book",
       "bodyFile": "assets/content/docs/reference/changelog.html"
     }

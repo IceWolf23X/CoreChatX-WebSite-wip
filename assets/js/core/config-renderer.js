@@ -8,6 +8,7 @@
     return format === 'yaml' ? 'YAML' : format === 'properties' ? 'Properties' : String(format || 'Text').toUpperCase();
   }
 
+  /** Build a source example with an offline link to the matching editable default. */
   function create(id) {
     var file = data.files && data.files[id];
     if (!file) {
@@ -55,6 +56,10 @@
     var kind = file.sourceKind === 'generated-template' ? 'Generated runtime template' : 'Synced plugin default';
     meta.innerHTML = '<span>' + kind + '</span><a href="' + file.websitePath + '" download>Open source file</a>';
 
+    var editor = document.createElement('a');
+    editor.href = 'editor.html#' + id;
+    editor.textContent = 'Open in editor';
+    meta.appendChild(editor);
     block.appendChild(header);
     block.appendChild(pre);
     block.appendChild(meta);

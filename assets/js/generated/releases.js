@@ -3,8 +3,143 @@ window.COREX_RELEASES = {
   "schemaVersion": 2,
   "provider": "github",
   "repository": "IceWolf23X/CoreChatX-website",
-  "generatedAt": "2026-12-28T07:50:18.140Z",
+  "generatedAt": "2026-10-31T15:29:21.771Z",
   "releases": [
+    {
+      "tag_name": "v2026.3.4",
+      "name": "CoreChatX 2026.3.4",
+      "body": "# CoreChatX 2026.3.4\n\n## Added\n\n- Added public-chat autocomplete for online usernames and custom nicknames on standalone Paper, including `@name` suggestions. Suggestions update when players join, leave or change nicknames and respect per-viewer player visibility. Existing Velocity completions remain unchanged.\n- Added mention and custom-ping notifications to `/msg` and `/reply`, restricted to the conversation recipient and rechecked against their permissions and preferences. Keywords support the `private-messages` context.\n\n## Changed\n\n- `/msg` and `/reply` now apply the configured anti-repeat and anti-caps rules with their existing bypass permissions. Private-message repeat history is separate from public chat and records successful deliveries only.\n\n## Fixed\n\n- Fixed remote chat messages with missing, unknown, disabled or non-`NETWORK` channel IDs falling back to the receiving backend's default channel. These messages are now rejected instead of reaching an unintended audience.\n- Fixed optional PM notification failures leaving an already delivered message without updated reply targets, moderation history, cooldown or remote delivery confirmation. Failed sounds, pings, SocialSpy copies and console logging no longer interrupt the remaining post-delivery effects.\n- Fixed redundant `I` suffixes in ChatItem enchantment text when both the actual level and the server-defined maximum are 1. Other levels remain visible, including custom plugin/datapack enchantments and enchanted books.\n- Fixed excessive delays during the first ChatItem render caused by repeated full resource-pack scans while loading texture atlases. Atlas loading now reuses bounded file listings while preserving resource-pack precedence, path validation and fallback behavior.\n",
+      "html_url": "https://github.com/IceWolf23X/CoreChatX-website/releases/tag/v2026.3.4",
+      "draft": false,
+      "prerelease": false,
+      "published_at": "2026-10-31T15:29:13Z",
+      "assets": [
+        {
+          "name": "CoreChatX-Paper-2026.3.4.jar",
+          "state": "uploaded",
+          "size": 4585104,
+          "digest": "sha256:9906d691a1806972cc8d869b3179d0097b63a69fa907f9c8f4a08633591fe5ad",
+          "browser_download_url": "https://github.com/IceWolf23X/CoreChatX-website/releases/download/v2026.3.4/CoreChatX-Paper-2026.3.4.jar",
+          "download_count": 0
+        },
+        {
+          "name": "CoreChatX-Velocity-2026.3.4.jar",
+          "state": "uploaded",
+          "size": 3777768,
+          "digest": "sha256:4c83d69e6588c6e0b5e14bcb123c0e9dca57a347f057213990592240125f5725",
+          "browser_download_url": "https://github.com/IceWolf23X/CoreChatX-website/releases/download/v2026.3.4/CoreChatX-Velocity-2026.3.4.jar",
+          "download_count": 0
+        }
+      ]
+    },
+    {
+      "tag_name": "v2026.3.3",
+      "name": "CoreChatX 2026.3.3",
+      "body": "# CoreChatX 2026.3.3\r\n\r\n## Added\r\n\r\n- Added bStats `discord_integration` charts on Paper and Velocity and a `telegram_integration` chart on Paper to count configured integrations. The new chart values contain only status categories, without bot tokens, Discord/Telegram IDs, player identities, messages, or traffic volume. The existing global bStats opt-out is respected; Paper proxy backends report Discord as `Managed by Velocity`.\r\n\r\n## Fixed\r\n\r\n- Fixed Discord ChatItem images being generated for channels with `export-to-bridges: false`. Standalone and proxy servers now stop these exports before image preparation or sending while preserving local ChatItems and `allow-chatitems`.\r\n- Fixed overhead chat bubbles exposing messages from `STAFF` channels or channels with a non-empty `permission-receive`, even when bubble allowlists enabled them. Public-channel bubble settings continue to work as configured.\r\n- Fixed player-head ChatItem snapshots potentially blocking the Paper main thread during profile completion. Missing skins now use an immediate fallback while bounded asynchronous lookup, timeout, cache, and shutdown handling prepare a texture for a later capture.\r\n- Fixed Discord death messages bypassing Paper cancellation, `showDeathMessages`, blank-message checks, or the main scoreboard's death-message visibility. Discord and network deaths now share the same public eligibility rules; advancement announcements are unchanged.\r\n- Fixed PremiumVanish exposure through CoreChatX-managed Velocity TAB entries, chat completions, and shared backend directories. TAB and completions now use per-viewer visibility, public directories omit vanished players, hide/show and permission changes reconcile state, and cleanup preserves entries owned by other plugins.\r\n\r\n## Known issues\r\n\r\n- Public-channel bubbles still cannot enforce per-viewer ignore or hidden-channel rules, or a chat radius smaller than the bubble view distance. Disable bubbles for channels that require those audience restrictions.\r\n",
+      "html_url": "https://github.com/IceWolf23X/CoreChatX-website/releases/tag/v2026.3.3",
+      "draft": false,
+      "prerelease": false,
+      "published_at": "2026-10-22T16:00:15Z",
+      "assets": [
+        {
+          "name": "CoreChatX-Paper-2026.3.3.jar",
+          "state": "uploaded",
+          "size": 4555981,
+          "digest": "sha256:ca81462172a2c182f416dd9fd3d94649156a2797ea54b1f2277e019ac7574a79",
+          "browser_download_url": "https://github.com/IceWolf23X/CoreChatX-website/releases/download/v2026.3.3/CoreChatX-Paper-2026.3.3.jar",
+          "download_count": 3
+        },
+        {
+          "name": "CoreChatX-Velocity-2026.3.3.jar",
+          "state": "uploaded",
+          "size": 3777766,
+          "digest": "sha256:1ad0022d1996efb4a0c87215c65bbe8e85f39584ade744cabd30f96616b93cb6",
+          "browser_download_url": "https://github.com/IceWolf23X/CoreChatX-website/releases/download/v2026.3.3/CoreChatX-Velocity-2026.3.3.jar",
+          "download_count": 1
+        }
+      ]
+    },
+    {
+      "tag_name": "v2026.3.2",
+      "name": "CoreChatX 2026.3.2",
+      "body": "# CoreChatX 2026.3.2\n\n## Changed\n\n- ChatItem previews and remote PMs now limit overlapping requests, with customizable busy feedback in `chatitems.yml` and `messages.yml`. Older previews may expire early under heavy load. Forwarded PMs consume the configured cooldown even if later rejected or timed out.\n- Discord console logging now recovers from stalled requests, and ChatItem disk-cache limits remain enforced across reloads, with memory fallback on cache errors. Image transfers and Discord/Telegram exports also have workload limits and timeouts; overloaded exports may be dropped while Minecraft chat continues.\n\n## Safety\n\n- Strengthened Velocity backend/player validation, Discord account-link updates and chat-text handling. Added stricter checks for runtime libraries, downloaded assets and custom resource packs; invalid libraries block Velocity startup, failed asset updates keep the working cache, and oversized textures may need resizing.\n\n## Migration\n\n- **Update Velocity and all participating Paper backends together.** Stop Paper backends before Velocity, install matching `2026.3.2` JARs everywhere, then start Velocity first. Mixed `2026.3.1`/`2026.3.2` networks are incompatible. No database migration is required when upgrading from `2026.3.1`.\n- Ensure Paper `deployment.server-id` matches its registered Velocity backend name. For multiple groups, add `backend-groups.\u003cserver>=\u003cnetwork-channel>` in `velocity-config.properties` for every participating backend and match its Paper `deployment.network-channel`; these mappings are optional with one group.\n- Telegram now accepts incoming messages only from explicitly mapped chats/topics in `telegram.inbound.routes`. Set `telegram.inbound.allow-unmapped-chats: true` to restore the previous `default-channel` fallback. Custom pings from Telegram or other generic remote sources require an empty `use-permission`.\n",
+      "html_url": "https://github.com/IceWolf23X/CoreChatX-website/releases/tag/v2026.3.2",
+      "draft": false,
+      "prerelease": false,
+      "published_at": "2026-10-07T20:26:10Z",
+      "assets": [
+        {
+          "name": "CoreChatX-Paper-2026.3.2.jar",
+          "state": "uploaded",
+          "size": 4547060,
+          "digest": "sha256:71be34e1803e0f917bf08a78e23062534b831350916158333a7f820d1ed562a9",
+          "browser_download_url": "https://github.com/IceWolf23X/CoreChatX-website/releases/download/v2026.3.2/CoreChatX-Paper-2026.3.2.jar",
+          "download_count": 4
+        },
+        {
+          "name": "CoreChatX-Velocity-2026.3.2.jar",
+          "state": "uploaded",
+          "size": 3770512,
+          "digest": "sha256:de1a98e2b614ef8ee8d2a93c91323bd7cb939ddf1edcc3cdc6695d754780f584",
+          "browser_download_url": "https://github.com/IceWolf23X/CoreChatX-website/releases/download/v2026.3.2/CoreChatX-Velocity-2026.3.2.jar",
+          "download_count": 2
+        }
+      ]
+    },
+    {
+      "tag_name": "v2026.3.1",
+      "name": "CoreChatX 2026.3.1",
+      "body": "# CoreChatX 2026.3.1\n\n## Added\n\n- Added optional full advancement synchronization between Paper backends in the same Velocity group. The proxy stores criteria, partial progress and completion dates in YAML or MySQL, progressively merging each player's existing progress as they visit each backend. Explicit revocations stay revoked when older backend data is imported.\n- Historical advancement progress is restored without repeating chat announcements, toasts, XP, items or reward functions. New completions can announce live across participating backends; inventories, XP balances, statistics and recipe books are not synchronized.\n- Added `death-messages.network-enabled` to relay public death messages within the same Velocity group. It respects the source world's death-message rule and excludes hidden, cancelled and team-restricted messages; local death messages remain unchanged.\n- Added optional `PremiumVanish` hooks on Paper standalone and Velocity. Hidden players' join, first-join and quit announcements are suppressed, including their corresponding bridge messages; accepted first joins and counters are still recorded.\n\n## Configuration\n\n- Advancement synchronization and network death messages are **disabled by default**. Advancement sync requires `advancement-sync.enabled` on Paper and `velocity-advancements.properties` on Velocity, explicit backend-to-group pins and a unique secret per backend. Its authenticated endpoint saves independently of online plugin-message carriers. Use HTTPS or an encrypted tunnel between separate machines; endpoint settings require a restart. Disable other plugins' advancement synchronization first. See the [setup guide](https://wiki-corechatx.icewolf23x.dev/advancement-sync.html).\n- `hooks.premiumvanish` is **enabled by default** in Paper `config.yml` and Velocity `velocity-config.properties`. Install `PremiumVanish` on the proxy for Velocity-owned network announcements. Paper hook changes apply through `/corechatx reload`; Velocity changes require a restart.\n\n## Migration\n\n- **Before updating, stop the affected servers and back up every file and subfolder in their plugin folders, the complete Minecraft worlds and the CoreChatX database when MySQL is used.** Stop Paper backends before Velocity so final saves can finish. Install matching `2026.3.1` JARs on the proxy and all participating backends, then start Velocity first.\n- MySQL adds schema migration `V004` and `ccx_player_advancements`, including installations that leave advancement sync disabled. The normal schema auto-migration applies it at startup; if `schema-auto-migrate=false`, arrange the schema upgrade before boot. Older builds reject schema version 4: reverting only the JAR is not a database downgrade.\n- Canonical backups containing advancement records use format `3` and retain that progress through Velocity YAML-to-MySQL migration and rollback. Backups without advancement records keep format `1` or `2`, and both remain readable. Keep pre-update backups for downgrades, and retain each backend's existing world files until the required player visits have imported their progress.\n",
+      "html_url": "https://github.com/IceWolf23X/CoreChatX-website/releases/tag/v2026.3.1",
+      "draft": false,
+      "prerelease": false,
+      "published_at": "2026-10-07T20:26:06Z",
+      "assets": [
+        {
+          "name": "CoreChatX-Paper-2026.3.1.jar",
+          "state": "uploaded",
+          "size": 4382340,
+          "digest": "sha256:0d54ccb1cb21bd36fab0dcf902f74f863c663b629bb3bb39302c50c574c23ead",
+          "browser_download_url": "https://github.com/IceWolf23X/CoreChatX-website/releases/download/v2026.3.1/CoreChatX-Paper-2026.3.1.jar",
+          "download_count": 1
+        },
+        {
+          "name": "CoreChatX-Velocity-2026.3.1.jar",
+          "state": "uploaded",
+          "size": 3707425,
+          "digest": "sha256:30cd317a572b380fbd195355212620f645af3b50c817c08388b4ca9c3671f0cb",
+          "browser_download_url": "https://github.com/IceWolf23X/CoreChatX-website/releases/download/v2026.3.1/CoreChatX-Velocity-2026.3.1.jar",
+          "download_count": 1
+        }
+      ]
+    },
+    {
+      "tag_name": "v2026.3.0.1-hotfix",
+      "name": "CoreChatX 2026.3.0.1-hotfix",
+      "body": "# CoreChatX 2026.3.0.1-hotfix\n\n## Changed\n\n- Paper and Velocity now display prominent, colored console banners for Modrinth updates: green for recommended stable releases and yellow for experimental alpha/beta builds, with installed/available versions and the download link.\n- Added the [CoreChatX wiki](https://wiki-corechatx.icewolf23x.dev/) link to the Paper and Velocity startup banners.\n\n## Fixed\n\n- Fixed the first public chat message after joining or switching a Velocity backend being rejected because moderation data was only requested when the player tried to chat. Paper now loads player settings, privacy, channel, mute and global state proactively on join, with bounded read retries. Chat remains protected while authoritative moderation data is unavailable.\n- Fixed delayed proxy join callbacks applying display changes or first-join announcements to a disconnected or replaced player session. Accepted-join effects now wait for confirmed player and moderation data.\n- Fixed proxy request timeouts and first-join warnings reporting only `null`. Diagnostics now identify the operation, request, backend and player; timed-out writes are not automatically retried because they may already have committed.\n- Fixed the Modrinth update checker rejecting four-part hotfix versions such as `2026.3.0.1-hotfix`. This build orders hotfix revisions numerically and continues to detect later stable, beta and alpha versions.\n\n## Compatibility\n\n- Updating from `2026.3.0` requires no configuration conversion or MySQL schema migration. Existing YAML/MySQL data and protocol `29` are unchanged.\n\n## Migration\n\n- **Stop the affected servers and back up every file and subfolder in the CoreChatX plugin folders before replacing the JARs; also back up MySQL when used.** Install the matching hotfix JAR on Velocity and each participating Paper backend, then restart. Download this hotfix manually: the update checker in the older `2026.3.0` build does not recognize this version format. For upgrades from `2026.2.6` that also move YAML data to MySQL, follow the [step-by-step migration guide](https://wiki-corechatx.icewolf23x.dev/migration.html).\n",
+      "html_url": "https://github.com/IceWolf23X/CoreChatX-website/releases/tag/v2026.3.0.1-hotfix",
+      "draft": false,
+      "prerelease": false,
+      "published_at": "2026-10-07T20:26:02Z",
+      "assets": [
+        {
+          "name": "CoreChatX-Paper-2026.3.0.1-hotfix.jar",
+          "state": "uploaded",
+          "size": 4319471,
+          "digest": "sha256:ed8881626d54d778d27e448355500ceb8aa7eb19234073cf5623579091bcb001",
+          "browser_download_url": "https://github.com/IceWolf23X/CoreChatX-website/releases/download/v2026.3.0.1-hotfix/CoreChatX-Paper-2026.3.0.1-hotfix.jar",
+          "download_count": 1
+        },
+        {
+          "name": "CoreChatX-Velocity-2026.3.0.1-hotfix.jar",
+          "state": "uploaded",
+          "size": 3636594,
+          "digest": "sha256:5290961f921b80a6da5e56a107ea18da0cc22799cdde22eee4c027c2402c05cb",
+          "browser_download_url": "https://github.com/IceWolf23X/CoreChatX-website/releases/download/v2026.3.0.1-hotfix/CoreChatX-Velocity-2026.3.0.1-hotfix.jar",
+          "download_count": 1
+        }
+      ]
+    },
     {
       "tag_name": "v2026.3.0",
       "name": "CoreChatX 2026.3.0",
@@ -20,7 +155,7 @@ window.COREX_RELEASES = {
           "size": 4312001,
           "digest": "sha256:aad9e181d2ab22d5a33ca2e6e1e397229dd7051c489420e9eb0a65846751f1ea",
           "browser_download_url": "https://github.com/IceWolf23X/CoreChatX-website/releases/download/v2026.3.0/CoreChatX-Paper-2026.3.0.jar",
-          "download_count": 7
+          "download_count": 1
         },
         {
           "name": "CoreChatX-Velocity-2026.3.0.jar",
@@ -28,7 +163,7 @@ window.COREX_RELEASES = {
           "size": 3633834,
           "digest": "sha256:f1b83778f08fdece2cd456d01693b33f0bf37942cc5c747491efd51eba660daf",
           "browser_download_url": "https://github.com/IceWolf23X/CoreChatX-website/releases/download/v2026.3.0/CoreChatX-Velocity-2026.3.0.jar",
-          "download_count": 7
+          "download_count": 1
         }
       ]
     },
@@ -47,7 +182,7 @@ window.COREX_RELEASES = {
           "size": 1111241,
           "digest": "sha256:908277ad622daf38faf6a0a55888bb478e352c0aef19bacf5958f5cfe3cbec50",
           "browser_download_url": "https://github.com/IceWolf23X/CoreChatX-website/releases/download/v2026.2.6/CoreChatX-Paper-2026.2.6.jar",
-          "download_count": 7
+          "download_count": 1
         },
         {
           "name": "CoreChatX-Velocity-2026.2.6.jar",
@@ -55,7 +190,7 @@ window.COREX_RELEASES = {
           "size": 438209,
           "digest": "sha256:0dcf901d79148212d7c62e950f89584313b6837d6ca0660f732683ccd35e4608",
           "browser_download_url": "https://github.com/IceWolf23X/CoreChatX-website/releases/download/v2026.2.6/CoreChatX-Velocity-2026.2.6.jar",
-          "download_count": 7
+          "download_count": 1
         }
       ]
     },
@@ -74,7 +209,7 @@ window.COREX_RELEASES = {
           "size": 1073612,
           "digest": "sha256:9d60930907c0b9801fd2d2a8b0c3ff6875dc5e328e84c970283ea1ca7c2e8823",
           "browser_download_url": "https://github.com/IceWolf23X/CoreChatX-website/releases/download/v2026.2.5/CoreChatX-Paper-2026.2.5.jar",
-          "download_count": 7
+          "download_count": 1
         },
         {
           "name": "CoreChatX-Velocity-2026.2.5.jar",
@@ -82,7 +217,7 @@ window.COREX_RELEASES = {
           "size": 421653,
           "digest": "sha256:66cdbb778792a84b768afc400fce23fad94481825da2466ad63ec9a50a06feb5",
           "browser_download_url": "https://github.com/IceWolf23X/CoreChatX-website/releases/download/v2026.2.5/CoreChatX-Velocity-2026.2.5.jar",
-          "download_count": 7
+          "download_count": 1
         }
       ]
     },
@@ -101,7 +236,7 @@ window.COREX_RELEASES = {
           "size": 1043171,
           "digest": "sha256:432bb12b796163ab304a2a2cc9f3bca477cfda128fe2a96fc68f211181fc3819",
           "browser_download_url": "https://github.com/IceWolf23X/CoreChatX-website/releases/download/v2026.2.4/CoreChatX-Paper-2026.2.4.jar",
-          "download_count": 7
+          "download_count": 1
         },
         {
           "name": "CoreChatX-Velocity-2026.2.4.jar",
@@ -109,7 +244,7 @@ window.COREX_RELEASES = {
           "size": 389531,
           "digest": "sha256:32747d0f299e5166fef7af63105e851e37e73b22d509d9867cd95153a59fa4b0",
           "browser_download_url": "https://github.com/IceWolf23X/CoreChatX-website/releases/download/v2026.2.4/CoreChatX-Velocity-2026.2.4.jar",
-          "download_count": 7
+          "download_count": 1
         }
       ]
     },
@@ -128,7 +263,7 @@ window.COREX_RELEASES = {
           "size": 1021193,
           "digest": "sha256:9ad70500f25ab1c8bccaeeef8c6cb8ae3e5e478ad1bfc6297c80ca6d61ce8adc",
           "browser_download_url": "https://github.com/IceWolf23X/CoreChatX-website/releases/download/v2026.2.3/CoreChatX-Paper-2026.2.3.jar",
-          "download_count": 7
+          "download_count": 1
         },
         {
           "name": "CoreChatX-Velocity-2026.2.3.jar",
@@ -136,7 +271,7 @@ window.COREX_RELEASES = {
           "size": 368445,
           "digest": "sha256:3b58d16d4c98646053d46ce4a91e586a1014d7bfb7e9bb0fda1fd22ae05ce972",
           "browser_download_url": "https://github.com/IceWolf23X/CoreChatX-website/releases/download/v2026.2.3/CoreChatX-Velocity-2026.2.3.jar",
-          "download_count": 6
+          "download_count": 1
         }
       ]
     },
@@ -155,7 +290,7 @@ window.COREX_RELEASES = {
           "size": 21522039,
           "digest": "sha256:8697ea58c505a1a2f9627650bc956b582f3d7943e22eb2475396c2a0d3175b2e",
           "browser_download_url": "https://github.com/IceWolf23X/CoreChatX-website/releases/download/v2026.2.2/CoreChatX-Paper-2026.2.2.jar",
-          "download_count": 11
+          "download_count": 1
         },
         {
           "name": "CoreChatX-Velocity-2026.2.2.jar",
@@ -163,7 +298,7 @@ window.COREX_RELEASES = {
           "size": 21034291,
           "digest": "sha256:c9426c063f318112c6b5e30de5085289ee3e7acbad8d79b7453cd3042ccbe8fb",
           "browser_download_url": "https://github.com/IceWolf23X/CoreChatX-website/releases/download/v2026.2.2/CoreChatX-Velocity-2026.2.2.jar",
-          "download_count": 18
+          "download_count": 1
         }
       ]
     },
@@ -182,7 +317,7 @@ window.COREX_RELEASES = {
           "size": 21106076,
           "digest": "sha256:6c4316825a8657a3a752f1d1a980f8de6a19cc4eb5e64adaa845c97812e4a8a0",
           "browser_download_url": "https://github.com/IceWolf23X/CoreChatX-website/releases/download/v2026.2.1.7/CoreChatX-Paper-2026.2.1.7.jar",
-          "download_count": 11
+          "download_count": 1
         },
         {
           "name": "CoreChatX-Velocity-2026.2.1.7.jar",
@@ -190,7 +325,7 @@ window.COREX_RELEASES = {
           "size": 20986458,
           "digest": "sha256:fc92bdf0949e7f1ae302efc3155b22f5a32faba9b67ab78c9f28ae82f498030e",
           "browser_download_url": "https://github.com/IceWolf23X/CoreChatX-website/releases/download/v2026.2.1.7/CoreChatX-Velocity-2026.2.1.7.jar",
-          "download_count": 18
+          "download_count": 1
         }
       ]
     },
@@ -209,7 +344,7 @@ window.COREX_RELEASES = {
           "size": 21097106,
           "digest": "sha256:4a4780f1cbcdd4a1d660b5742f97ff46723151f4a5b47aea33d28fdcc68ec1d9",
           "browser_download_url": "https://github.com/IceWolf23X/CoreChatX-website/releases/download/v2026.2.1.6/CoreChatX-Paper-2026.2.1.6.jar",
-          "download_count": 11
+          "download_count": 1
         },
         {
           "name": "CoreChatX-Velocity-2026.2.1.6.jar",
@@ -217,7 +352,7 @@ window.COREX_RELEASES = {
           "size": 20984356,
           "digest": "sha256:c946dc8ab5c2355b53fc809a7fbe3c2a62fe385f1e6beea1566bd6bedcc7d36d",
           "browser_download_url": "https://github.com/IceWolf23X/CoreChatX-website/releases/download/v2026.2.1.6/CoreChatX-Velocity-2026.2.1.6.jar",
-          "download_count": 18
+          "download_count": 1
         }
       ]
     },
@@ -236,7 +371,7 @@ window.COREX_RELEASES = {
           "size": 21096646,
           "digest": "sha256:94fefd07b6b1ef49a9b7c816777676acb42db90a30758c54fbc633cc971c5fad",
           "browser_download_url": "https://github.com/IceWolf23X/CoreChatX-website/releases/download/v2026.2.1.5/CoreChatX-Paper-2026.2.1.5.jar",
-          "download_count": 11
+          "download_count": 1
         },
         {
           "name": "CoreChatX-Velocity-2026.2.1.5.jar",
@@ -244,7 +379,7 @@ window.COREX_RELEASES = {
           "size": 20984124,
           "digest": "sha256:7042f1791d35ccefdc5a467fca86f12c9db21a4f0e854686b3816824a8f060da",
           "browser_download_url": "https://github.com/IceWolf23X/CoreChatX-website/releases/download/v2026.2.1.5/CoreChatX-Velocity-2026.2.1.5.jar",
-          "download_count": 18
+          "download_count": 1
         }
       ]
     },
@@ -263,7 +398,7 @@ window.COREX_RELEASES = {
           "size": 21084699,
           "digest": "sha256:eaa780232c6f1dc368ba390b35722a2485d21cb6167423def0c9a58a1a759556",
           "browser_download_url": "https://github.com/IceWolf23X/CoreChatX-website/releases/download/v2026.2.1/CoreChatX-Paper-2026.2.1.jar",
-          "download_count": 11
+          "download_count": 1
         },
         {
           "name": "CoreChatX-Velocity-2026.2.1.jar",
@@ -271,7 +406,7 @@ window.COREX_RELEASES = {
           "size": 20951625,
           "digest": "sha256:eb985241ba1fb17a7b1ab12f8683a9fd3eb21b24811f821efd3e72c032d8f366",
           "browser_download_url": "https://github.com/IceWolf23X/CoreChatX-website/releases/download/v2026.2.1/CoreChatX-Velocity-2026.2.1.jar",
-          "download_count": 18
+          "download_count": 1
         }
       ]
     },
@@ -290,7 +425,7 @@ window.COREX_RELEASES = {
           "size": 21057209,
           "digest": "sha256:eb3f6a5d155907ab470aee3e3436a3e6ae3ffe84505c0ec754a5a429c0f9830d",
           "browser_download_url": "https://github.com/IceWolf23X/CoreChatX-website/releases/download/v2026.2.0.2/CoreChatX-Paper-2026.2.0.2.jar",
-          "download_count": 11
+          "download_count": 1
         },
         {
           "name": "CoreChatX-Velocity-2026.2.0.2.jar",
@@ -298,7 +433,7 @@ window.COREX_RELEASES = {
           "size": 20929638,
           "digest": "sha256:877b6f9eb99da8fbf36495f9c3cba63209a57b68440ae613dd572eab63baea33",
           "browser_download_url": "https://github.com/IceWolf23X/CoreChatX-website/releases/download/v2026.2.0.2/CoreChatX-Velocity-2026.2.0.2.jar",
-          "download_count": 18
+          "download_count": 1
         }
       ]
     },
@@ -317,7 +452,7 @@ window.COREX_RELEASES = {
           "size": 21056035,
           "digest": "sha256:55d3c65072be4cbc7aff27e374c06584e60999418e66caf691be2846b75a71a3",
           "browser_download_url": "https://github.com/IceWolf23X/CoreChatX-website/releases/download/v2026.2.0/CoreChatX-Paper-2026.2.0.jar",
-          "download_count": 12
+          "download_count": 1
         },
         {
           "name": "CoreChatX-Velocity-2026.2.0.jar",
@@ -325,7 +460,7 @@ window.COREX_RELEASES = {
           "size": 20928611,
           "digest": "sha256:85431d63840888951acd8ec925f867a86ae0fd42b059ae2984a2dc938b94769e",
           "browser_download_url": "https://github.com/IceWolf23X/CoreChatX-website/releases/download/v2026.2.0/CoreChatX-Velocity-2026.2.0.jar",
-          "download_count": 19
+          "download_count": 1
         }
       ]
     },
@@ -344,7 +479,7 @@ window.COREX_RELEASES = {
           "size": 20982520,
           "digest": "sha256:b9fd7bd48869b4d3cb01024cf55ad48ea0f1487af6cbb21f5751681d9433ddf0",
           "browser_download_url": "https://github.com/IceWolf23X/CoreChatX-website/releases/download/v2026.1.8.1/corechatx-paper-2026.1.8.1.jar",
-          "download_count": 12
+          "download_count": 1
         },
         {
           "name": "corechatx-velocity-2026.1.8.1.jar",
@@ -352,7 +487,7 @@ window.COREX_RELEASES = {
           "size": 668222,
           "digest": "sha256:20902aabfc1444679c6f428a9707d1f710d3005b2be2bd464c868cfae9497a56",
           "browser_download_url": "https://github.com/IceWolf23X/CoreChatX-website/releases/download/v2026.1.8.1/corechatx-velocity-2026.1.8.1.jar",
-          "download_count": 19
+          "download_count": 1
         }
       ]
     },
@@ -371,7 +506,7 @@ window.COREX_RELEASES = {
           "size": 20977196,
           "digest": "sha256:37e83701205fb1df22faca75d9ab1423548e7878022b7d0c74481059261ed019",
           "browser_download_url": "https://github.com/IceWolf23X/CoreChatX-website/releases/download/v2026.1.8/corechatx-paper-2026.1.8.jar",
-          "download_count": 12
+          "download_count": 1
         },
         {
           "name": "corechatx-velocity-2026.1.8.jar",
@@ -379,7 +514,7 @@ window.COREX_RELEASES = {
           "size": 668210,
           "digest": "sha256:494cca7e7391e229beb4769e4219217572b09f8f2f1d815d6285ceddc9d545ad",
           "browser_download_url": "https://github.com/IceWolf23X/CoreChatX-website/releases/download/v2026.1.8/corechatx-velocity-2026.1.8.jar",
-          "download_count": 18
+          "download_count": 1
         }
       ]
     },
@@ -398,7 +533,7 @@ window.COREX_RELEASES = {
           "size": 20957600,
           "digest": "sha256:1fd96212d844e42fcffc55de57d5152167b73618b301872e57db05279f0b9f7d",
           "browser_download_url": "https://github.com/IceWolf23X/CoreChatX-website/releases/download/v2026.1.7.1/corechatx-paper-2026.1.7.1.jar",
-          "download_count": 11
+          "download_count": 1
         },
         {
           "name": "corechatx-velocity-2026.1.7.1.jar",
@@ -406,7 +541,7 @@ window.COREX_RELEASES = {
           "size": 659128,
           "digest": "sha256:f66a67922ba04b49c77aec1079d5de0fe7b33a104749f9c1ea5b4281a50e13c5",
           "browser_download_url": "https://github.com/IceWolf23X/CoreChatX-website/releases/download/v2026.1.7.1/corechatx-velocity-2026.1.7.1.jar",
-          "download_count": 18
+          "download_count": 1
         }
       ]
     },
@@ -425,7 +560,7 @@ window.COREX_RELEASES = {
           "size": 20913336,
           "digest": "sha256:9158db70332d8703d6921ae9dc7e679bdd5ed9e81b527ae19a605cc232facbc0",
           "browser_download_url": "https://github.com/IceWolf23X/CoreChatX-website/releases/download/v2026.1.7/corechatx-paper-2026.1.7.jar",
-          "download_count": 11
+          "download_count": 1
         },
         {
           "name": "corechatx-velocity-2026.1.7.jar",
@@ -433,7 +568,7 @@ window.COREX_RELEASES = {
           "size": 654992,
           "digest": "sha256:c4e557a59e388ee5fcdd98a7794e231d9e198bbbbe720f535ef6b3579b9d61c1",
           "browser_download_url": "https://github.com/IceWolf23X/CoreChatX-website/releases/download/v2026.1.7/corechatx-velocity-2026.1.7.jar",
-          "download_count": 18
+          "download_count": 1
         }
       ]
     },
@@ -452,7 +587,7 @@ window.COREX_RELEASES = {
           "size": 20913344,
           "digest": "sha256:3a5b311089e59dcf80631e7005bf63deab1a3b8349271ef98b601662c6c09a77",
           "browser_download_url": "https://github.com/IceWolf23X/CoreChatX-website/releases/download/v2026.1.6.2/corechatx-paper-2026.1.6.2.jar",
-          "download_count": 12
+          "download_count": 1
         },
         {
           "name": "corechatx-velocity-2026.1.6.2.jar",
@@ -460,7 +595,7 @@ window.COREX_RELEASES = {
           "size": 655002,
           "digest": "sha256:3613b7f0e529a06d7b90778870e8056f1452eb9a0a4c888d459970d107f85b59",
           "browser_download_url": "https://github.com/IceWolf23X/CoreChatX-website/releases/download/v2026.1.6.2/corechatx-velocity-2026.1.6.2.jar",
-          "download_count": 19
+          "download_count": 1
         }
       ]
     },
@@ -479,7 +614,7 @@ window.COREX_RELEASES = {
           "size": 20913336,
           "digest": "sha256:2cd199feb5d8e3606251d7f333bf4b697d70ce91451a99877c298be38ccadbf9",
           "browser_download_url": "https://github.com/IceWolf23X/CoreChatX-website/releases/download/v2026.1.6.1/corechatx-paper-2026.1.6.1.jar",
-          "download_count": 12
+          "download_count": 1
         },
         {
           "name": "corechatx-velocity-2026.1.6.1.jar",
@@ -487,7 +622,7 @@ window.COREX_RELEASES = {
           "size": 655061,
           "digest": "sha256:6b1579e30005633e645041ca285137e7ba73715b1ca2935057d2a1ca0e0fb3e7",
           "browser_download_url": "https://github.com/IceWolf23X/CoreChatX-website/releases/download/v2026.1.6.1/corechatx-velocity-2026.1.6.1.jar",
-          "download_count": 19
+          "download_count": 1
         }
       ]
     },
@@ -506,7 +641,7 @@ window.COREX_RELEASES = {
           "size": 20902212,
           "digest": "sha256:ec60cdc26a2420496bf2e69c07a15ac1dd93946ba39af826391f4a780ae2311f",
           "browser_download_url": "https://github.com/IceWolf23X/CoreChatX-website/releases/download/v2026.1.6/corechatx-paper-2026.1.6.jar",
-          "download_count": 11
+          "download_count": 1
         },
         {
           "name": "corechatx-velocity-2026.1.6.jar",
@@ -514,7 +649,7 @@ window.COREX_RELEASES = {
           "size": 655021,
           "digest": "sha256:9a1668955a07e06a7cb9f2c5895928e505ceb39753b830b01e9168ea37e3f3c3",
           "browser_download_url": "https://github.com/IceWolf23X/CoreChatX-website/releases/download/v2026.1.6/corechatx-velocity-2026.1.6.jar",
-          "download_count": 18
+          "download_count": 1
         }
       ]
     },
@@ -533,7 +668,7 @@ window.COREX_RELEASES = {
           "size": 20884732,
           "digest": "sha256:4b9a232474816e79a699e35578fae389b5b2e497b7a9f89312927678d885911c",
           "browser_download_url": "https://github.com/IceWolf23X/CoreChatX-website/releases/download/v2026.1.5/corechatx-paper-2026.1.5.jar",
-          "download_count": 9
+          "download_count": 1
         },
         {
           "name": "corechatx-velocity-2026.1.5.jar",
@@ -541,7 +676,7 @@ window.COREX_RELEASES = {
           "size": 639396,
           "digest": "sha256:7e94b74cf877868c6fafd7699cb092de5f13023da9a83fbea61bc648312d48e6",
           "browser_download_url": "https://github.com/IceWolf23X/CoreChatX-website/releases/download/v2026.1.5/corechatx-velocity-2026.1.5.jar",
-          "download_count": 18
+          "download_count": 1
         }
       ]
     },
@@ -560,7 +695,7 @@ window.COREX_RELEASES = {
           "size": 20881293,
           "digest": "sha256:1728c392a5d4dd06e2299f8931eb47b901b9bfcce40f2d21d603ff66d5c0e669",
           "browser_download_url": "https://github.com/IceWolf23X/CoreChatX-website/releases/download/v2026.1.4/corechatx-paper-2026.1.4.jar",
-          "download_count": 9
+          "download_count": 1
         },
         {
           "name": "corechatx-velocity-2026.1.4.jar",
@@ -568,7 +703,7 @@ window.COREX_RELEASES = {
           "size": 639188,
           "digest": "sha256:16c770f5cbfb84aa7a570dec92436f81fa6aa4a0188340af94a43bedbdad409f",
           "browser_download_url": "https://github.com/IceWolf23X/CoreChatX-website/releases/download/v2026.1.4/corechatx-velocity-2026.1.4.jar",
-          "download_count": 19
+          "download_count": 1
         }
       ]
     }

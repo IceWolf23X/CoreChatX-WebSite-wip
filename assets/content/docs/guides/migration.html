@@ -1,6 +1,9 @@
 <header><div>
-<div id="overview"><p><strong>Before anything else, back up every file in the CoreChatX plugin folder.</strong> Stop the affected servers normally and copy the complete folder, including every file and subfolder, to a separate location. Standalone: <code>plugins/CoreChatX/</code>. Network: <code>plugins/corechatx/</code> on Velocity, including all of <code>data/groups/</code>, plus <code>plugins/CoreChatX/</code> on every Paper server. Keep the old JARs too.</p></div>
-<p>Existing CoreChatX YAML → 2026.3.4 MySQL</p>
+<div id="overview">
+<blockquote><p><strong>WIP preview · Keep your servers running.</strong> The final CoreChatX 2026.3.7 JARs are not yet available. Verification of the JARs and bundled JDBC driver is pending. Leave storage settings unchanged.</p></blockquote>
+<p>Before scheduling downtime, obtain the final Paper JAR and, for a network, the matching Velocity JAR. Verify server and Java compatibility, test the JDBC driver with your database and TLS settings on an isolated copy, and confirm you can restore a recent backup.</p>
+<p>Each guide starts with these checks before the offline backup. Include every file and subfolder, and keep a separate copy of the previous JARs. Standalone: <code>plugins/CoreChatX/</code>. Network: <code>plugins/corechatx/</code> on Velocity, including all of <code>data/groups/</code>, plus <code>plugins/CoreChatX/</code> on every Paper server.</p></div>
+<p>Existing CoreChatX YAML → 2026.3.7 MySQL</p>
 <h2>Choose your complete migration guide.</h2>
 <p>Choose once. Each guide contains its own backup, setup, commands, activation, checks, and reopening instructions in a single numbered sequence.</p>
 </div></header>
@@ -11,7 +14,7 @@
 <div><h3 id="paper">Standalone Paper</h3><p>CoreChatX uses <code>STANDALONE</code> mode on one Paper server. You will work in that Paper server's console.</p><a href="#/docs/guides/migration-paper">Open the full Paper guide</a></div>
 <div><h3 id="velocity">Velocity network</h3><p>CoreChatX runs on Velocity, with Paper servers in <code>PROXY</code> mode. Use this guide even if the proxy has only one Paper server.</p><a href="#/docs/guides/migration-velocity">Open the full Velocity guide</a></div>
 </div>
-<p>Both guides start at step 1 and finish at step 15. You do not need to combine instructions from the two pages. MySQL is optional: CoreChatX 2026.3.4 continues to support YAML. Upgrade to matching <code>2026.3.4</code> platform JARs before running the migration; the storage transition itself does not require a new schema beyond V004 already introduced in <code>2026.3.1</code>.</p>
+<p>Both guides start at step 1 and finish at step 15. You do not need to combine instructions from the two pages. MySQL is optional: CoreChatX 2026.3.7 continues to support YAML. Wait for the final <code>2026.3.7</code> JARs and complete the compatibility, JDBC driver and backup checks in your guide before upgrading. The storage transition itself does not require a new schema beyond V004 already introduced in <code>2026.3.1</code>.</p>
 <div id="validation-scope"><p><strong>Prepare using your own data.</strong> Rehearse with an isolated copy of your installation and a separate database, keeping ordinary players and live integration traffic away from that copy. Each guide includes the preparation and verification instructions where you need them.</p></div>
 </section>
 <section><h2 id="recovery">Looking for recovery or a return to YAML?</h2>

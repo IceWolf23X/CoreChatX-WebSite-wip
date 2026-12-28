@@ -1,14 +1,20 @@
-# CoreChatX Website
+# CoreChatX WIP website
 
-**Primary website: [CoreChatX](https://wiki-corechatx.icewolf23x.dev/).** This repository contains the CoreChatX 2026.3.4 landing page, wiki, configuration reference and public release catalog. Keep the repository history, CNAME and ownership-verification response when updating the site.
+This sandbox targets [IceWolf23X/CoreChatX-WebSite-wip](https://github.com/IceWolf23X/CoreChatX-WebSite-wip) on `main`. Its GitHub Pages base is `https://icewolf23x.github.io/CoreChatX-WebSite-wip/`. Keep asset and navigation URLs relative. The production domain and ownership files are excluded.
 
-GitHub Pages currently publishes the root of `main` using its branch-based build. The included Actions deployment workflow is optional and gated by `COREX_PAGES_ENABLED`; switching to it also requires choosing GitHub Actions as the Pages source. Do not run the WIP first-publication helper to recreate this existing repository.
+Open [the configuration editor](editor.html) directly, from the home navigation or from a wiki or reference example. See [the editor guide](docs/EDITOR.md) for supported formats, privacy, validation and verification.
 
-The 19 published plugin defaults are verified against the local `2026.3.4` working tree of `IceWolf23X/CoreChatX-plugin`, based on branch `master`, commit `3e120e246d8058925abd57c2ffa1030cf8d71cf5`. `docs/DEFAULTS_VERIFIED.json` records the current LF-normalized public bytes; the base commit alone does not describe the uncommitted release changes. Future private-source synchronization requires the separate `COREX_PLUGIN_READ_TOKEN` secret; its workflow stays disabled until that credential is configured.
+The 19 public defaults match the local CoreChatX 2026.3.7 Paper and Velocity source resources after LF normalization. The source branch name predates the version bump. The working tree includes uncommitted changes, so `docs/DEFAULTS_VERIFIED.json` records the base commit separately from the file hashes. The Velocity advancement template follows the runtime writer. Future private-source synchronization requires the separate `COREX_PLUGIN_READ_TOKEN` secret. All WIP workflows are archived outside the Actions directory.
 
-The documentation targets **CoreChatX 2026.3.4**. The complete installation, advancement and storage-migration guides are bundled in the wiki, alongside the release changelog. Previous public `.html` URLs redirect to their corresponding wiki articles and sections.
+The documentation targets **CoreChatX 2026.3.7**. The complete installation, advancement and storage-migration guides are bundled in the wiki, alongside the release changelog. Previous public `.html` URLs redirect to their corresponding wiki articles and sections.
 
 The download catalog reads the actual public GitHub Releases from `IceWolf23X/CoreChatX-website`, including their published metadata and assets. The release catalog is independent of the private plugin source and uses public metadata without browser credentials.
+
+## Release checks for 2026.3.7
+
+- Compare all 19 allow-listed defaults with the final Paper and Velocity JAR resources after LF normalization. Recheck the generated advancement template separately. Refresh the verification manifest and both bundles if the defaults change.
+- Confirm the packaged JDBC driver, accepted connection settings, TLS modes and migration instructions against the final storage module before documenting any MariaDB support. The current guides cover YAML and MySQL.
+- Reconcile the version overview with the final release notes. The public GitHub snapshot contains only previously observed builds. After publication, run `node tools/build-releases.mjs .` and verify the tag, both platform assets and links before distributing the refreshed snapshot.
 
 ## CoreChatX website theme
 
@@ -33,18 +39,7 @@ The shipped site has **no backend**. Open `index.html` directly. Landing copy, w
 | `assets/js/legacy-routes.js` | Previous production page and bookmark routes; root compatibility HTML files load this map and open the corresponding wiki article. |
 | `assets/img/` | Image assets. Add the files here (or elsewhere) and point to them from the JS data files. |
 
-The hosted homepage, documentation, release catalog and feature pages have initial HTML. Edit the catalog and data files, then regenerate the site. Keep the generated HTML under `docs/`, `features/`, `releases/` and the root alongside the sources for branch-based Pages.
-
-```sh
-node tools/build-docs-bundle.mjs .
-node tools/build-page-meta.mjs .
-node tools/build-privacy-page.mjs .
-node tools/build-sitemap.mjs .
-node tools/prepare-pages.mjs .
-python -m http.server 8000 --bind 127.0.0.1 --directory _site
-```
-
-With the server running, use `python tests/browser_public.py http://127.0.0.1:8000` for direct URLs and live demonstration assets. For offline media tests, pass `--media DIR` with the eight original GIFs and the two chart SVGs named `paper.svg` and `velocity.svg`. The release test forces the bundled fallback. See [the SEO guide](docs/PRIVACY_AND_SEO.md) for indexing and privacy details.
+`index.html` is intentionally only a shell. It should not contain product copy.
 
 The wiki and `reference.html` load the catalog and docs bundle before rendering. Article tools offer Copy, Print and the full HTML reference; configuration examples keep their own raw YAML/properties downloads. To edit an article, change its HTML source, rebuild the docs bundle, and validate its internal links before publishing. Metadata, groups, hubs and order remain in `docs-content.js`.
 
@@ -82,24 +77,15 @@ The allow-list is `tools/config-sync-map.mjs`. Runtime player/state data is inte
 
 Wiki snippets and the full reference use locally bundled **Highlight.js 11.11.1**, including its properties grammar and BSD-3-Clause license. YAML, properties and supported labelled code blocks are highlighted after each article render; plain text and unknown labels are left unchanged. Token colors follow the light/dark theme, Copy retains the raw source text, and highlighting works offline without a CDN or package installation.
 
-## GitHub automation
+## WIP branch publishing
 
-`.github/workflows/sync-plugin-configs.yml` can:
+The existing WIP Pages site serves the root of `main` directly. Keep `.nojekyll` and the relative project path. The three historical workflows remain byte-for-byte in `.github/disabled-workflows/`. Do not run first-publication helpers on this existing repository. The optional local `_site/` build checks the R3 runtime only. The branch root also contains the compatibility entry points and public demo image paths.
 
-1. check out this website repository;
-2. check out `IceWolf23X/CoreChatX-plugin` privately using `COREX_PLUGIN_READ_TOKEN`;
-3. copy only the allow-listed public default configs;
-4. rebuild the offline JavaScript bundle;
-5. validate it;
-6. commit only when published defaults changed.
-
-The current branch-based Pages build publishes the repository root after a push to `main`. The optional `.github/workflows/deploy-pages.yml` publishes an allow-listed `_site/` artifact after Pages is configured to use GitHub Actions and `COREX_PAGES_ENABLED` is set to `true`. It supports pushes, manual requests and successful default/snapshot workflows. No website-write PAT is needed for that Actions deployment chain.
-
-For push-triggered cross-repository synchronization, see `docs/GITHUB_SYNC.md` and `docs/examples/plugin-repository-notify.yml`.
+The nested `docs/**/index.html`, `features/**/index.html` and `releases/index.html` pages load `assets/js/directory-redirect.js` and point to the maintained application. Each page contains a fixed relative fallback link. Heading bookmarks and tagged Releases routes are preserved. The eight feature demonstrations now lead to corresponding wiki topics. Keep the existing preview indexing exclusions.
 
 ## Offline behavior
 
-The offline root index uses local gallery assets, wiki articles and configuration snapshots. Hosted charts and user-initiated GIF playback need Internet access. Opening the Releases page lazily requests public GitHub metadata and caches it; offline it uses saved metadata or the bundled snapshot. Downloading remote JAR assets always requires Internet. No release API requests are made just to view the landing or wiki.
+Landing, wiki, local gallery assets and configuration snapshots are self-contained. Opening the Releases page lazily requests public GitHub metadata and caches it; offline it uses saved metadata or the bundled snapshot. Downloading remote JAR assets always requires Internet. No release API requests are made just to view the landing or wiki.
 
 ## Validation
 
@@ -109,6 +95,7 @@ Run:
 node tests/validate-theme.mjs
 node --test
 node tests/browser_docs_content.cjs
+node tests/browser_editor.cjs
 python tests/browser_github_releases.py
 python tests/browser_gallery.py
 python tests/browser_smoke.py --embedded
@@ -122,12 +109,19 @@ The Python browser harnesses cover mobile, ordinary desktop and ultrawide layout
 
 ## Releases / direct downloads
 
-Publish a release in **IceWolf23X/CoreChatX-website**, attach `papermc.jar` and/or `velocity.jar`, and put the changelog in its Markdown description. No version folders or per-release JS edits are needed. The page reads the public API, caches metadata for 15 minutes and links directly to GitHub assets. It never downloads JARs merely to render the page.
+The existing public catalog reads metadata and assets from `IceWolf23X/CoreChatX-website`. WIP deploys do not create or update any release there. The editor loads none of the release client scripts.
 
-Edit `releases` in `site-config.js` to change repository, filename patterns or cache settings. Run `node tools/build-releases.mjs .` only to refresh the optional offline snapshot. The matching workflow runs on release events, daily or manually. Errors preserve the prior snapshot; an authoritative empty response removes old entries.
+Edit `releases` in `site-config.js` to change repository, filename patterns or cache settings. Run `node tools/build-releases.mjs .` only to refresh the optional offline snapshot. The matching opt-in workflow can run on release events, on a schedule or manually. Errors preserve the prior snapshot; an authoritative empty response removes old entries.
 
 **Full publishing and migration guide: [docs/GITHUB_RELEASES.md](docs/GITHUB_RELEASES.md).**
 
 ## Privacy and sitemap
 
-See [Privacy and crawl-discovery maintenance](docs/PRIVACY_AND_SEO.md) for editable notice content, controller/contact, canonical page inventory and required generation checks.
+The public notice is generated from `assets/content/privacy.json`. The preview uses its own canonical base, sitemap and robots output. The editor requests no indexing. After changing public site metadata run the following local generators.
+
+```bash
+node tools/build-page-meta.mjs .
+node tools/build-privacy-page.mjs .
+node tools/build-sitemap.mjs .
+node tools/prepare-pages.mjs .
+```

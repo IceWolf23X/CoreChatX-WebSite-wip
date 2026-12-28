@@ -95,7 +95,7 @@ def run():
    assert page.locator('.release-status').inner_text()
    ctx.close()
   checks.append('offline, rate-limit, not-found and server-error preserve and label the fallback')
-  ctx,page,calls,mode=scenario(status=500,snapshot={"releases":[]})
+  ctx,page,calls,mode=scenario(status=500)
   page.evaluate("CCX.navigate('#/releases')");expect(page.locator('.release-status')).to_have_attribute('data-status','error')
   expect(page.locator('.release-empty h2')).to_have_text('Release list unavailable.')
   expect(page.locator('[data-releases-github]')).to_have_attribute('href',f'https://github.com/{REPO}/releases')

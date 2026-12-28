@@ -30,8 +30,8 @@ window.COREX_UI = {
   releases: {
     eyebrow: 'CoreChatX releases',
     title: 'Download a build.',
-    description: 'Choose a version, read its changelog, then download the Paper or Velocity JAR from GitHub.',
-    latest: 'Latest stable', stable: 'Stable', beta: 'Beta', alpha: 'Alpha', rc: 'Release candidate', prerelease: 'Pre-release',
+    description: 'The wiki covers 2026.3.7. This list shows published GitHub builds. Offline copies may show earlier versions.',
+    latest: 'Latest stable listed', stable: 'Stable', beta: 'Beta', alpha: 'Alpha', rc: 'Release candidate', prerelease: 'Pre-release',
     releasedBuilds: 'Available versions', paper: 'Paper', velocity: 'Velocity',
     downloadPaper: 'Download Paper', downloadVelocity: 'Download Velocity', changelog: 'Changelog',
     changelogSource: 'GitHub release notes',

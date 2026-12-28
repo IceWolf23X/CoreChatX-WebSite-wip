@@ -32,7 +32,7 @@ for (const item of CONFIG_FILES) {
 const bundle = {
   schemaVersion: 1,
   sourceRepository: SOURCE_REPOSITORY,
-  sourceRef: SOURCE_REF,
+  sourceRef: state.sourceRef || SOURCE_REF,
   sourceCommit: state.sourceCommit || null,
   files
 };

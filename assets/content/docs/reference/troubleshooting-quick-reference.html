@@ -19,7 +19,7 @@ On startup, CoreChatX prints a <code>CORECHATX</code> banner with version, autho
 <li>every backend has <code>deployment.network-features-allowed: true</code></li>
 <li>every backend <code>deployment.network-channel</code> is present in Velocity <code>velocity-config.properties -&gt; network-channel</code></li>
 <li>when multiple groups are configured, every participating backend has a matching <code>backend-groups.&lt;server&gt;</code> assignment</li>
-<li>Velocity and all participating Paper backends run matching CoreChatX <code>2026.3.4</code> protocol-30 builds</li>
+<li>Velocity and all participating Paper backends run matching CoreChatX <code>2026.3.7</code> protocol-30 builds</li>
 <li>the Velocity jar is installed and started</li>
 <li>at least one eligible player connection exists for plugin-message transport when Paper needs a packet carrier</li>
 </ul>
@@ -106,6 +106,13 @@ They intentionally avoid embedding a full inventory payload into every chat pack
 <p>Use <code>/corechatx itemcache status</code> to inspect warmup state. A rendering failure does not
 break the Minecraft ChatItem preview; it only prevents the Discord attachment.</p>
 <p>Renderer preparation runs asynchronously after startup and reload. Temporary unavailability while preparation is still running is expected; persistent failure requires checking asset download, resource-pack limits, cache diagnostics, and the current lifecycle generation.</p>
+<h2 id="missing-preview">Missing map or Discord eye<a aria-label="Link to missing map or Discord eye" class="heading-anchor" href="index.html#/docs/reference/troubleshooting-quick-reference~missing-preview">#</a></h2>
+<ul>
+<li><strong>Plain token.</strong> Try <code>[item]</code> with a filled map that shows visible content in your main hand. Check the channel and both <a href="index.html#/docs/paper/chatitems-yml~preview-settings">sharing permissions</a>.</li>
+<li><strong>Item details instead of a map on Discord.</strong> Check the item menu, sender permissions and <a href="index.html#/docs/paper/chatitems-yml~preview-limits">capture limits</a>. A hidden map ID prevents the nested map image.</li>
+<li><strong>Link without an eye.</strong> Check the inbound preview settings, viewer permissions and <a href="index.html#/docs/overview/discord-and-telegram-bridges~discord-media">media type</a>. An attachment from a thread routed through a different parent channel keeps its link only.</li>
+<li><strong>Eye or map will not open.</strong> Close other inventories and try in Survival or Adventure. Creative and Spectator cannot display these previews. If access expired, use a newly shared message.</li>
+</ul>
 <h2 id="chat-bubbles-are-missing">Chat bubbles are missing<a aria-label="Link to Chat bubbles are missing" class="heading-anchor" href="#/docs/reference/troubleshooting-quick-reference~chat-bubbles-are-missing">#</a></h2>
 <h2 class="reference-section" id="verify-9">Verify:<a aria-label="Link to Verify:" class="heading-anchor" href="#/docs/reference/troubleshooting-quick-reference~verify-9">#</a></h2>
 <ul>

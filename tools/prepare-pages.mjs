@@ -8,11 +8,10 @@ import { buildPrivacyPage } from './build-privacy-page.mjs';
 import { buildSitemap } from './build-sitemap.mjs';
 import { buildPageMeta } from './build-page-meta.mjs';
 export const STATIC_ENTRIES = ['index.html', 'reference.html', 'assets', 'synced-configs'];
-export const OPTIONAL_ROOT_FILES = ['privacy.html',
+export const OPTIONAL_ROOT_FILES = ['privacy.html', 'editor.html',
   'features.html', 'installation.html', 'advancement-sync.html', 'migration.html',
   'migration-paper.html', 'migration-velocity.html', 'faq.html', 'tags.html',
-  'changelog.html', 'docs.html', 'configuration.html', 'CNAME', 'robots.txt',
-  'sitemap.xml', 'googlee11c6bb42d6e0aeb.html'
+  'changelog.html', 'docs.html', 'configuration.html', 'robots.txt', 'sitemap.xml'
 ];
 
 async function verifyTree(file) {
@@ -35,10 +34,9 @@ export async function preparePages(root) {
   for (const entry of publicEntries) await verifyTree(path.join(root, entry));
   if (existsSync(path.join(root, 'assets/js/data/docs-content.js'))) await buildDocsBundle(root, { check: true });
   if (existsSync(path.join(root, 'assets/content/privacy.json'))) await buildPrivacyPage(root, { check: true });
-  let generated = [];
   if (existsSync(path.join(root, 'assets/content/seo.json'))) {
     await buildPageMeta(root, { check: true });
-    ({generated} = await buildSitemap(root, { check: true }));
+    await buildSitemap(root, { check: true });
   }
   const output = path.join(root, '_site');
   const staging = path.join(root, '_site.tmp');
@@ -49,10 +47,6 @@ export async function preparePages(root) {
   await fs.rm(staging, { recursive: true, force: true });
   await fs.mkdir(staging);
   for (const entry of publicEntries) await fs.cp(path.join(root, entry), path.join(staging, entry), { recursive: true, dereference: false });
-  for (const {file} of generated) {
-    await fs.mkdir(path.dirname(path.join(staging,file)),{recursive:true});
-    await fs.copyFile(path.join(root,file),path.join(staging,file));
-  }
   await fs.writeFile(path.join(staging, '.nojekyll'), '');
   // Environment metadata is for build provenance only; it contains no credentials.
   await fs.writeFile(path.join(staging, 'build-info.json'), JSON.stringify({

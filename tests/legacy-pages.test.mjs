@@ -42,16 +42,18 @@ test('all legacy routes resolve to maintained wiki sources', async () => {
   }
 });
 
-// Pages packaging must retain the existing domain, ownership response and legacy entrypoints.
-test('Pages artifact includes compatibility pages and production metadata when present', async t => {
+// WIP must serve legacy links and the editor without claiming the production domain.
+test('WIP Pages includes compatibility pages and excludes production identity', async t => {
   const os = await import('node:os');
   const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'corechatx-legacy-pages-'));
   t.after(() => fs.rm(dir, { recursive: true, force: true }));
   for (const entry of ['assets', 'synced-configs']) await fs.mkdir(path.join(dir, entry));
-  const files = ['index.html', 'reference.html', 'migration-paper.html', 'advancement-sync.html', 'CNAME', 'robots.txt', 'sitemap.xml', 'googlee11c6bb42d6e0aeb.html'];
+  const files = ['index.html', 'editor.html', 'reference.html', 'migration-paper.html', 'advancement-sync.html', 'robots.txt', 'sitemap.xml'];
+  const excluded = ['CNAME', 'googlee11c6bb42d6e0aeb.html'];
+  for (const file of excluded) await fs.writeFile(path.join(dir, file), 'production');
   for (const file of files) await fs.writeFile(path.join(dir, file), file + '\n');
   await fs.writeFile(path.join(dir, 'private-notes.html'), 'must stay private');
   const output = await preparePages(dir);
   for (const file of files) assert.equal(await fs.readFile(path.join(output, file), 'utf8'), file + '\n');
-  await assert.rejects(fs.access(path.join(output, 'private-notes.html')));
+  for (const file of [...excluded, 'private-notes.html']) await assert.rejects(fs.access(path.join(output, file)));
 });

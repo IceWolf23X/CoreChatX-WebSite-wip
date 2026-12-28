@@ -1,4 +1,67 @@
-<header><div><p>Release notes</p><h2>CoreChatX release notes</h2><p>CoreChatX 2026.3.4 adds standalone public-chat suggestions and private-message mentions and pings, strengthens PM moderation and remote channel isolation, and improves ChatItem rendering. Download availability follows the published release catalog; older notes describe their own versions.</p><div><a href="#/docs/reference/changelog~release-2026-3-4">Latest release notes</a> · <a href="#/docs/guides/advancement-sync">Advancement setup</a> · <a href="#/docs/guides/installation~existing">Upgrade instructions</a> · <a href="#/docs/guides/migration">YAML to MySQL migration</a></div></div></header>
+<header><div><p>Version history</p><h2>CoreChatX version guide and release notes</h2><p>The wiki covers CoreChatX 2026.3.7. The <a href="index.html#/releases">download catalog</a> lists builds published on GitHub. Its offline snapshot may be older than this guide.</p><div><a href="index.html#/docs/reference/changelog~release-2026-3-7">2026.3.7 overview</a> · <a href="#/docs/guides/advancement-sync">Advancement setup</a> · <a href="#/docs/guides/installation~existing">Upgrade instructions</a> · <a href="#/docs/guides/migration">YAML to MySQL migration</a></div></div></header>
+<section aria-label="Release archive navigation"><div>
+<p>The 2026.3.7 overview is followed by release notes from 2026.3.6 back to 2026.1.0. Historical entries describe the behavior and configuration of that version; use the <a href="#/docs/guides/installation~existing">current upgrade instructions</a> when updating.</p>
+<details><summary>Jump to a version (33 entries)</summary><div><a href="index.html#/docs/reference/changelog~release-2026-3-7">2026.3.7</a> · <a href="index.html#/docs/reference/changelog~release-2026-3-6">2026.3.6</a> · <a href="index.html#/docs/reference/changelog~release-2026-3-5">2026.3.5</a> · <a href="#/docs/reference/changelog~release-2026-3-4">2026.3.4</a> · <a href="#/docs/reference/changelog~release-2026-3-3">2026.3.3</a> · <a href="#/docs/reference/changelog~release-2026-3-2">2026.3.2</a> · <a href="#/docs/reference/changelog~release-2026-3-1">2026.3.1</a> · <a href="#/docs/reference/changelog~release-2026-3-0-1-hotfix">2026.3.0.1-hotfix</a> · <a href="#/docs/reference/changelog~release-2026-3-0">2026.3.0</a> · <a href="#/docs/reference/changelog~release-2026-2-6">2026.2.6</a> · <a href="#/docs/reference/changelog~release-2026-2-5">2026.2.5</a> · <a href="#/docs/reference/changelog~release-2026-2-4">2026.2.4</a> · <a href="#/docs/reference/changelog~release-2026-2-3">2026.2.3</a> · <a href="#/docs/reference/changelog~release-2026-2-2">2026.2.2</a> · <a href="#/docs/reference/changelog~release-2026-2-1-7">2026.2.1.7</a> · <a href="#/docs/reference/changelog~release-2026-2-1-6">2026.2.1.6</a> · <a href="#/docs/reference/changelog~release-2026-2-1-5">2026.2.1.5</a> · <a href="#/docs/reference/changelog~release-2026-2-1">2026.2.1</a> · <a href="#/docs/reference/changelog~release-2026-2-0-2">2026.2.0.2</a> · <a href="#/docs/reference/changelog~release-2026-2-0">2026.2.0</a> · <a href="#/docs/reference/changelog~release-2026-1-8-1">2026.1.8.1</a> · <a href="#/docs/reference/changelog~release-2026-1-8">2026.1.8</a> · <a href="#/docs/reference/changelog~release-2026-1-7-1">2026.1.7.1</a> · <a href="#/docs/reference/changelog~release-2026-1-7">2026.1.7</a> · <a href="#/docs/reference/changelog~release-2026-1-6-2">2026.1.6.2</a> · <a href="#/docs/reference/changelog~release-2026-1-6-1">2026.1.6.1</a> · <a href="#/docs/reference/changelog~release-2026-1-6">2026.1.6</a> · <a href="#/docs/reference/changelog~release-2026-1-5">2026.1.5</a> · <a href="#/docs/reference/changelog~release-2026-1-4">2026.1.4</a> · <a href="#/docs/reference/changelog~release-2026-1-3">2026.1.3</a> · <a href="#/docs/reference/changelog~release-2026-1-2">2026.1.2</a> · <a href="#/docs/reference/changelog~release-2026-1-1">2026.1.1</a> · <a href="#/docs/reference/changelog~release-2026-1-0">2026.1.0</a> · </div></details>
+</div></section>
+<section><h2 id="release-2026-3-7">2026.3.7 overview</h2>
+<p>Use the same CoreChatX version on Velocity and all participating Paper servers. Review <a href="index.html#/docs/guides/installation~existing">the upgrade steps</a> and the <a href="index.html#/docs/paper/chatitems-yml~preview-settings">preview settings</a> before enabling map sharing.</p>
+<ul>
+<li>Send <code>[item]</code> while holding a filled map. Players can <a href="index.html#/docs/overview/chat-item-previews~filled-maps">view the captured map</a> in their offhand. Discord can show the same map as a PNG.</li>
+<li>On Discord, select an inventory or hotbar slot to inspect an item, open nested containers or view a map. <a href="index.html#/docs/overview/chat-item-previews~inspect-containers">Selection replies</a> are private to the viewer.</li>
+<li>In Minecraft, the eye beside <a href="index.html#/docs/overview/discord-and-telegram-bridges~discord-media">eligible Discord images, GIFs and stickers</a> opens a temporary preview. The original link stays available if the preview fails.</li>
+</ul>
+</section>
+<section><h2 id="release-2026-3-6">2026.3.6</h2>
+<h3 id="release-2026-3-6-added">Added</h3>
+<ul>
+<li>Discord item and inventory previews now render custom resource-pack models, including Minecraft <code>26.4</code> item definitions, component-based variants, layered models and pack overlays.</li>
+<li>Discord <code>[item]</code> images can show Paper&#x27;s visible tooltip with styled text, custom fonts, sprites and bundle contents. Player heads can use the skin from the captured profile.</li>
+</ul>
+<h3 id="release-2026-3-6-fixed">Fixed</h3>
+<ul>
+<li>On standalone Paper servers, <code>/msg</code> now reports a missing player instead of a proxy error. The last valid <code>/reply</code> target is preserved.</li>
+<li>Fixed a startup failure on Paper <code>1.21.1</code> when loading notification sounds. Namespaced sound keys and legacy names are accepted.</li>
+<li>Fixed advancement restoration after backend transfers on older Paper builds, including clearing stale progress when the restored view is empty.</li>
+<li>Discord preview images and menus now use the item&#x27;s effective name, preserve the captured hotbar selection and respect hidden tooltip components.</li>
+<li>Velocity keeps delayed Discord images associated with the original chat message across server switches. Discord routing and event formatting now work consistently across system languages.</li>
+<li>Standalone YAML storage now redeems a Discord link code and saves the account link in one operation, preventing competing requests from reusing the same code.</li>
+</ul>
+<h3 id="release-2026-3-6-configuration">Configuration</h3>
+<ul>
+<li>In <code>chatitems.yml</code>, <code>discord-images.render.native-tooltip</code> defaults to <code>true</code> for the stock item template. Set it to <code>false</code> for classic placeholders. Custom titles and description lists keep their configured layout.</li>
+<li>In <code>config.yml</code>, <code>deployment.proxy-peer-allowlist</code> optionally restricts inbound proxy messages to exact numeric proxy IPs. The default <code>[]</code> preserves existing routing. An invalid entry blocks all inbound proxy messages.</li>
+</ul>
+<h3 id="release-2026-3-6-permissions">Permissions</h3>
+<ul>
+<li>Paper checks <code>corechatx.command.mute</code> and <code>corechatx.command.unmute</code> when exposing <code>/mute</code> and <code>/unmute</code>. Player tab completion for these commands and local mentions respect player visibility. The Paper Discord player list excludes players hidden by <code>PremiumVanish</code>.</li>
+</ul>
+<h3 id="release-2026-3-6-safety">Safety</h3>
+<ul>
+<li>With <code>account-linking.require-linked-to-play</code> enabled in <code>velocity-discord.yml</code>, Velocity denies backend entry when the required account check is unavailable.</li>
+<li>Paper rejects proxy messages sent in the wrong direction. Velocity rejects player data requests with mismatched account IDs and limits concurrent connections and read times on the advancement endpoint.</li>
+</ul>
+</section>
+<section><h2 id="release-2026-3-5">2026.3.5</h2>
+<h3 id="release-2026-3-5-fixed">Fixed</h3>
+<ul>
+<li>Fixed an issue on <code>Velocity</code> networks where <code>/msg</code> could fail with &quot;CoreChatX runtime data is temporarily unavailable&quot; during the first few seconds after switching to an empty <code>Paper</code> server.</li>
+<li>Fixed messages from linked <code>Discord</code> accounts being rejected while Minecraft mute data was loading, even when the linked player was offline. With mute enforcement enabled, the bridge now waits for player and global chat settings before checking the message.</li>
+</ul>
+<h3 id="release-2026-3-5-compatibility">Compatibility</h3>
+<ul>
+<li>Supports Minecraft <code>26.4</code> on <code>Paper</code> build <code>71</code>, both standalone and behind <code>Velocity</code> <code>4.4.1</code> build <code>1</code>, with <code>Java 25</code> and <code>YAML</code> storage.</li>
+<li>Existing configurations and player data require no changes.</li>
+</ul>
+<h3 id="release-2026-3-5-safety">Safety</h3>
+<ul>
+<li>The <code>Discord</code> bridge still blocks messages from muted players and rejects messages if it cannot verify mute status. A delayed response can no longer clear a newer mute.</li>
+</ul>
+<h3 id="release-2026-3-5-migration">Migration</h3>
+<ul>
+<li>On standalone servers, replace the <code>Paper</code> plugin with <code>CoreChatX-Paper-2026.3.5.jar</code> and restart the server.</li>
+<li>On networks, install <code>CoreChatX-Velocity-2026.3.5.jar</code> on the proxy and <code>CoreChatX-Paper-2026.3.5.jar</code> on every participating backend. Restart the proxy and those backends.</li>
+</ul>
+</section>
 <section><h2 id="release-2026-3-4">2026.3.4</h2>
 <h3 id="release-2026-3-4-added">Added</h3>
 <ul>
@@ -53,10 +116,6 @@
 </ul>
 </section>
 
-<section aria-label="Release archive navigation"><div>
-<p>Release history from 2026.1.0 to 2026.3.4, newest first. Historical entries describe the behavior and configuration of that version; use the <a href="#/docs/guides/installation~existing">current upgrade instructions</a> when updating.</p>
-<details><summary>Jump to a version (30 releases)</summary><div><a href="#/docs/reference/changelog~release-2026-3-4">2026.3.4</a> · <a href="#/docs/reference/changelog~release-2026-3-3">2026.3.3</a> · <a href="#/docs/reference/changelog~release-2026-3-2">2026.3.2</a> · <a href="#/docs/reference/changelog~release-2026-3-1">2026.3.1</a> · <a href="#/docs/reference/changelog~release-2026-3-0-1-hotfix">2026.3.0.1-hotfix</a> · <a href="#/docs/reference/changelog~release-2026-3-0">2026.3.0</a> · <a href="#/docs/reference/changelog~release-2026-2-6">2026.2.6</a> · <a href="#/docs/reference/changelog~release-2026-2-5">2026.2.5</a> · <a href="#/docs/reference/changelog~release-2026-2-4">2026.2.4</a> · <a href="#/docs/reference/changelog~release-2026-2-3">2026.2.3</a> · <a href="#/docs/reference/changelog~release-2026-2-2">2026.2.2</a> · <a href="#/docs/reference/changelog~release-2026-2-1-7">2026.2.1.7</a> · <a href="#/docs/reference/changelog~release-2026-2-1-6">2026.2.1.6</a> · <a href="#/docs/reference/changelog~release-2026-2-1-5">2026.2.1.5</a> · <a href="#/docs/reference/changelog~release-2026-2-1">2026.2.1</a> · <a href="#/docs/reference/changelog~release-2026-2-0-2">2026.2.0.2</a> · <a href="#/docs/reference/changelog~release-2026-2-0">2026.2.0</a> · <a href="#/docs/reference/changelog~release-2026-1-8-1">2026.1.8.1</a> · <a href="#/docs/reference/changelog~release-2026-1-8">2026.1.8</a> · <a href="#/docs/reference/changelog~release-2026-1-7-1">2026.1.7.1</a> · <a href="#/docs/reference/changelog~release-2026-1-7">2026.1.7</a> · <a href="#/docs/reference/changelog~release-2026-1-6-2">2026.1.6.2</a> · <a href="#/docs/reference/changelog~release-2026-1-6-1">2026.1.6.1</a> · <a href="#/docs/reference/changelog~release-2026-1-6">2026.1.6</a> · <a href="#/docs/reference/changelog~release-2026-1-5">2026.1.5</a> · <a href="#/docs/reference/changelog~release-2026-1-4">2026.1.4</a> · <a href="#/docs/reference/changelog~release-2026-1-3">2026.1.3</a> · <a href="#/docs/reference/changelog~release-2026-1-2">2026.1.2</a> · <a href="#/docs/reference/changelog~release-2026-1-1">2026.1.1</a> · <a href="#/docs/reference/changelog~release-2026-1-0">2026.1.0</a> · </div></details>
-</div></section>
 <section><article aria-labelledby="release-2026-3-1">
 <h2 id="release-2026-3-1">2026.3.1</h2>
 <h3>Added</h3>

@@ -2,9 +2,10 @@
 <div>
 <p>Complete installation guide</p>
 <h2>Install CoreChatX on one server or a Velocity network.</h2>
-<p>Choose the setup that matches your server, place the correct jar files, generate the default configuration, and test the features you enable.</p>
+<blockquote><p><strong>WIP preview · Keep your servers running.</strong> The final CoreChatX 2026.3.7 JARs are not yet available. Verification of the JARs and bundled JDBC driver is pending. The download links list published versions.</p></blockquote>
+<p>Before installing or upgrading, obtain the final Paper JAR and the matching Velocity JAR for a network. Check Java and server compatibility, verify the JDBC driver with your database and TLS settings if you use MySQL, and test that you can restore a recent backup of any existing installation.</p>
 <div>
-<a href="https://modrinth.com/plugin/corechatx/versions" rel="noopener noreferrer" target="_blank">Download CoreChatX</a>
+<a href="https://modrinth.com/plugin/corechatx/versions" rel="noopener noreferrer" target="_blank">View published versions</a>
 <a href="#/docs/instructions">Open configuration reference</a>
 </div>
 </div>
@@ -39,7 +40,7 @@
 <thead><tr><th>Requirement</th><th>When needed</th><th>Notes</th></tr></thead>
 <tbody>
 <tr><td>Java matching the server version</td><td>Always</td><td>CoreChatX requires Java 21 or newer, and the runtime must also meet the selected Paper or Velocity release's requirement. The recorded <code>2026.3.2</code> Paper 26.3 / Velocity 4.2.1-SNAPSHOT lab used Java 25. <a href="https://docs.papermc.io/paper/getting-started/#requirements">Paper Java requirements</a>.</td></tr>
-<tr><td>Paper</td><td>Always</td><td>CoreChatX is built against Paper 1.21.11. Paper 26.2 build 112 and Paper 26.3 build 142 were used for the bounded live checks described below; validate the exact build and enabled integrations before production use.</td></tr>
+<tr><td>Paper</td><td>Always</td><td>CoreChatX is built against Paper 1.21.11. Earlier checks covered Paper 26.2 build 112 and Paper 26.3 build 142. The <a href="index.html#/docs/reference/changelog~release-2026-3-5">2026.3.5 notes</a> describe a Paper 26.4 setup. Test your exact server build and integrations with 2026.3.7.</td></tr>
 <tr><td>Velocity</td><td>Network setup only</td><td>Connects chat and player settings across Paper servers.</td></tr>
 <tr><td>LuckPerms</td><td>Optional</td><td>Provides rank prefixes and lets you assign CoreChatX permissions.</td></tr>
 <tr><td>PlaceholderAPI</td><td>Optional</td><td>Install it and the expansions you use on every Paper server that displays those values.</td></tr>
@@ -81,6 +82,7 @@ velocity-advancements.properties</code></pre></div></div>
 <section>
 <p>4. First startup</p>
 <h2 id="first-start">Start once to create the default files.</h2>
+<p><strong>WIP preview.</strong> Wait for the final 2026.3.7 JARs. Proceed only after checking platform compatibility, verifying the JDBC driver for MySQL and confirming a restorable backup of existing data.</p>
 <ol>
 <li>Stop the target Paper server or Velocity proxy cleanly.</li>
 <li>Copy the correct CoreChatX jar into that server or proxy's <code>plugins/</code> folder.</li>
@@ -207,26 +209,30 @@ player-directory.tab-entries=true</code></pre></div></div>
 </section>
 <section><p>7. Optional advancement synchronization</p>
 <h2 id="advancement-sync">Plan this feature as a coordinated Velocity deployment.</h2>
-<p>Full advancement synchronization is optional and disabled by default. It shares criteria, partial progress, completion dates, and revocations only between Paper backends in the same CoreChatX Velocity group. It requires matching <code>2026.3.4</code> builds, explicit Velocity backend-to-group pins, a unique credential per backend, and a restart after configuration.</p>
-<div><p>Back up each affected CoreChatX plugin folder, complete Minecraft worlds, and the CoreChatX database when MySQL is used before enabling this option. Install the matching Paper and Velocity JARs, start Velocity first, then use the dedicated setup guide to configure and test one group before regular play.</p></div>
+<p>Full advancement synchronization is optional and disabled by default. It shares criteria, partial progress, completion dates, and revocations only between Paper backends in the same CoreChatX Velocity group. It requires matching <code>2026.3.7</code> builds, explicit Velocity backend-to-group pins, a unique credential per backend, and a restart after configuration.</p>
+<div><p>For this WIP preview, defer setup until the final JARs are available and you have verified network compatibility, the JDBC driver for MySQL and backup recovery. Back up each affected CoreChatX plugin folder, complete Minecraft worlds, and the CoreChatX database when MySQL is used before enabling this option. Install the matching Paper and Velocity JARs, start Velocity first, then use the dedicated setup guide to configure and test one group before regular play.</p></div>
 <p><a href="#/docs/guides/advancement-sync">Open advancement synchronization setup</a></p>
 <h3>Optional network death messages</h3>
 <p>Death-message relay is a separate, disabled-by-default feature. Run matching Paper and Velocity builds, use <code>PROXY</code> mode with network features enabled, align backend identity and group mapping, then enable <code>death-messages.network-enabled</code> on every participating Paper backend and reload each backend. The switch controls both sending and receiving. Only unrestricted public death components are relayed; cancelled, hidden, team-restricted, private, or empty messages remain local, and there is no history or replay for an unavailable backend. See the <a href="#/docs/paper/config-yml~optional-death-messages-across-backends">complete death-message setup and limits</a>.</p>
 </section>
 <section><p>8. Existing installations</p>
 <h2 id="existing">Upgrade the whole network and preserve authoritative data.</h2>
-<h3>To 2026.3.4</h3>
+<h3>To 2026.3.7</h3>
+<blockquote><p><strong>WIP preview · Defer this upgrade.</strong> The final 2026.3.7 JARs are not yet available and JDBC driver verification is pending. Keep the current installation running until the first two checks below pass.</p></blockquote>
 <ol>
-<li>Stop the affected servers; on a network, stop Paper backends before Velocity so final saves can finish. Back up every file and subfolder in the CoreChatX plugin folders, complete Minecraft worlds, and MySQL when used.</li>
-<li>Obtain the matching Paper and Velocity <code>2026.3.4</code> JARs from the release package. The <a href="#/releases">public download catalog</a> and <a href="https://modrinth.com/plugin/corechatx/versions">Modrinth versions</a> list published releases; use the 2026.3.4 entry when it is available.</li>
-<li>Replace the CoreChatX JAR on Velocity and each participating Paper backend with the matching 2026.3.4 JAR. Keep only one CoreChatX JAR per server and leave configuration, runtime files, database and journals intact.</li>
-<li>Before boot, make every Paper <code>deployment.server-id</code> match its Velocity backend name and, for multiple groups, map every participating backend in <code>backend-groups.*</code>.</li>
+<li>Wait for the official release in the <a href="#/releases">public download catalog</a> or on <a href="https://modrinth.com/plugin/corechatx/versions">Modrinth</a>. Obtain the final Paper <code>2026.3.7</code> JAR and, for networks, the matching Velocity JAR.</li>
+<li>Confirm compatibility with your server builds and Java runtime. For MySQL, test the bundled JDBC driver with your database version and TLS settings on an isolated copy. Verify that you can restore a recent backup and the current JARs.</li>
+<li>Only then stop the affected servers. On a network, stop Paper backends before Velocity so final saves can finish. Make a fresh offline backup of every CoreChatX plugin folder, complete Minecraft worlds and the MySQL database if used.</li>
+<li>Replace the CoreChatX JAR on standalone Paper or on Velocity and each participating Paper backend. Keep only one matching 2026.3.7 JAR per server and leave configuration, runtime files, database and journals intact.</li>
+<li>On a network, make each Paper <code>deployment.server-id</code> match its Velocity backend name before startup. For multiple groups, map every participating backend in <code>backend-groups.*</code>.</li>
 <li>Review Telegram inbound routes. Unmapped chats/topics are now denied by default; add explicit routes or deliberately set <code>telegram.inbound.allow-unmapped-chats: true</code> to retain the previous fallback.</li>
-<li>Start Velocity first, then its Paper backends; for standalone, start Paper. Verify that the startup banner shows 2026.3.4, then check chat and player settings.</li>
+<li>Review <a href="index.html#/docs/paper/chatitems-yml~preview-settings">map sharing and Discord image settings</a> before reopening chat. Check which channels can export map contents and who can use the eye.</li>
+<li>Start Velocity first, then its Paper backends; for standalone, start Paper. Verify that the startup banner shows 2026.3.7, then check chat and player settings.</li>
 </ol>
-<p>CoreChatX <code>2026.3.4</code> retains plugin-message protocol <code>30</code> from <code>2026.3.2</code>; protocol-29 and older JARs are rejected. Deploy matching current builds on Velocity and all participating Paper backends. Upgrading from <code>2026.3.2</code> adds no database migration. V004 remains required because it was introduced by <code>2026.3.1</code>, even when advancement synchronization stays disabled.</p>
+<p>CoreChatX <code>2026.3.7</code> retains plugin-message protocol <code>30</code> from <code>2026.3.2</code>; protocol-29 and older JARs are rejected. Deploy matching current builds on Velocity and all participating Paper backends. Upgrading from <code>2026.3.2</code> adds no database migration. V004 remains required because it was introduced by <code>2026.3.1</code>, even when advancement synchronization stays disabled.</p>
 <h3>From 2026.2.6 or earlier</h3>
-<ol><li>Stop the affected servers and back up plugin configuration, complete worlds, live YAML or database data, and any storage journals.</li><li>Replace Paper and Velocity JARs together with matching <code>2026.3.4</code> builds. Protocol-29 and older builds cannot remain in a mixed network.</li><li>Align each proxy-mode <code>server-id</code> with its Velocity backend name and complete every required multi-group mapping before startup.</li><li>Keep YAML if you do not need a database. Legacy <code>storage.sql.*</code> settings do not enable MySQL.</li><li>For existing YAML-to-MySQL data, configure connection settings and use the confirmed <code>/ccxstorage</code> plan/execute workflow. Change the backend only when instructed, then restart.</li><li>Schema V004 adds advancement records for MySQL and applies even with synchronization disabled. With <code>schema-auto-migrate: false</code>, arrange the schema upgrade before startup. Older builds reject schema 4.</li><li>For MySQL-to-YAML rollback, export the latest database data through the rollback workflow; do not replace it with a stale pre-migration archive.</li><li>Review Telegram inbound routes and custom ping permissions before enabling the bridge.</li></ol>
+<p>The same WIP restrictions apply. Complete the final JAR, compatibility, JDBC driver and backup checks above before taking any server offline.</p>
+<ol><li>Stop the affected servers and back up plugin configuration, complete worlds, live YAML or database data, and any storage journals.</li><li>Replace Paper and Velocity JARs together with matching <code>2026.3.7</code> builds. Protocol-29 and older builds cannot remain in a mixed network.</li><li>Align each proxy-mode <code>server-id</code> with its Velocity backend name and complete every required multi-group mapping before startup.</li><li>Keep YAML if you do not need a database. Legacy <code>storage.sql.*</code> settings do not enable MySQL.</li><li>For existing YAML-to-MySQL data, configure connection settings and use the confirmed <code>/ccxstorage</code> plan/execute workflow. Change the backend only when instructed, then restart.</li><li>Schema V004 adds advancement records for MySQL and applies even with synchronization disabled. With <code>schema-auto-migrate: false</code>, arrange the schema upgrade before startup. Older builds reject schema 4.</li><li>For MySQL-to-YAML rollback, export the latest database data through the rollback workflow; do not replace it with a stale pre-migration archive.</li><li>Review Telegram inbound routes and custom ping permissions before enabling the bridge.</li></ol>
 <p>Only recreate individual configuration files when needed. Preserve <code>storage.yml</code> or <code>velocity-storage.yml</code> and restore the active backend/identity before booting; their defaults select YAML. Never remove player data or transition journals as configuration cleanup.</p>
 <div><p>Back up the complete plugin folders and rehearse migration and rollback with an isolated copy of your own data before opening the server. Follow the <a href="#/docs/guides/migration~validation-scope">preparation checks</a> and the <a href="#/docs/guides/migration">YAML to MySQL guide</a>, then review the <a href="#/docs/reference/changelog">complete release notes</a>.</p></div>
 </section>

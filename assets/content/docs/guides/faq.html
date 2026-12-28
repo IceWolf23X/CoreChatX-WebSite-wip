@@ -2,7 +2,7 @@
 <div>
 <p>Frequently asked questions</p>
 <h2>Clear answers to common questions.</h2>
-<p>These answers apply to CoreChatX 2026.3.4. Open the configuration reference when you need exact file names, settings, commands, or permissions.</p>
+<p>These answers apply to CoreChatX 2026.3.7. Open the configuration reference when you need exact file names, settings, commands, or permissions.</p>
 </div>
 </header>
 <section>
@@ -76,7 +76,12 @@
 </details>
 <details>
 <summary>Can Discord display ChatItem images?</summary>
-<div><p>Yes. Enable Discord ChatItem images and allow both ChatItems and Discord export for that Minecraft channel. Inventories can include buttons for viewing individual items. If Discord cannot create the image, the in-game preview still works.</p></div>
+<div><p>Yes. Enable Discord ChatItem images and allow both ChatItems and Discord export for that Minecraft channel. Inventory dropdowns show the selected item only to the person who chose it. If Discord cannot create the image, the in-game preview still works.</p>
+<p>CoreChatX 2026.3.7 also lets you <a href="index.html#/docs/overview/chat-item-previews~filled-maps">share a filled map or inspect one inside a container</a>.</p></div>
+</details>
+<details>
+<summary>Why does clicking a Discord image open my browser?</summary>
+<div><p>The filename opens the original link. Click the separate eye to see an eligible image in your offhand. See <a href="index.html#/docs/overview/discord-and-telegram-bridges~discord-media">which images, GIFs and stickers qualify</a>.</p></div>
 </details>
 <details>
 <summary>Why is a Discord ChatItem image temporarily unavailable after startup or reload?</summary>
@@ -121,7 +126,7 @@
 </details>
 <details>
 <summary>Why is an unmapped Telegram chat ignored?</summary>
-<div><p>CoreChatX 2026.3.4 accepts Telegram inbound messages only from explicit chat or chat/topic routes by default. Add the source to <code>telegram.inbound.routes</code>. Set <code>telegram.inbound.allow-unmapped-chats: true</code> only when you intentionally want every other reachable source to use the legacy <code>default-channel</code> fallback. Telegram and other generic remote senders can activate only custom pings with a blank <code>use-permission</code>.</p></div>
+<div><p>CoreChatX 2026.3.7 accepts Telegram inbound messages only from explicit chat or chat/topic routes by default. Add the source to <code>telegram.inbound.routes</code>. Set <code>telegram.inbound.allow-unmapped-chats: true</code> only when you intentionally want every other reachable source to use the legacy <code>default-channel</code> fallback. Telegram and other generic remote senders can activate only custom pings with a blank <code>use-permission</code>.</p></div>
 </details>
 </div>
 </section>
@@ -130,7 +135,7 @@
 <div><p>Saved data and troubleshooting</p><h2>Protect player data and check the basic settings first.</h2></div>
 <details>
 <summary>Can CoreChatX save data in SQL?</summary>
-<div><p>Yes. CoreChatX 2026.3.4 supports MySQL on standalone Paper and on Velocity, while YAML remains the default. Configure <code>storage.yml</code> on standalone or <code>velocity-storage.yml</code> on Velocity. To move existing data, follow the <a href="#/docs/guides/migration">YAML-to-MySQL migration guide</a> using <code>/ccxstorage</code>; changing the backend setting alone does not migrate it.</p></div>
+<div><p>Yes. CoreChatX 2026.3.7 supports MySQL on standalone Paper and on Velocity, while YAML remains the default. Configure <code>storage.yml</code> on standalone or <code>velocity-storage.yml</code> on Velocity. To move existing data, follow the <a href="#/docs/guides/migration">YAML-to-MySQL migration guide</a> using <code>/ccxstorage</code>; changing the backend setting alone does not migrate it.</p></div>
 </details>
 <details>
 <summary>Which data should I back up?</summary>

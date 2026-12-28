@@ -12,6 +12,7 @@
 <div class="config-file-mount" data-config-file="paper/discord.yml"></div>
 <h2 class="reference-section" id="important-operational-note">Important operational note:<a aria-label="Link to Important operational note:" class="heading-anchor" href="#/docs/paper/discord-yml~important-operational-note">#</a></h2>
 <ul>
+<li><code>account-linking.messages.unavailable</code> supplies the response when account linking data is temporarily unavailable.</li>
 <li>Added <code>{link_command}</code> (the Discord command name without <code>/</code>) to linking messages. Use <code>/{link_command} code:{code}</code>; it reads <code>account-linking.link-command-name</code> from the standalone bot or the Velocity authority. Exact older stock messages are adapted automatically; add the placeholder manually to customized messages.</li>
 <li>Discord inbound requires <code>MESSAGE CONTENT</code> intent on the bot</li>
 <li>Discord inbound uses the Discord Gateway through JDA, not REST polling</li>

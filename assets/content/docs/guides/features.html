@@ -117,11 +117,13 @@
 <div>
 <h3>ChatItem previews</h3>
 <p>Players can share a held item, shulker, armor, hotbar, inventory, or ender chest. CoreChatX saves a temporary copy when the message is sent, so the preview stays accurate even if the player's inventory changes later.</p>
+<p>Hold a filled map and send <code>[item]</code> to share a <a href="index.html#/docs/overview/chat-item-previews~filled-maps">temporary offhand preview</a>.</p>
 <p>Preview and Discord-menu history is bounded, so the oldest entries can expire early under sustained load. Remote Velocity previews retain source ownership and accept only correlated snapshot responses.</p>
 </div>
 <div>
 <h3>Discord ChatItem images</h3>
-<p>Discord can show shared items and inventories as images, including names, lore, enchantments, effects, trims, banners, books, fireworks, durability, and supported resource-pack textures. Inventory previews can include buttons for inspecting individual items.</p>
+<p>Discord can show shared items and inventories as images, including names, lore, enchantments, effects, trims, banners, books, fireworks, durability, and supported resource-pack textures. Inventory dropdowns let you inspect individual items privately.</p>
+<p>Select a map in an inventory or hotbar to see its captured PNG. You can also <a href="index.html#/docs/overview/chat-item-previews~inspect-containers">open a shulker box and inspect a bundle inside it</a>.</p>
 <p>The renderer asset stack prepares asynchronously after startup or reload. Native Minecraft previews remain independent while Discord images are temporarily unavailable.</p>
 </div>
 <div>
@@ -181,6 +183,7 @@
 <div>
 <h3>Discord chat and events</h3>
 <p>Send messages in both directions for selected channels. You can also show joins, quits, first joins, deaths, advancements, proxy status, and Paper server status.</p>
+<p>Click the eye beside an eligible Discord image, GIF or sticker to <a href="index.html#/docs/overview/discord-and-telegram-bridges~discord-media">preview it in Minecraft</a>.</p>
 </div>
 <div>
 <h3>Account linking and Discord role requirements</h3>

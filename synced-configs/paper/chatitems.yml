@@ -13,6 +13,8 @@ tokens:
     # In-game clickable token template. Placeholders: {token}, {name}, {material}, {amount}.
     # {name} uses custom_name, then item_name, then material. {material} is lower-case without namespace, for example diamond_sword.
     token-format: "<#79d6b8>[item]</#79d6b8>"
+    # Filled maps also require corechatx.chatitem.map. No separate alias is needed.
+    map-token-format: "<#68c7ba>[Map]</#68c7ba>"
     shulker-token-format: "<#5fc7c2>[shulker]</#5fc7c2>"
   armor:
     # Opens a read-only preview with helmet, chestplate, leggings, boots, and offhand.
@@ -39,10 +41,25 @@ previews:
   # Snapshots are ephemeral runtime data. Reload clears them to avoid mixing old and new state.
   # Expired or cleared previews will no longer open from old chat messages.
   expire-after-minutes: 30
+  map:
+    # Disable for the legacy item preview. A blank or unavailable map stays plain text when enabled.
+    enabled: true
+    # Offhand display duration in seconds (1..60), capped by the snapshot expiry.
+    duration-seconds: 10
+  discord-images:
+    # Add a separate eye to eligible inbound Discord attachments. Download only after a click.
+    enabled: true
+    # Eye lifetime (5-600 seconds), capped by the Discord signature and cleared on quit/reload.
+    ttl-seconds: 120
+    # Temporary offhand display (1-60 seconds), bounded by the remaining ticket lifetime.
+    duration-seconds: 10
+    # Only the first 1-10 distinct eligible attachments receive an eye. Original links are unchanged.
+    max-per-message: 10
   titles:
     # {player_name} is always the real snapshot owner's username.
     # {player_nickname} uses the owner's custom nickname when available.
     item: "<#79d6b8>{player_nickname}'s item</#79d6b8>"
+    map: "<#68c7ba>{player_nickname}'s map</#68c7ba>"
     shulker: "<#5fc7c2>{player_nickname}'s shulker</#5fc7c2>"
     armor: "<#6fb6ff>{player_nickname}'s armor</#6fb6ff>"
     hotbar: "<#8bc8ff>{player_nickname}'s hotbar</#8bc8ff>"
@@ -70,6 +87,7 @@ discord-images:
     # {unbreakable}, {can_place_on}, {can_break}, {book_metadata}, {firework_data}, {tooltip_extra}.
     title:
       item: "{item_name}"
+      map: "{player_nickname}'s map"
       armor: "{player_nickname}'s armor"
       hotbar: "{player_nickname}'s hotbar"
       inventory: "{player_nickname}'s inventory"
@@ -78,7 +96,9 @@ discord-images:
 
     # Controls the Discord embed description.
     # For [item], these lines are rendered into the transparent attached PNG with the item icon.
-    # Custom lore lines use Minecraft's default italic tooltip style; enchantments, attributes and metadata do not.
+    # The stock item title and list use Paper's visible tooltip when native-tooltip is enabled.
+    # Editing the title or list selects the placeholder layout. An empty list still omits details.
+    # In the placeholder layout, custom lore uses Minecraft's default italic style.
     # Each list entry becomes one rendered line.
     # For [item], each detail placeholder adds its own blank line only when content exists.
     # Empty rendered lines are removed, so missing metadata does not leave blank lines.
@@ -124,6 +144,9 @@ discord-images:
     # Pixel scale used by inventory-like image renders: armor, hotbar, inventory, ender chest and shulker.
     # Higher values produce larger PNG files.
     scale: 8
+    # Use the visible Paper tooltip with the stock item template. Keep the configured durability line.
+    # Set false for the classic placeholders. Hidden data is excluded in both layouts.
+    native-tooltip: true
     # Pixel scale for the Discord [item] details panel: Minecraft font, tooltip background, spacing,
     # and the base item icon before the icon-only multiplier below is applied.
     # Set this to 0 or a negative value to reuse "scale" above.

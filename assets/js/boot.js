@@ -2,11 +2,6 @@
 (function () {
   'use strict';
   var cfg = window.COREX_SITE || {};
-  if (document.documentElement.hasAttribute('data-nested')) {
-    var base=new URL('../../',document.currentScript.src);
-    cfg.brand.logo=new URL(cfg.brand.logo,base).href;
-    cfg.brand.favicon=new URL(cfg.brand.favicon,base).href;
-  }
   var themeCfg = cfg.theme || {};
   var brand = cfg.brand || {};
   var tokenMap = {

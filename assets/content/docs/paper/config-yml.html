@@ -25,6 +25,7 @@
 <h2 class="reference-section" id="operational-notes">Operational notes:<a aria-label="Link to Operational notes:" class="heading-anchor" href="#/docs/paper/config-yml~operational-notes">#</a></h2>
 <ul>
 <li><code>deployment.mode</code>, <code>deployment.server-id</code>, and <code>deployment.network-channel</code> require restart</li>
+<li>in <code>PROXY</code>, <code>deployment.proxy-peer-allowlist</code> checks the actual proxy connection address. Use exact numeric IPs. The default empty list adds no restriction. An invalid entry blocks all inbound proxy messages. Reload after editing the list.</li>
 <li>in <code>PROXY</code>, <code>deployment.server-id</code> must match the registered Velocity backend name, case-insensitively; being merely unique is not sufficient</li>
 <li>with multiple Velocity groups, <code>deployment.network-channel</code> must match that backend's explicit <code>backend-groups.&lt;velocity-server-name&gt;</code> assignment</li>
 <li>the startup log prints a <code>CORECHATX</code> banner with version, author, Paper architecture, GitHub and wiki links, then the deployment summary and transport state</li>
@@ -57,7 +58,7 @@
 <p>This option lets players see public death announcements from other Paper backends in the same Velocity group. It is <strong>disabled by default</strong>, including when the setting is missing from an existing configuration. Standalone servers keep their normal local death messages.</p>
 <ol>
 <li>
-<p>Install matching current builds on Velocity and all participating Paper backends, then restart them. CoreChatX 2026.3.4 uses plugin-message protocol <code>30</code> and rejects protocol <code>29</code> and older; mixed network JARs are unsupported. The death-message payload fields themselves are unchanged.</p>
+<p>Install matching current builds on Velocity and all participating Paper backends, then restart them. CoreChatX 2026.3.7 uses plugin-message protocol <code>30</code> and rejects protocol <code>29</code> and older; mixed network JARs are unsupported. The death-message payload fields themselves are unchanged.</p>
 </li>
 <li>
 <p>On each participating Paper backend, confirm <code>deployment.mode: "PROXY"</code>, <code>deployment.network-features-allowed: true</code>, and a <code>deployment.network-channel</code> belonging to the intended Velocity group. With multiple groups, the channel must match <code>backend-groups.&lt;velocity-server-name&gt;</code> on the proxy. Keep <code>deployment.server-id</code> equal to that registered backend name. Deployment identity changes require a restart.</p>

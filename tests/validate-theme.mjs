@@ -82,7 +82,8 @@ for(const image of gallery.normalizeSlides(site.assets?.[previewKey])) {
 }
 
 const index=readFileSync(resolve(root,'index.html'),'utf8');
-assert(index.includes('<div id="app-root">') && index.includes('id="hero-title"'),'Missing statically rendered homepage');
+assert(index.includes('<div id="app-root"></div>'),'index.html is not a theme shell');
+assert(!index.includes('One suite, not ten plugins.'),'Landing copy leaked back into index.html');
 assert(index.includes('assets/js/data/landing-content.js'),'index.html does not load landing-content.js');
 assert(index.includes('assets/js/data/docs-content.js'),'index.html does not load docs-content.js');
 assert(index.includes('assets/js/generated/config-files.js'),'index.html does not load generated config bundle');
